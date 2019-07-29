@@ -3,7 +3,7 @@ Stone Walls are identified within the map data, in the second byte within the lo
 To best understand the definition of each wall, it is best to translate the two bytes (AB) and (CD) to binary, and consider which binary bits (right to left) contain defining information.
 
 
-The Type of Wall
+**The Type of Wall**
 
 Bit 7 of the (CD) byte is used to determine that the wall is not 'plain' - i.e. contains a Shelf / Sign / Switch or Gem Hole, and is switched 'on' or 'off' for this purpose.
 
@@ -15,13 +15,13 @@ This number will define the type of wall in occurrence. A plain wall will use a 
     3 = Socket (Crystal/Gem Hole)
 
 
-The Direction of the Wall
+**The Direction of the Wall**
 
 Any wall which is not plain, i.e. with Bit 7 of (CD) set, can face in one direction only, N/E/S/W.
 Bits 4-5  of the (CD) byte,stores a 0-3 value number, which translates to the direction; N/E/S/W.
 
 
-Shelves
+**Shelves**
 
 Where a wall has been designated a shelf, there is only one parameter available.
 
@@ -30,7 +30,7 @@ Bit 3 of the (CD) byte, if set, will designated the shelf as "Concealed", as in 
 All other values are redundant.
 
 
-Signs
+**Signs**
 
 For all wall signs, including wall Scrolls, additional information which will define the appearance of the scroll is contained with Bits 2-7 of (AB). These bits can be converted to a number, from 0-63, which will act as a reference.
 
@@ -50,7 +50,7 @@ The value defined by bits 2-7 of (AB) therefore, produces the following signs;
    5-63 = Wall Scroll Sign, with reference number (value minus 5)
 
 
-Switches
+**Switches**
 
 Where wall data is defined as a 'switch', used to trigger some other in-game event, such as the removal of another wall, there are two parameters available.
 
@@ -64,7 +64,7 @@ The action performed by this reference number is defined in a separate data-bloc
 
 
 
-Sockets (Gem / Crystal Holes)
+**Sockets** (Gem / Crystal Holes)
 
 Where wall data is defined as a 'socket', for teleportation gems, or crystals, there are two parameters available.
 
