@@ -12,11 +12,11 @@ A location given as [$656] refers to the location of the data within the Bloodwy
 Bloodwych is referred to as BW for short-hand, and The Extended Levels Volume 1 is referred to as BEXT .
 
 The game binaries are here; BLOODWYCH  BEXT
-
+[a](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-Table)
 
 The resource is broken down into the following sections;
 
-      Map-Data Structure
+      [Map-Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-Table)
           Map-Location Data - (0) Spaces
           Map-Location Data - (1) Stone Walls
           Map-Location Data - (2) Wooden Walls
