@@ -43,12 +43,12 @@ The text which is linked to this particular reference number, including it's lay
 
 The value defined by bits 2-7 of (AB) therefore, produces the following signs;
 
-   0 = 'generated colour'
-   1 = Serpent Sign
-   2 = Dragon Sign
-   3 = Moon Sign
-   4 = Chaos Sign
-   5-63 = Wall Scroll Sign, with reference number (value minus 5)
+* 0 = 'generated colour'
+* 1 = Serpent Sign
+* 2 = Dragon Sign
+* 3 = Moon Sign
+* 4 = Chaos Sign
+* 5-63 = Wall Scroll Sign, with reference number (value minus 5)
 
 
 **Switches**
@@ -73,14 +73,14 @@ Bit 2 of the (AB) byte will determine if the socket is 'full' or 'empty' - the '
 
 Bits 3-5 of (AB) assigns the socket to a particular type / colour. These bits can be converted to a number, from 0-7, which will determine this as follows;
 
-   0 = Serpent Crystal
-   1 = Chaos Crystal
-   2 = Dragon Crystal
-   3 = Moon Crystal
-   4 = Grey *
-   5 = Bluish
-   6 = Brown *
-   7 = Tan
+* 0 = Serpent Crystal
+* 1 = Chaos Crystal
+* 2 = Dragon Crystal
+* 3 = Moon Crystal
+* 4 = Grey *
+* 5 = Bluish
+* 6 = Brown *
+* 7 = Tan
 
 It should be noted that the Grey and Brown gems do not appear in the game, and do not appear to operate.
 
