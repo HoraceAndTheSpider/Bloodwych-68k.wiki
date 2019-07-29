@@ -9,10 +9,10 @@ Bit 7 of the (CD) byte is used to determine that the wall is not 'plain' - i.e. 
 
 Bits 0-1 of the (AB) byte are used to allocate the wall a number from 0-3.
 This number will define the type of wall in occurrence. A plain wall will use a zero here.
-    0 = Shelf
-    1 = Sign
-    2 = Switch
-    3 = Socket (Crystal/Gem Hole)
+*     0 = Shelf
+*     1 = Sign
+*     2 = Switch
+*     3 = Socket (Crystal/Gem Hole)
 
 
 **The Direction of the Wall**
