@@ -17,9 +17,13 @@ The game binaries are here; BLOODWYCH  BEXT
 The resource is broken down into the following sections;
 
 [Map-Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-Table)
+
 Map-Location Data - (0) Spaces
+
 Map-Location Data - (1) Stone Walls
+
 Map-Location Data - (2) Wooden Walls
+
 Map-Location Data - (3) Misc.
 Map-Location Data - (4) Stairs
 Map-Location Data - (5) Metal Doors
