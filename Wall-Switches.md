@@ -24,12 +24,12 @@ Because the floor is never specified as a parameter for any of the switch action
 
 Data Locations: (Amiga - IPF: 102)
 
-[$5860] The Keep
-[$58A0] Serpent Tower
-[$58E0] Moon Tower
-[$5920] Dragon Tower
-[$5960] Chaos Tower
-[$59A0] Zendick's Tower
+>     [$5860] The Keep
+>     [$58A0] Serpent Tower
+>     [$58E0] Moon Tower
+>     [$5920] Dragon Tower
+>     [$5960] Chaos Tower
+>     [$59A0] Zendick's Tower
 
 
 **Example Data:** The Keep
