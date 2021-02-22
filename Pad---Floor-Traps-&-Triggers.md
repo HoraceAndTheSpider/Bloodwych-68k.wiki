@@ -64,7 +64,7 @@ DD is the Y coordinate at which the action is taken.
     ($72D0)  [$6F66] [TriggersData5] Chaos Tower
     ($7340)  [$6FE6] [TriggersData6] Zendik's Tower
 
-**Example Data:  **The Keep
+**Example Data:** The Keep
 >     00000000 - none
 >     02000000 - special case - spin 180
 >     04000000 - special case - spin random
