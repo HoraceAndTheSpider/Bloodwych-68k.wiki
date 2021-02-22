@@ -6,37 +6,37 @@ In some cases, these are universally set to the same special-case throughout the
 
 **Pad / Trigger Functions (AA)**
 
-00 - NONE
-02 - SPIN 180 **
-04 - SPIN RANDOM **
-06 - OPEN VOID-LOCK DOOR (X/Y) *
-08 - VIVIFY MACHINE EXTERNAL PAD **
-0A - VIVIFY MACHINE INTERNAL PAD **
-0C - WOOD DOOR CLOSER #1 (SPECIAL CASE) **
-0E - WOOD DOOR CLOSER #2 (SPECIAL CASE) **
-10 - TRADER DOOR **
-12 - TOWER ENTRANCE (SIDE PAD) (X/Y OF OPPOSITE PAD)
-14 - TOWER ENTRANCE (CENTRAL PAD)
-16 - REMOVE (X/Y) *
-18 - CLOSE VOID-LOCK DOOR (X/Y) *
-1A - TOGGLE PILLAR (X/Y) *
-1C - CREATE SPINNER (OR OTHER) (X/Y) *
-1E - OPEN/CREATE WALL WITH SWITCHES? (X/Y) *
-20 - CREATE PAD (F/X/Y)
-22 - MOVE PILLAR AT PLAYER X,Y TO PLAYER X-1,Y-1 (SPECIAL CASE) **
-24 - CREATE PILLAR (X/Y) *
-26 - KEEP ENTRANCE (SIDE PAD) (X/Y OF OPPOSITE PAD)
-28 - KEEP ENTRANCE (CENTRAL PAD)
-2A - FLASH TELEPORT (F/X/Y)
-2C - ROTATE STONE WALL (X/Y) *
-2E - TOGGLE WALL (X/Y) *
-30 - SPINNER (UNKNOWN DIFFERENCE) (X/Y) *
-32 - CLICK TELEPORT (F/X/Y)
-34 - TOGGLE GREEN PAD (X/Y) *
-36 - ROTATE WOOD WALL COUNTER-CLOCKWISE (X/Y) *
-38 - TOGGLE HOLE (X/Y) *
-3A - GAME COMPLETION PAD **
-3C - REMOVE PILLAR / OTHER EVENT (X/Y) **
+> 00 - NONE
+> 02 - SPIN 180 **
+> 04 - SPIN RANDOM **
+> 06 - OPEN VOID-LOCK DOOR (X/Y) *
+> 08 - VIVIFY MACHINE EXTERNAL PAD **
+> 0A - VIVIFY MACHINE INTERNAL PAD **
+> 0C - WOOD DOOR CLOSER #1 (SPECIAL CASE) **
+> 0E - WOOD DOOR CLOSER #2 (SPECIAL CASE) **
+> 10 - TRADER DOOR **
+> 12 - TOWER ENTRANCE (SIDE PAD) (X/Y OF OPPOSITE PAD)
+> 14 - TOWER ENTRANCE (CENTRAL PAD)
+> 16 - REMOVE (X/Y) *
+> 18 - CLOSE VOID-LOCK DOOR (X/Y) *
+> 1A - TOGGLE PILLAR (X/Y) *
+> 1C - CREATE SPINNER (OR OTHER) (X/Y) *
+> 1E - OPEN/CREATE WALL WITH SWITCHES? (X/Y) *
+> 20 - CREATE PAD (F/X/Y)
+> 22 - MOVE PILLAR AT PLAYER X,Y TO PLAYER X-1,Y-1 (SPECIAL CASE) **
+> 24 - CREATE PILLAR (X/Y) *
+> 26 - KEEP ENTRANCE (SIDE PAD) (X/Y OF OPPOSITE PAD)
+> 28 - KEEP ENTRANCE (CENTRAL PAD)
+> 2A - FLASH TELEPORT (F/X/Y)
+> 2C - ROTATE STONE WALL (X/Y) *
+> 2E - TOGGLE WALL (X/Y) *
+> 30 - SPINNER (UNKNOWN DIFFERENCE) (X/Y) *
+> 32 - CLICK TELEPORT (F/X/Y)
+> 34 - TOGGLE GREEN PAD (X/Y) *
+> 36 - ROTATE WOOD WALL COUNTER-CLOCKWISE (X/Y) *
+> 38 - TOGGLE HOLE (X/Y) *
+> 3A - GAME COMPLETION PAD **
+> 3C - REMOVE PILLAR / OTHER EVENT (X/Y) **
 
 
 **Pad / Trigger Parameter (BB)**
@@ -57,12 +57,12 @@ DD is the Y coordinate at which the action is taken.
 **Special Cases**
 
 **Data Locations:** (Amiga - IPF: 102)
-    ($70D0)  [$6D66] [TriggersData1] The Keep
-    ($7140)  [$6DE6] [TriggersData2] Serpent Tower
-    ($71D0)  [$6E66] [TriggersData3] Moon Tower
-    ($7240)  [$6EE6] [TriggersData4] Dragon Tower
-    ($72D0)  [$6F66] [TriggersData5] Chaos Tower
-    ($7340)  [$6FE6] [TriggersData6] Zendik's Tower
+>     (0D0)  [D66] [TriggersData1] The Keep
+>     (140)  [DE6] [TriggersData2] Serpent Tower
+>     (1D0)  [E66] [TriggersData3] Moon Tower
+>     (240)  [EE6] [TriggersData4] Dragon Tower
+>     (2D0)  [F66] [TriggersData5] Chaos Tower
+>     (340)  [FE6] [TriggersData6] Zendik's Tower
 
 **Example Data:** The Keep
 >     00000000 - none
