@@ -4,13 +4,13 @@ Each definition is 4 bytes long, following the below AA BB CC DD structure.
 
 **Switch Functions (AA)**
 
-02 - REMOVE
-04 - TOGGLE STONE WALL
-06 - OPEN VOID-LOCK DOOR
-08 - ROTATE BRICK WALL
-0A - TOGGLE PILLAR
-0C - PLACE PILLAR
-0E - ROTATE WOOD WALLS
+>     02 - REMOVE
+>     04 - TOGGLE STONE WALL
+>     06 - OPEN VOID-LOCK DOOR
+>     08 - ROTATE BRICK WALL
+>     0A - TOGGLE PILLAR
+>     0C - PLACE PILLAR
+>     0E - ROTATE WOOD WALLS
 
 **Switch Parameter (BB)**
 Always unused
@@ -33,19 +33,19 @@ Data Locations: (Amiga - IPF: 102)
 
 
 **Example Data:** The Keep
-00000000 - ref 0 - no action
-02000108 - ref 1 - remove pillar @ x01 y08
-02001101 - ref 2 - remove pillar @ x11 y01
-02000607 - ref 3 - remove pillar @ x06 y07
-0200020C - ref 4 - remove wall @ x02 y0C
-02000109 - ref 5 - remove wall @ x01 y09
-04000901 - ref 6 - toggle wall @ x09 y01
-00000000 - ref 7 - no action
-00000000 - ref 8 - no action
-0200151E - ref 9 - remove @ x15 y1E
-02000B08 - ref 10 - remove @ x0B y08
-02000E02 - ref 11 - remove @ x0E y02
-02000C04 - ref 12 - remove @ x0C y04
-0200110C - ref 13 - remove @ x11 y0C
-02001117 - ref 14  - remove @ x11 y17
-00000000 - ref 15 - no action 
+>     00000000 - ref 0 - no action
+>     02000108 - ref 1 - remove pillar @ x01 y08
+>     02001101 - ref 2 - remove pillar @ x11 y01
+>     02000607 - ref 3 - remove pillar @ x06 y07
+>     0200020C - ref 4 - remove wall @ x02 y0C
+>     02000109 - ref 5 - remove wall @ x01 y09
+>     04000901 - ref 6 - toggle wall @ x09 y01
+>     00000000 - ref 7 - no action
+>     00000000 - ref 8 - no action
+>     0200151E - ref 9 - remove @ x15 y1E
+>     02000B08 - ref 10 - remove @ x0B y08
+>     02000E02 - ref 11 - remove @ x0E y02
+>     02000C04 - ref 12 - remove @ x0C y04
+>     0200110C - ref 13 - remove @ x11 y0C
+>     02001117 - ref 14  - remove @ x11 y17
+>     00000000 - ref 15 - no action 
