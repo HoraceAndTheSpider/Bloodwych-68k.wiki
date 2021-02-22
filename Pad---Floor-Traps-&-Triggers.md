@@ -6,12 +6,12 @@ In some cases, these are universally set to the same special-case throughout the
 
 **Pad / Trigger Functions (AA)**
 
-> 00 - NONE
-> 02 - SPIN 180 
-> 04 - SPIN RANDOM 
-> 06 - OPEN VOID-LOCK DOOR (X/Y) 
-> 08 - VIVIFY MACHINE EXTERNAL PAD 
-> 0A - VIVIFY MACHINE INTERNAL PAD 
+>     00 - NONE
+>     02 - SPIN 180 
+>     04 - SPIN RANDOM 
+>     06 - OPEN VOID-LOCK DOOR (X/Y) 
+>     08 - VIVIFY MACHINE EXTERNAL PAD 
+>     0A - VIVIFY MACHINE INTERNAL PAD 
 > 0C - WOOD DOOR CLOSER #1 (SPECIAL CASE) 
 > 0E - WOOD DOOR CLOSER #2 (SPECIAL CASE) 
 > 10 - TRADER DOOR 
