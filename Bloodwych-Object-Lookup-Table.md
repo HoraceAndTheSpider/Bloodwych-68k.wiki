@@ -1,7 +1,7 @@
 Objects in Bloodwych are represented by the following codes, in bother the Character Inventory and in the Object Data Blocks for each Dungeon:
 
-> 01   Coinage
-> 02   Common Keys
+>   01   Coinage
+>   02   Common Keys
 > 03   Arrows
 > 04   Elf Arrows
 > 05   1/3 Apple
