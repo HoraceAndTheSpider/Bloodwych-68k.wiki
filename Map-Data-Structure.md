@@ -39,25 +39,25 @@ $38-$0FFF : contain the map data for the tower.
 
 **Example Data: The Keep**
 
-* 0C 15 0F 1F 13 04 00 00  <<< Widths of Floors 0-7
-* 01 15 0F 1F 13 05 00 00  <<< Heights of Floors 0-7
+           0C 15 0F 1F 13 04 00 00  <<< Widths of Floors 0-7
+           01 15 0F 1F 13 05 00 00  <<< Heights of Floors 0-7
 
-* 00 00  << offset at which floor 0 begins
-* 00 18  << offset at which floor 1 begins
-* 03 8A  << offset at which floor 2 begins
-* 05 4C  << offset at which floor 3 begins
-* 0C CE  << offset at which floor 4 begins
-* 0F A0  << offset at which floor 5 begins
-* 0F C8  << offset at which floor 6 begins (although there is no floor 6 in the Keep)
-* 00 00  << offset at which floor 7 begins
+           00 00  << offset at which floor 0 begins
+           00 18  << offset at which floor 1 begins
+           03 8A  << offset at which floor 2 begins
+           05 4C  << offset at which floor 3 begins
+           0C CE  << offset at which floor 4 begins
+           0F A0  << offset at which floor 5 begins
+           0F C8  << offset at which floor 6 begins (although there is no floor 6 in the Keep)
+           00 00  << offset at which floor 7 begins
 
-* 08 05 08 00 06 0B 00 00 <<< X offsets of Floors 0-7
-* 05 05 08 00 06 0C 00 00 <<< Y offsets of Floors 0-7
+           08 05 08 00 06 0B 00 00 <<< X offsets of Floors 0-7
+           05 05 08 00 06 0C 00 00 <<< Y offsets of Floors 0-7
 
-* 00 15 00 15                   <<<< Width / Height of "special" floor (floor 1 for the keep)
-* 00 18                             <<< offset at which "special" floor begins (floor 1 for the keep)
+           00 15 00 15                   <<<< Width / Height of "special" floor (floor 1 for the keep)
+           00 18                             <<< offset at which "special" floor begins (floor 1 for the keep)
 
-* 00 05                             <<<  Number of Top Floor
+           00 05                             <<<  Number of Top Floor
 
 
 **Map Location Data Table**
