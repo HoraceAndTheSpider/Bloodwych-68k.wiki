@@ -14,10 +14,10 @@ So, any given number for (AB) should be represented as an 8 bit binary value, an
 
 Each N/E/S/W location can then be defined as one of 4 possibilities;
 
-* 00 = No wall or Door Present.
-* 01 = Wooden Wall
-* 10 = Wooden Door (open)
-* 11 = Wooden Door (closed)
+    00 = No wall or Door Present.
+    01 = Wooden Wall
+    10 = Wooden Door (open)
+    11 = Wooden Door (closed)
 
 The status of a wooden door, as to whether or not it is locked, is defined bit 0 of the (C) parameter of the map-data. If the bit is set (i.e. true) then all wooden doors within this location are locked with a common key.
 
