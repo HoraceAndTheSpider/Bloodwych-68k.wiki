@@ -6,17 +6,14 @@ The champions are listed in the following order:
 - Murlock
 - Eleanor
 - Roseanne
-
 - Astroth
 - Zothen
 - Baldrick
 - Elfric
-
 - Sir Edward
 - Megrim
 - Sethra
 - Mr. Flay
-
 - Ulrich
 - Zastaph
 - Hengist
@@ -33,11 +30,11 @@ Bloodwyn Stats - SPS439 addresses
 File Location: [$E7A6] - Bloodwyn Stats
 Memory Location: ($ - tbc)
 
-Example Data:
+**Example Data:**
 01 23 11 0D 0D 23 23 1F 1F 06 09 05 80 00 00 00
 C7 FF 00 00 00 00 07 09 02 00 03 00 00 00 00 00
 
-Detail:
+**Detail:**
 Each byte of data sets out differing information for the champion, defined as follows:
 
 -   Byte 00 = Character Level
