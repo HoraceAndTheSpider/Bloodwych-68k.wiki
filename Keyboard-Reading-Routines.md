@@ -8,6 +8,7 @@ The game reads the keyboard and stores the result at memory location $5D1 where 
 
 
 **Code**
+
              lea  $656,a0               ; Copy address into a0
              moveq  #b,d1               ; For loop, checking 12 things
              cmp.b  (a0)+,d0            ; check to see if the contents of mem location a0 are same as d0
