@@ -1,0 +1,1 @@
+At the start of each dungeon/tower the Monster data is 'unpacked' from it's original per-Tower Data as described under the section [Monster Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Data-Structure)
