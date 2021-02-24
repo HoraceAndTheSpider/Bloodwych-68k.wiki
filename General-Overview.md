@@ -16,7 +16,7 @@ The game binaries are here; BLOODWYCH  BEXT
 
 The resource is broken down into the following sections;
 
-[Map-Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-Table)
+[Map-Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Data-Structure)
 * [Map-Location Data - (0) Spaces](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data---(0)-Spaces)
 * [Map-Location Data - (1) Stone Walls](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data---(1)-Stone-Walls)
 * [Map-Location Data - (2) Wooden Walls](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data---(2)-Wooden-Walls)
@@ -26,28 +26,32 @@ The resource is broken down into the following sections;
 * [Map-Location Data - (6) Pads, Triggers & Holes](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-(6)-Pads,-Triggers-&-Holes)
 * [Map-Location Data - (7) Magic Locations](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-(7)-Magic-Locations)
 
-      Map-Location Data Table
-      Pad / Floor Traps & Triggers
-      Switches  
-      Teleportation Gems
-      Tower Entrance / Exit Locations
-      Wall Scrolls
+Map Based Objects
+* [Map-Location Data Table]
+* [Pad / Floor Traps & Triggers]
+* [Switches]
+* [Teleportation Gems]
+* [Tower Entrance / Exit Locations]
+* [Wall Scrolls]
 
-      Object Data Structure
-      BW Object Lookup Table
-      BEXT Object Lookup Table
+Objects
+* [Object Data Structure]
+* [BW Object Lookup Table]
+* [BEXT Object Lookup Table]
 
+Monsters
       Monster Data Structure
       Monster Lookup Table
 
+Heroes
       BW Champion Data Structure
       BEXT Champion Data Structure
       BW Pockets Data Structure
       BEXT Pockets Data Structure
 
+General
       Menu Layout
       Keyboard Controls
-
       Joystick / Mouse Control
       Quickstart Defaults
       Keyboard Reading Routines
