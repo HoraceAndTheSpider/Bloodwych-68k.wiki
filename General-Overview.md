@@ -17,14 +17,14 @@ The game binaries are here; BLOODWYCH  BEXT
 The resource is broken down into the following sections;
 
 [Map-Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-Table)
-* Map-Location Data - (0) Spaces
-* Map-Location Data - (1) Stone Walls
-* Map-Location Data - (2) Wooden Walls
-* Map-Location Data - (3) Misc.
-* Map-Location Data - (4) Stairs
-* Map-Location Data - (5) Metal Doors
-* Map-Location Data - (6) Pads, Triggers & Holes
-* Map-Location Data - (7) Magic Locations
+* [Map-Location Data - (0) Spaces](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data---(0)-Spaces)
+* [Map-Location Data - (1) Stone Walls](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data---(1)-Stone-Walls)
+* [Map-Location Data - (2) Wooden Walls](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data---(2)-Wooden-Walls)
+* [Map-Location Data - (3) Misc.](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-(3)-Misc)
+* [Map-Location Data - (4) Stairs](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-(4)-Stairs)
+* [Map-Location Data - (5) Metal Doors](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-(5)-Metal-Doors)
+* [Map-Location Data - (6) Pads, Triggers & Holes](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-(6)-Pads,-Triggers-&-Holes)
+* [Map-Location Data - (7) Magic Locations](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-(7)-Magic-Locations)
 
       Map-Location Data Table
       Pad / Floor Traps & Triggers
