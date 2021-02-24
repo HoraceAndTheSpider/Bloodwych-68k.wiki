@@ -6,9 +6,9 @@ As raw data the first line can be found as:
 
             0D 12 12 E9 03 00 00 00 00 19 00 69 FF FF FF FF
 
-*      Byte 00 - X Coordinate
-*      Byte 01 - Y Coordinate
-*      Byte 02 - Rotation / Space Occupied
+*   Byte 00 - X Coordinate
+*   Byte 01 - Y Coordinate
+*   Byte 02 - Rotation / Space Occupied
 *      Byte 03 -          / Action Countdown
 *      Byte 04 - Floor
 *      Byte 05 - 0
