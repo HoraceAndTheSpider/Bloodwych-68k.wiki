@@ -11,19 +11,18 @@ As raw data the first line can be found as:
 >      Offset Rotation / Space Occupied
 >      Offset          / Action Countdown
 
-> Offset Floor
-> Offset 0
-> Offset (Matcbes Level Below)
-> Offset Level
+>      Offset Floor
+>      Offset 0
+>      Offset (Matcbes Level Below)
+>      Offset Level
 
+>      Offset HitPoints (Word Length) 
+>      n/a
+>      Offset Type of Monster (Attack, Magic, Drone, Arc-Bolt)
+>      Offset Monster Form
 
-> Offset HitPoints (Word Length) 
-> n/a
-> Offset Type of Monster (Attack, Magic, Drone, Arc-Bolt)
-> Offset Monster Form
-
-> Offset 0
-> Offset 0
-> Offset 0
-> Offset 0
+>      Offset 0
+>      Offset 0
+>      Offset 0
+>      Offset 0
 
