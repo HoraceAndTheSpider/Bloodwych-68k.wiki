@@ -6,10 +6,10 @@ As raw data the first line can be found as:
 
             0D 12 12 E9 03 00 00 00 00 19 00 69 FF FF FF FF
 
-> Offset X Coordinate
-> Offset Y Coordinate
-> Offset Rotation / Space Occupied
-> Offset          / Action Countdown
+>      Offset X Coordinate
+>      Offset Y Coordinate
+>      Offset Rotation / Space Occupied
+>      Offset          / Action Countdown
 
 > Offset Floor
 > Offset 0
