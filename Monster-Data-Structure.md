@@ -1,4 +1,4 @@
-In the game binary, information about the monsters is stored in batch by tower, in a 'packed' form.
+In the game binary, information about the monsters is stored in batch by tower, in a 'packed' form, described under [Monster Data Structure (Live)](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Data-Structure-(Live))
 
 This is then unpacked to a larger memory space on entering each Tower/Game Start.
 
