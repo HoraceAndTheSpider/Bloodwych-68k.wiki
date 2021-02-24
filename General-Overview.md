@@ -9,10 +9,11 @@ Where reference to memory locations is given, ($EAD4) will represent a memory lo
 
 A location given as [$656] refers to the location of the data within the Bloodwych binary itself, found in the 'c/' folder of the original disk.
 
+A location given as [name] will denote a label used within the 'RELABELLED' source code from this project.
+
 Bloodwych is referred to as BW for short-hand, and The Extended Levels Volume 1 is referred to as BEXT .
 
-The game binaries are here; BLOODWYCH  BEXT
-[a](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-Table)
+The game binaries are included [in this archive](https://github.com/HoraceAndTheSpider/Bloodwych-68k/tree/master/bin)
 
 The resource is broken down into the following sections;
 
@@ -29,33 +30,41 @@ The resource is broken down into the following sections;
 **Map Based Objects**
 * [Map-Location Data Table]()
 * [Pad / Floor Traps & Triggers]()
-* [Switches]()
-* [Teleportation Gems]()
-* [Tower Entrance / Exit Locations]()
-* [Wall Scrolls]()
+* [Switches](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Wall-Switches)
+* [Teleportation Gems](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Teleportation-Gems)
+* [Tower Entrance / Exit Locations](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Tower-&-Dungeon-Entrances-and-Exits)
+* [Wall Scrolls](* [Character Definitions](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Wall-Scrolls))
 
 **Objects**
-* [Object Data Structure]()
-* [BW Object Lookup Table]()
-* [BEXT Object Lookup Table]()
+* [Object Location Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Location-Data-Structure)
+* [BW Object Lookup Table](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Lookup-Table-(Bloodwych))
+* [BEXT Object Lookup Table](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Lookup-Table-(Extended-Levels))
+* [Object Definitions](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Definitions)
 
 **Combat & Magic**
+* [Fighting Mechanics]()
+* [Spell Casting Mechanics]()
+* [Monster Spell List]()
 
 **Heroes**
-* [BW Champion Data Structure]()
-* [BEXT Champion Data Structure]()
-* [BW Pockets Data Structure]()
+* [BW Champion Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Bloodwych-Champion-Data-Structure)
+* [BEXT Champion Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Bloodwych-Extended-Levels-Champion-Data-Structure)
+* [BW Pockets Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Bloodwych-Pockets-Data-Structure)
 * [BEXT Pockets Data Structure]()
 
-**Graphic**
-
 **Monsters**
-* [Monster Data Structure]()
-* [Monster Lookup Table]()
+* [Monster Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Data-Structure)
+* [Monster Data Structure (Live)](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Data-Structure-(Live))
+* [Monster Lookup Table](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Lookup-Table)
+
+**Graphics**
+* [Atari ST Raw Data Format](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Atari-ST-Raw-Data-Format)
+* [Character Definitions](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Character-Definitions)
+* [Colouring Monster Graphics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Colouring-Large-Monsters)
 
 **General**
 * [Menu Layout]()
-* [Keyboard Controls]()
+* [Keyboard Reading Routines](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Keyboard-Reading-Routines)
+* [Keyboard Controls](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Keyboard-Controls)
 * [Joystick / Mouse Control]()
 * [Quickstart Defaults]()
-* [Keyboard Reading Routines]()
