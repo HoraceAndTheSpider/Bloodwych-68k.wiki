@@ -33,7 +33,7 @@ The resource is broken down into the following sections;
 * [Switches](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Wall-Switches)
 * [Teleportation Gems](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Teleportation-Gems)
 * [Tower Entrance / Exit Locations](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Tower-&-Dungeon-Entrances-and-Exits)
-* [Wall Scrolls](* [Character Definitions](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Wall-Scrolls))
+* [Wall Scrolls](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Wall-Scrolls)
 
 **Objects**
 * [Object Location Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Location-Data-Structure)
