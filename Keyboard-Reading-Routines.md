@@ -3,12 +3,11 @@ The game reads the keyboard and stores the result at memory location $5D1 where 
 
 - it loads $bfe001 into reg a0
 - it then does a move.b ($c00,a0),d0
-- which basically does move.b $c00+$bfe001,d0
 - This is equivalent to move.b $bfec01,d0
 - which moves the raw keycode into d0
 
-Code: [Select]
 
+**Code**
              lea  $656,a0               ; Copy address into a0
              moveq  #b,d1               ; For loop, checking 12 things
              cmp.b  (a0)+,d0            ; check to see if the contents of mem location a0 are same as d0
