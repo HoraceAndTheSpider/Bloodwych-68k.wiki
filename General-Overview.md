@@ -26,7 +26,7 @@ The resource is broken down into the following sections;
 * [Map-Location Data - (6) Pads, Triggers & Holes](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-(6)-Pads,-Triggers-&-Holes)
 * [Map-Location Data - (7) Magic Locations](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-(7)-Magic-Locations)
 
-Map Based Objects
+**Map Based Objects**
 * [Map-Location Data Table]()
 * [Pad / Floor Traps & Triggers]()
 * [Switches]()
@@ -34,26 +34,26 @@ Map Based Objects
 * [Tower Entrance / Exit Locations]()
 * [Wall Scrolls]()
 
-Objects
+**Objects**
 * [Object Data Structure]()
 * [BW Object Lookup Table]()
 * [BEXT Object Lookup Table]()
 
-Combat & Magic
+**Combat & Magic**
 
-Heroes
+**Heroes**
 * [BW Champion Data Structure]()
 * [BEXT Champion Data Structure]()
 * [BW Pockets Data Structure]()
 * [BEXT Pockets Data Structure]()
 
-Graphic
+**Graphic**
 
-Monsters
+**Monsters**
 * [Monster Data Structure]()
 * [Monster Lookup Table]()
 
-General
+**General**
 * [Menu Layout]()
 * [Keyboard Controls]()
 * [Joystick / Mouse Control]()
