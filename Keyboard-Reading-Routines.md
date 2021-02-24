@@ -1,4 +1,5 @@
-The keyboard routine starts at $5D6
+The keyboard routine starts at $5D6 [CheckKeyboard:]
+
 The game reads the keyboard and stores the result at memory location $5D1 where it is read in later.
 
 - it loads $bfe001 into reg a0
@@ -16,3 +17,4 @@ The game reads the keyboard and stores the result at memory location $5D1 where 
              beq  $063a                 ; If they match lets branch
              dbf  d1,$630               ; decrease d1 by 1 and loop
              rts                        ; return from routine
+
