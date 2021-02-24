@@ -27,31 +27,35 @@ The resource is broken down into the following sections;
 * [Map-Location Data - (7) Magic Locations](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data-(7)-Magic-Locations)
 
 Map Based Objects
-* [Map-Location Data Table]
-* [Pad / Floor Traps & Triggers]
-* [Switches]
-* [Teleportation Gems]
-* [Tower Entrance / Exit Locations]
-* [Wall Scrolls]
+* [Map-Location Data Table]()
+* [Pad / Floor Traps & Triggers]()
+* [Switches]()
+* [Teleportation Gems]()
+* [Tower Entrance / Exit Locations]()
+* [Wall Scrolls]()
 
 Objects
-* [Object Data Structure]
-* [BW Object Lookup Table]
-* [BEXT Object Lookup Table]
+* [Object Data Structure]()
+* [BW Object Lookup Table]()
+* [BEXT Object Lookup Table]()
 
-Monsters
-      Monster Data Structure
-      Monster Lookup Table
+Combat & Magic
 
 Heroes
-      BW Champion Data Structure
-      BEXT Champion Data Structure
-      BW Pockets Data Structure
-      BEXT Pockets Data Structure
+* [BW Champion Data Structure]()
+* [BEXT Champion Data Structure]()
+* [BW Pockets Data Structure]()
+* [BEXT Pockets Data Structure]()
+
+Graphic
+
+Monsters
+* [Monster Data Structure]()
+* [Monster Lookup Table]()
 
 General
-      Menu Layout
-      Keyboard Controls
-      Joystick / Mouse Control
-      Quickstart Defaults
-      Keyboard Reading Routines
+* [Menu Layout]()
+* [Keyboard Controls]()
+* [Joystick / Mouse Control]()
+* [Quickstart Defaults]()
+* [Keyboard Reading Routines]()
