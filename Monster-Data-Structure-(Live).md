@@ -6,20 +6,20 @@ As raw data the first line can be found as:
 
             0D 12 12 E9 03 00 00 00 00 19 00 69 FF FF FF FF
 
->      Offset X Coordinate
->      Offset Y Coordinate
->      Offset Rotation / Space Occupied
->      Offset          / Action Countdown
->      Offset Floor
->      Offset 0
->      Offset (Matcbes Level Below)
->      Offset Level
->      Offset HitPoints (Word Length) 
+>      Byte 00 - X Coordinate
+>      Byte 01 - Y Coordinate
+>      Byte 02 - Rotation / Space Occupied
+>      Byte 03 -          / Action Countdown
+>      Byte 04 - Floor
+>      Byte 05 - 0
+>      Byte 06 - (Matcbes Level Below)
+>      Byte 07 - Level
+>      Byte 08 - HitPoints (Word Length) 
 >      n/a
->      Offset Type of Monster (Attack, Magic, Drone, Arc-Bolt)
->      Offset Monster Form
->      Offset 0
->      Offset 0
->      Offset 0
->      Offset 0
+>      Byte 0A - Type of Monster (Attack, Magic, Drone, Arc-Bolt)
+>      Byte 0D - Monster Form
+>      Byte 0C - 0
+>      Byte 0D - 0
+>      Byte 0E - 0
+>      Byte 0F - 0
 
