@@ -16,6 +16,4 @@ and can be substituted for alternative keycodes if wanted, in order to change th
 
 For reference, the Amiga keycodes are laid out as such;
 
-![](http://www.ultimateamiga.co.uk/HostedProjects/GamesCorner/TheCryptOfBloodwych/Images/Editor/KeyRaw.gif)
-[center]
-[img width=480 height=80]http://www.ultimateamiga.co.uk/HostedProjects/GamesCorner/TheCryptOfBloodwych/Images/Editor/KeyRaw.gif[/img][/center]
+![](http://whdload.de/docs/pic/keyraw.gif)
