@@ -1,6 +1,5 @@
-**NOTE:** ALL FILE OFFSETS ARE USING THE AMIGA BINARY FROM SPS436
-ALL MEMORY LOCATIONS ARE HAVING LOADED THE AMIGA BINARY FROM SPS436
-
+**NOTE:** ALL FILE OFFSETS ARE USING THE AMIGA BINARY FROM SPS439
+ALL MEMORY LOCATIONS ARE HAVING LOADED THE AMIGA BINARY FROM SPS439
 
 The intention of this section is to provide an understanding of how the larger non-humanoid monsters (crabs, dragons etc) are coloured within the game. This is defined by four particular items of data:
 
