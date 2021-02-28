@@ -1,7 +1,5 @@
 Objects in Bloodwych : Extended Levels are represented by the following codes, in bother the Character Inventory and in the Object Data Blocks for each Dungeon:
 
-
-|OBJECT| **BLOODWYCH OBJECT** |PIC| **BEXT OBJECT** |PIC|
 |OBJECT| **BLOODWYCH OBJECT** |PIC| **BEXT OBJECT** |PIC|
 | --- | --- | --- | --- | --- |
 
