@@ -2,17 +2,17 @@ Objects in Bloodwych and in th Extended Levels are represented by the following 
 
 |OBJECT| **BLOODWYCH OBJECT** |...| **BEXT OBJECT** |...|
 | --- | --- | --- | --- | --- |
-|01|Coinage|![](http://www.djcresswell.com/bloodwych/icons/1.gif)|Coinage|![](http://www.djcresswell.com/bloodwych/icons/1.gif)|
-|02|Common Keys|![](http://www.djcresswell.com/bloodwych/icons/2.gif)|Common Keys|![](http://www.djcresswell.com/bloodwych/icons/2.gif)|
-|03|Arrows|![](http://www.djcresswell.com/bloodwych/icons/3.gif)|Arrows|![](http://www.djcresswell.com/bloodwych/icons/3.gif)|
-|04|Elf Arrow|![](http://www.djcresswell.com/bloodwych/icons/4.gif)|Elf Arrow|![](http://www.djcresswell.com/bloodwych/icons/4.gif)|
-|05|1/3 Apple|![](http://www.djcresswell.com/bloodwych/icons/5.gif)|1/3 Apple|![](http://www.djcresswell.com/bloodwych/icons/5.gif)|
-|06|2/3 Apple|![](http://www.djcresswell.com/bloodwych/icons/6.gif)|2/3 Apple|![](http://www.djcresswell.com/bloodwych/icons/6.gif)|
-|07|Apple|![](http://www.djcresswell.com/bloodwych/icons/7.gif)|Apple|![](http://www.djcresswell.com/bloodwych/icons/7.gif)|
-|08|1/3 Biscuit|![](http://www.djcresswell.com/bloodwych/icons/8.gif)|1/3 Biscuit|![](http://www.djcresswell.com/bloodwych/icons/8.gif)|
-|09|2/3 Biscuit|![](http://www.djcresswell.com/bloodwych/icons/9.gif)|2/3 Biscuit|![](http://www.djcresswell.com/bloodwych/icons/9.gif)|
-|0A|Biscuit|![](http://www.djcresswell.com/bloodwych/icons/10.gif)|Biscuit|![](http://www.djcresswell.com/bloodwych/icons/10.gif)|
-|0B|1/3 Chicken|![](http://www.djcresswell.com/bloodwych/icons/11.gif)|1/3 Chicken|![](http://www.djcresswell.com/bloodwych/icons/11.gif)|
+|01|Coinage|![](http://www.djcresswell.com/bloodwych/icons/001.gif)|Coinage|![](http://www.djcresswell.com/bloodwych/icons/001.gif)|
+|02|Common Keys|![](http://www.djcresswell.com/bloodwych/icons/002.gif)|Common Keys|![](http://www.djcresswell.com/bloodwych/icons/002.gif)|
+|03|Arrows|![](http://www.djcresswell.com/bloodwych/icons/003.gif)|Arrows|![](http://www.djcresswell.com/bloodwych/icons/003.gif)|
+|04|Elf Arrow|![](http://www.djcresswell.com/bloodwych/icons/004.gif)|Elf Arrow|![](http://www.djcresswell.com/bloodwych/icons/004.gif)|
+|05|1/3 Apple|![](http://www.djcresswell.com/bloodwych/icons/005.gif)|1/3 Apple|![](http://www.djcresswell.com/bloodwych/icons/005.gif)|
+|06|2/3 Apple|![](http://www.djcresswell.com/bloodwych/icons/006.gif)|2/3 Apple|![](http://www.djcresswell.com/bloodwych/icons/006.gif)|
+|07|Apple|![](http://www.djcresswell.com/bloodwych/icons/007.gif)|Apple|![](http://www.djcresswell.com/bloodwych/icons/007.gif)|
+|08|1/3 Biscuit|![](http://www.djcresswell.com/bloodwych/icons/008.gif)|1/3 Biscuit|![](http://www.djcresswell.com/bloodwych/icons/008.gif)|
+|09|2/3 Biscuit|![](http://www.djcresswell.com/bloodwych/icons/009.gif)|2/3 Biscuit|![](http://www.djcresswell.com/bloodwych/icons/009.gif)|
+|0A|Biscuit|![](http://www.djcresswell.com/bloodwych/icons/010.gif)|Biscuit|![](http://www.djcresswell.com/bloodwych/icons/010.gif)|
+|0B|1/3 Chicken|![](http://www.djcresswell.com/bloodwych/icons/011.gif)|1/3 Chicken|![](http://www.djcresswell.com/bloodwych/icons/011.gif)|
 
 01  ** Coinage**
 02   Common Keys
