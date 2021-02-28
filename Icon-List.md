@@ -1,5 +1,6 @@
 |ICONS| **BLOODWYCH ICON** |..| **BEXT ICON**|..|
 |00|Bag|![](http://www.djcresswell.com/bloodwych/icons/000.gif)|Bag|![](http://www.djcresswell.com/bloodwych/icons/000.gif)|
+
 |01|Coin|![](http://www.djcresswell.com/bloodwych/icons/001.gif)|Coin|![](http://www.djcresswell.com/bloodwych/icons/001.gif)|
 |02|Common Key|![](http://www.djcresswell.com/bloodwych/icons/002.gif)|Common Key|![](http://www.djcresswell.com/bloodwych/icons/002.gif)|
 |03|Arrow|![](http://www.djcresswell.com/bloodwych/icons/003.gif)|Arrow|![](http://www.djcresswell.com/bloodwych/icons/003.gif)|
