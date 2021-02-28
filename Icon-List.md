@@ -1,4 +1,4 @@
-other stuff first?
+List of icons used for Menu and Object definitions
 
 |OBJECT| **BLOODWYCH OBJECT** |..| **BEXT OBJECT** |..|
 | --- | --- | --- | --- | --- |
