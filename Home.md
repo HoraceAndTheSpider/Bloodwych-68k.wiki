@@ -37,8 +37,7 @@ The resource is broken down into the following sections;
 
 **Objects**
 * [Object Location Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Location-Data-Structure)
-* [BW Object Lookup Table](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Lookup-Table-(Bloodwych))
-* [BEXT Object Lookup Table](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Lookup-Table-(Extended-Levels))
+* [BW Object Lookup Table](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Lookup-Table)
 * [Object Definitions](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Definitions)
 
 **Combat & Magic**
