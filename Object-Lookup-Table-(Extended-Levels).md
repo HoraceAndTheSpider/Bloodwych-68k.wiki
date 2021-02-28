@@ -3,7 +3,7 @@ Objects in Bloodwych : Extended Levels are represented by the following codes, i
 
 |OBJECT| **BLOODWYCH OBJECT** ||| **BEXT OBJECT** |
 |OBJECT| **BLOODWYCH OBJECT** ||| **BEXT OBJECT** |
-
+| --- | --- | --- | --- | --- | --- |
 
 01  ** Coinage**
 02   Common Keys
