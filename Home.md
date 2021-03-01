@@ -44,7 +44,7 @@ The resource is broken down into the following sections;
 
 **Combat & Magic**
 * [Fighting Mechanics]()
-* [Spell Casting Mechanics]()
+* [Spell Casting Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Spell-Casting-Mechanics)
 * [Monster Spell List]()
 
 **Heroes**
