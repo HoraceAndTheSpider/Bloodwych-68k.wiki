@@ -5,7 +5,7 @@ The label [ObjectDefinitionsTable] in the sourcecode, at BW439[???] and BEXT[$EF
 This block of data is $154 bytes long, with 4 bytes per object
 
 |Example| Byte 1 | Byte 2 | Byte3 | Byte 4 |
-|---|---|---|---|
-||Icon|Colour|Name |
+|---|---|---|---|---|
+||Icon|Colour|Name|Name|
 ||2B|05|33|3D|
 ||||
