@@ -83,17 +83,7 @@ Such spells are always cast unmodified (no attack bonus/penalty).
 If a champion matches the spell or is wielding a wand matching the spell, the base attack is given in ** Table 3A: Matching spell**.
 Otherwise the base attack is given in **Table 3B: Non-matching spell**.
 
-+---------------------------------------+     +---------------------------------------+
-|   #Successes         Base attack      |     |   #Successes         Base attack      |
-|   ----------       ----------------   |     |   ----------       ----------------   |
-|     0 - 4           0 + (X - 0)/1     |     |     0 - 9           0 + (X - 0)/2     |
-|     5 - 14          5 + (X - 5)/2     |     |    10 - 29          5 + (X - 10)/4    |
-|    15 - 34         10 + (X - 15)/4    |     |    30 - 69         10 + (X - 30)/8    |
-|    35 - 74         15 + (X - 35)/8    |     |    70 - 127        15 + (X - 70)/16   |
-|    75 - 127        20 + (X - 75)/16   |     +---------------------------------------+
-+---------------------------------------+           Table 3B: Non-matching spell
-
-** Table 3: Matching/Non-Matching spells**
+**Table 3: Matching/Non-Matching spells**
 
 |Matching spell|---|Non-matching spell|---|
 |---|---|---|---|
@@ -103,9 +93,6 @@ Otherwise the base attack is given in **Table 3B: Non-matching spell**.
 |15-34|0 + (X - 10)/4 |30-69|0 + (X - 30)/8 |
 |35-74|0 + (X - 15)/8 |70-127|0 + (X - 70)/16 |
 |75-127|0 + (X - 20)/16 |||
-
-
-
 
 Here #Successes is the accumulated number of times the spell has succeeded. (The count stops increasing after 127 successes)
 
