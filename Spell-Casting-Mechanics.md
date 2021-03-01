@@ -93,24 +93,18 @@ Otherwise the base attack is given in **Table 3B: Non-matching spell**.
 |    75 - 127        20 + (X - 75)/16   |     +---------------------------------------+
 +---------------------------------------+           Table 3B: Non-matching spell
 
-** Table 3A: Matching spell**
+** Table 3: Matching/Non-Matching spells**
 
-|# Successes|Base Attack|
-|---|---|
-|0-4|0 + (X - 0)/1 |
-|5-14|0 + (X - 5)/2 |
-|15-34|0 + (X - 10)/4 |
-|35-74|0 + (X - 15)/8 |
-|75-127|0 + (X - 20)/16 |
+|Matching spell|---|Non-matching spell|---|
+|---|---|---|---|
+|# Successes|Base Attack|# Successes|Base Attack|
+|0-4|0 + (X - 0)/1 |0-9|0 + (X - 0)/2 |
+|5-14|0 + (X - 5)/2 |10-29|0 + (X - 10)/4 |
+|15-34|0 + (X - 10)/4 |30-69|0 + (X - 30)/8 |
+|35-74|0 + (X - 15)/8 |70-127|0 + (X - 70)/16 |
+|75-127|0 + (X - 20)/16 |||
 
-**Table 3B: Non-matching spell**.
 
-|# Successes|Base Attack|
-|---|---|
-|0-9|0 + (X - 0)/2 |
-|10-29|0 + (X - 10)/4 |
-|30-69|0 + (X - 30)/8 |
-|70-127|0 + (X - 70)/16 |
 
 
 Here #Successes is the accumulated number of times the spell has succeeded. (The count stops increasing after 127 successes)
