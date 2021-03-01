@@ -1,4 +1,4 @@
-In the context of the routine [Click_LaunchSpellFromBook], the two unknown bytes in the champion data structure are used this way:
+In the context of the routine [Click_LaunchSpellFromBook], the two bytes in the champion data structure are used this way:
 
 Byte $13 is the number of the spell that the player attempts to cast.
 Byte $14  is the spell power boost gained by spending additional mana.
