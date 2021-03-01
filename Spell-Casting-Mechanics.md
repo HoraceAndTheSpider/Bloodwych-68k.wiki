@@ -16,19 +16,49 @@ Attempting to cast a spell always reduces vitality (Byte 07) by 4 to a minimum o
 
 Each spell has a base mana cost that is derived from the first row of **Table 1: Spells**
 
-||||||||||||||||||||||||||||||||||
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|SpellCost|||||||||||||||||||||||||||||||||
-|Difficulty|||||||||||||||||||||||||||||||||
-
-+----------------------------------------------------------------------------------------------------------------------------------------------+
-|               1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25  26  27  28  29  30  31  32  |
-|              ------------------------------------------------------------------------------------------------------------------------------  |
-| Spellcost     1   2   2   1   1   2   2   3   1   3   2   5   2   2   4   5   3   3   7   3   4   4   2   5   8   3   7   4   5   6   6   4  |
-| Difficulty   14  15  14  14  13  14  14  15  14  15  14  18  15  15  17  16  15  16  36  16  17  19  14  18  24  16  22  16  17  19  18  16  |
-+----------------------------------------------------------------------------------------------------------------------------------------------+
-                                                            
-
+|Spell Number|Name|Class|Spellcost|Difficulty|
+|---|---|---|---|---|
+|1|Amour|Serpent (Green)|1|1  |
+|2|Terror|Chaos (Yellow)|2| 2 |
+|3|Vitalise|Dragon (Red)|2| 3 |
+|4|Beguile|Moon (Blue)|1| 4 |
+|5|Deflect|Chaos (Yellow)|1| 5 |
+|6|Magelock|Dragon (Red)|2| 6 |
+|7|Conceal|Moon (Blue)|2| 7 |
+|8|Warpower|Serpent (Green)|3| 8 |
+|9|Missile|Dragon (Red)|1| 9 |
+|10|Vanish|Moon (Blue)|3|10 |
+|11|Paralyze|Serpent (Green)|2|11 |
+|12|Alchemy|Chaos (Yellow)|5|12 |
+|13|Confuse|Moon (Blue)|2|13 |
+|14|Levitate|Serpent (Green)|2|14 |
+|15|Antimage|Chaos (Yellow)|4|15 |
+|16|Recharge|Dragon (Red)|5|16 |
+|17|TrueView|Moon (Blue)|3|17 |
+|18|Renew|Serpent (Green)|3|18 |
+|19|Vivify|Chaos (Yellow)|7|19 |
+|20|Dispell|Dragon (Red)|3|20 |
+|21|Firepath|Dragon (Red)|4|21 |
+|22|Illusion|Moon (Blue)|4|22 |
+|23|Compass|Serpent (Green)|2|23 |
+|24|Spelltap|Chaos (Yellow)|5|24 |
+|25|Disrupt||8|25 |
+|26|Fireball|Dragon (Red)|3|26 |
+|27|Wychwind|Moon (Blue)|7|27 |
+|28|ArcBolt|Serpent (Green)|4|28 |
+|29|Formwall|Serpent (Green)|5|29 |
+|30|Summon|Chaos (Yellow)|6|30 |
+|31|Blaze|Dragon (Red)|6|31 |
+|32|MindRock|Moon (Blue)|4|32 |
+||||||
+|33|Protect|Ancient (Pink)|||
+|34|Phaze|Ancient (Pink)|||
+|35|Enhance|Ancient (Pink)|||
+|36|Inferno|Ancient (Pink)|||
+|37|Nullify|Ancient (Pink)|||
+|38|Restore|Ancient (Pink)|||
+|39|Spray|Ancient (Pink)|||
+|40|Vortex|Ancient (Pink)|||
 
 The base mana cost is
 
