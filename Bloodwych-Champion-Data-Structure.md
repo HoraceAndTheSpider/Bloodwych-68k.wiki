@@ -57,8 +57,8 @@ Each byte of data sets out differing information for the champion, defined as fo
 -   Byte 10 = Food Level (max C7)
 -   Byte 11 = Current Worn Spell (08 = Amour etc..)
 -   Byte 12 = Current Worn Hand Amour
--   Byte 13 = Related to spell (Unsure how)
--   Byte 14 = Related to spell cost (Unsure how)
+-   Byte 13 = Number of the Spell that the player attempts to cast
+-   Byte 14 = Spell power boost gained by spending additional mana
 -   Byte 15 = Spell Cool Down Timer
 -   Byte 16 = X position
 -   Byte 17 = Y Position
