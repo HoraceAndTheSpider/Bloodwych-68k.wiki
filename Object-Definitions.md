@@ -9,5 +9,7 @@ This block of data is $154 bytes long, with 4 bytes per object
 |2B|05|33|3D|
 |![](http://www.djcresswell.com/bloodwych/icons/BW_02B.png)|Green|Long|Bow|
 
-The Object's Icon is determined according the the main Tile sheet, which is 20 tiles wide by 6 tiles tall. A full list of all available icons are detailed here:  ![Icon List](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Icon-List)
+The Object's Icon is determined according the the main Tile sheet, which is 20 tiles wide by 6 tiles tall. A full list of all available icons are detailed here:  ![**Icon List**](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Icon-List)
+
+
 
