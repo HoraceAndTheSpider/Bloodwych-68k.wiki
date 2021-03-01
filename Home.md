@@ -70,15 +70,15 @@ The resource is broken down into the following sections;
 * [Quickstart Defaults]()
 
 
-Contributions have been made by:
+Notable Contributions to the project have been made by:
 
 | User|From|Contribution|
 |---|---|---|
 |**HoraceAndTheSpider**| UltimateAmiga Forum Admin | Code Investigation and Project Lead|
 |**BruceUncle**| UltimateAmiga Forum User | Creating the ReSource Files and compilable Dissassembly|
 |**bit**| DungeonMaster Forum User | Dissassembly comparisons with ST, Grpahics Routines and more|
-|**adrazar**| AmosFactory Forum User | Creating the ReSource Files and compilable Dissassembly|
-|**Mr Flay**| UltimateAmiga Forum User | Spell Casting Mechanics|
-|**123**| UltimateAmiga Forum User | 123|
-|**123**| UltimateAmiga Forum User | 123|
-|**123**| UltimateAmiga Forum User | 123|
+|**adrazar**| AmosFactory Forum User | Spell Casting Mechanics|
+|**MadMunky**| UltimateAmiga Forum User | HTML Port|
+|**Wishbone**| UltimateAmiga Forum User | HTML Port|
+|**Mr Flay**| UltimateAmiga Forum User | Further work on Game Recration (C++)|
+|**Torico**| UltimateAmiga Forum User | Testing of Modifications|
