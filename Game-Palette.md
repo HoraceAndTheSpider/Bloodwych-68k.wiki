@@ -8,7 +8,7 @@ Sprites drawn into the main game display use colours 4 (Lightest grey) 8 (Light 
 ![](https://djcresswell.com/bloodwych/examples/dragon-sprite.png)
 
 
-|||||||
+|#||Entry|#||Entry|
 |---|---|---|---|---|---|
 |0|![](https://djcresswell.com/bloodwych/palette/0.png)|$0000|8|![](https://djcresswell.com/bloodwych/palette/8.png)|$048E|
 |1|![](https://djcresswell.com/bloodwych/palette/1.png)|$0444|9|![](https://djcresswell.com/bloodwych/palette/9.png)|$0821|
