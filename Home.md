@@ -68,3 +68,17 @@ The resource is broken down into the following sections;
 * [Keyboard Controls](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Keyboard-Controls)
 * [Joystick / Mouse Control]()
 * [Quickstart Defaults]()
+
+
+Contributions have been made by:
+
+| User|From|Contribution|
+|---|---|---|
+|**HoraceAndTheSpider**| UltimateAmiga Forum Admin | Code Investigation and Project Lead|
+|**BruceUncle**| UltimateAmiga Forum User | Creating the ReSource Files and compilable Dissassembly|
+|**bit**| DungeonMaster Forum User | Dissassembly comparisons with ST, Grpahics Routines and more|
+|**adrazar**| AmosFactory Forum User | Creating the ReSource Files and compilable Dissassembly|
+|**Mr Flay**| UltimateAmiga Forum User | Spell Casting Mechanics|
+|**123**| UltimateAmiga Forum User | 123|
+|**123**| UltimateAmiga Forum User | 123|
+|**123**| UltimateAmiga Forum User | 123|
