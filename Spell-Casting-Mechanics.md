@@ -97,7 +97,14 @@ Otherwise the base attack is given in **Table 3B: Non-matching spell**.
 Here #Successes is the accumulated number of times the spell has succeeded. (The count stops increasing after 127 successes)
 
 
-The base attack is adjusted by caster class:
+The base attack is adjusted by caster class, **Table 4: Class bonuses**
+
+|Class|Matching Bonus|Level Bonus|
+|---|---|---|
+|Warrior|3|+2 / 4 levels|
+|Wizard|5|+2 / 1 level|
+|Adventurer|4|+2 / 2 levels|
+|Cutpurse|4|+2 / 4 levels|
 
 +---------------------------------------------------+
 |  Class:       Matching bonus       Level bonus    |
@@ -107,7 +114,7 @@ The base attack is adjusted by caster class:
 |  Adventurer         +4            +2 / 2 levels   |
 |  Cutpurse           +4            +2 / 4 levels   |
 +---------------------------------------------------+
-               Table 4: Class bonuses
+               
 
 
 The matching bonus of Table 4 applies when the champion matches the spell. If the champion does not match but is wielding a wand that matches the spell, a matching bonus of +3 is used instead.
