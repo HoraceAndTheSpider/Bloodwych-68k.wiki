@@ -78,7 +78,7 @@ List of icons used for Menu and Object definitions
 |049|Blank|![](http://www.djcresswell.com/bloodwych/icons/BW_049.png)|Blank|![](http://www.djcresswell.com/bloodwych/icons/BEXT_049.png)|
 |04A|Surround Square|![](http://www.djcresswell.com/bloodwych/icons/BW_04A.png)|Surround Square|![](http://www.djcresswell.com/bloodwych/icons/BEXT_04A.png)|
 |04B|Warrior Icon (Spade)|![](http://www.djcresswell.com/bloodwych/icons/BW_04B.png)|Warrior Icon (Spade)|![](http://www.djcresswell.com/bloodwych/icons/BEXT_04B.png)|
-|04C |Wizard Icon (Club)|![](http://www.djcresswell.com/bloodwych/icons/BW_04C .png)|Wizard Icon (Club)|![](http://www.djcresswell.com/bloodwych/icons/BEXT_04C .png)|
+|04C |Wizard Icon (Club)|![](http://www.djcresswell.com/bloodwych/icons/BW_04C.png)|Wizard Icon (Club)|![](http://www.djcresswell.com/bloodwych/icons/BEXT_04C.png)|
 |04D|Adventurer Icon (Heart)|![](http://www.djcresswell.com/bloodwych/icons/BW_04D.png)|Adventurer Icon (Heart)|![](http://www.djcresswell.com/bloodwych/icons/BEXT_04D.png)|
 |04E|Cutpurse Icon (Diamond)|![](http://www.djcresswell.com/bloodwych/icons/BW_04E.png)|Cutpurse Icon (Diamond)|![](http://www.djcresswell.com/bloodwych/icons/BEXT_04E.png)|
 |04F|Spell Star (Blank)|![](http://www.djcresswell.com/bloodwych/icons/BW_04F.png)|Spell Star (Blank)|![](http://www.djcresswell.com/bloodwych/icons/BEXT_04F.png)|
