@@ -19,6 +19,7 @@ The Colour data is used for recolouring of specific items. Graphics drawn whcih 
 Details regard the Game Palette are here [**Game Palette**](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Game-Palette)
 
 **Floor Shape** [ObjectFloorShapeTable] 
+
 The $55 (85) bytes contained at this point denote consecutively the object's shape as it appears on the floor.
 
 ![](https://djcresswell.com/bloodwych/examples/objects2.png)
@@ -38,8 +39,12 @@ The $55 (85) bytes contained at this point denote consecutively the object's sha
 
 **Floor Object Colour** [ObjectColourSets]
 
+The $55 (85) bytes contained at this point denote consecutively the object's colour set to be used as it appears on the floor. These are a pre-defined set of available palletes which are located in blocks of multiple bytes at [FloorObjectPalettes]
+
+** section incomplete **
 
 **Available Colour Sets** [FloorObjectPalettes]
+
 
 
 **Raw Graphic Data** [FloorObjectShapeHeights] [FloorObjectGraphicOffsets]
