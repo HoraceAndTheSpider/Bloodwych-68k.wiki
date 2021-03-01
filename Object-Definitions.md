@@ -23,18 +23,18 @@ The $55 (85) bytes contained at this point denote consecutively the object's sha
 
 ![](https://djcresswell.com/bloodwych/examples/objects2.png)
 
-|#|Shape|#|Shape|
-|---|---|---|---|
-|0|Potion | | |
-|1|Key | | |
-|2|Coin | | |
-|3|Apple | | |
-|4|Biscuit | | |
-|5|Chicken | | |
-|6|Body | | |
-|7|Bone | | |
-|8|Wand | | |
-|9|N'Egg | | |
+|#|Shape|#|Shape|#|Shape|
+|---|---|---|---|---|---|
+|00|Potion | 0A| 1/2 Apple|14|Crossbow|
+|01|Key | 0B| Bota|15|Bow|
+|02|Coin | 0C| Ring|16|Arrows|
+|03|Apple | 0D| Crystal|17|Staff|
+|04|Biscuit | 0E| Gloves|18|Blade|
+|05|Chicken | 0F| Permit|19|Armour|
+|06|Body | 10| Book|1A|Large Shield|
+|07|Bone | 11| Small Shield|||
+|08|Wand | 12| Sword|||
+|09|N'Egg | 13| Axe|||
 
 **Floor Object Colour** [ObjectColourSets]
 
