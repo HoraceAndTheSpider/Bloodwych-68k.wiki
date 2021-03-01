@@ -65,14 +65,17 @@ The base mana cost is
      2 * (Spellcost + 1)
 
 e.g. spell 10 has base cost 8.
-If an attack bonus/penalty is applied to the spell (Byte 14), the base value is adjusted according to the next table.
+If an attack bonus/penalty is applied to the spell (Byte 14), the base value is adjusted according to **Table 2: Attack modifiers**
 
 +--------------------------------------------------------------------------------------------------+
 | Attack modifier   ..  -3  -2  -1   0   +1   +2   +3   +4   +5   +6   +7   +8   +9  +10  +11  +12 |
 |                   ------------------------------------------------------------------------------ |
 | Additional mana   ..  -3  -2  -1   0    3    6   10   15   21   28   36   45   55   66   78   91 |
 +--------------------------------------------------------------------------------------------------+
-                                   Table 2: Attack modifiers
+        
+|Attack modifier  |-3|-2|-1|0|+1|+2|+3|+4|+5|+6|+7|+8|+9|+10|+11|+12|  
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|                     
+|Additional mana  |-3|-2|-1|0|+3|+6|+10|+15|+21|+28|+36|+45|+55|+66|+78|+91|                        
 
 Mana used on a single spell can't exceed 99.
 
