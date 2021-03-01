@@ -4,9 +4,8 @@ The label [ObjectDefinitionsTable] in the sourcecode, at BW439[???] and BEXT[$EF
 
 This block of data is $154 bytes long, with 4 bytes per object
 
-| Byte 1 | Byte 2 | Byte3 | Byte 4 |
+| Icon/Byte 1 | Colour/Byte 2 | Name 1/Byte3 | Name 2/Byte 4 |
 |---|---|---|---|
-|Icon|Colour|Name|Name|
 |2B|05|33|3D|
 |![](http://www.djcresswell.com/bloodwych/icons/BW_02B.png)|Green|Long|Bow|
 
