@@ -70,7 +70,7 @@ The resource is broken down into the following sections;
 * [Quickstart Defaults]()
 
 
-Notable Contributions to the project have been made by:
+Notable Contributions, and general thanks for input into the project go to:
 
 | User|From|Contribution|
 |---|---|---|
