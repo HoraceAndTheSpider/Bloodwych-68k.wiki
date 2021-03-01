@@ -1,0 +1,11 @@
+Objects are defined via a number of tabled references.
+
+The label [ObjectDefinitionsTable] in the sourcecode, at BW439[???] and BEXT[$EF4A] respectively is used to give initial definitions for all 85 objects.
+
+This block of data is $154 bytes long, with 4 bytes per object
+
+|Example| Byte 1 | Byte 2 | Byte3 | Byte 4 |
+|---|---|---|---|
+||Icon|Colour|Name |
+||2B|05|33|3D|
+||||
