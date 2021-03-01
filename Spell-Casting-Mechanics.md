@@ -66,12 +66,6 @@ The base mana cost is
 
 e.g. spell 10 has base cost 8.
 If an attack bonus/penalty is applied to the spell (Byte 14), the base value is adjusted according to **Table 2: Attack modifiers**
-
-+--------------------------------------------------------------------------------------------------+
-| Attack modifier   ..  -3  -2  -1   0   +1   +2   +3   +4   +5   +6   +7   +8   +9  +10  +11  +12 |
-|                   ------------------------------------------------------------------------------ |
-| Additional mana   ..  -3  -2  -1   0    3    6   10   15   21   28   36   45   55   66   78   91 |
-+--------------------------------------------------------------------------------------------------+
         
 |Attack modifier  |-3|-2|-1|0|+1|+2|+3|+4|+5|+6|+7|+8|+9|+10|+11|+12|  
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|                     
@@ -84,10 +78,10 @@ Such spells are always cast unmodified (no attack bonus/penalty).
 
 
 
-Casting success
+**Casting success**
 
-If a champion matches the spell or is wielding a wand matching the spell, the base attack is given in Table 3A.
-Otherwise the base attack is given in Table 3B.
+If a champion matches the spell or is wielding a wand matching the spell, the base attack is given in ** Table 3A: Matching spell**.
+Otherwise the base attack is given in **Table 3B: Non-matching spell**.
 
 +---------------------------------------+     +---------------------------------------+
 |   #Successes         Base attack      |     |   #Successes         Base attack      |
@@ -98,7 +92,26 @@ Otherwise the base attack is given in Table 3B.
 |    35 - 74         15 + (X - 35)/8    |     |    70 - 127        15 + (X - 70)/16   |
 |    75 - 127        20 + (X - 75)/16   |     +---------------------------------------+
 +---------------------------------------+           Table 3B: Non-matching spell
-         Table 3A: Matching spell
+
+** Table 3A: Matching spell**
+
+|# Successes|Base Attack|
+|---|---|
+|0-4|0 + (X - 0)/1 |
+|5-14|0 + (X - 5)/2 |
+|15-34|0 + (X - 10)/4 |
+|35-74|0 + (X - 15)/8 |
+|75-127|0 + (X - 20)/16 |
+
+**Table 3B: Non-matching spell**.
+
+|# Successes|Base Attack|
+|---|---|
+|0-9|0 + (X - 0)/2 |
+|10-29|0 + (X - 10)/4 |
+|30-69|0 + (X - 30)/8 |
+|70-127|0 + (X - 70)/16 |
+
 
 Here #Successes is the accumulated number of times the spell has succeeded. (The count stops increasing after 127 successes)
 
@@ -123,7 +136,9 @@ Next the attack bonus/penalty from mana adjustment (Byte 14) is added to the res
 A further +5 is added if a PowerStaff is equipped.
 
 Now subtract the spell difficulty found in Table 1.
+
 Finally the Spell Cool Down Timer (Byte 15), is subtracted from the result. Only half the Spell Cool Down Timer is subtracted if spell, equipped wand and champion are all matching.
+
 Spell Cool Down Timer then increases by Spellcost+5 (ref. Table 1) to a maximum of 100.
 
 
