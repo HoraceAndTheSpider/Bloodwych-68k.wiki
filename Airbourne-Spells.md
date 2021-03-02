@@ -1,0 +1,21 @@
+|# |Spell||
+|---|---|---|
+|80 | FIREBALL| |
+|81 | WYCHWIND||
+|82 | ARC BOLT| |
+|83 | DISRUPT| |
+|84 | BLAZE| |
+|85 | FIREBALL| |
+|86 | FLYING VIVIFY| |
+|87 | FIREPATH| |
+|88 | ARROW| |
+|89 | ELF ARROW| |
+|8A | MISSILE| |
+|8B | CONFUSE| |
+|8C | PARALYZE| |
+|8D | BIGILE | |
+|8E | FULL SPELLTAP | |
+|8F | TERROR | | 
+|91 | RED SPELL | NO EFFECT?| 
+|92 | GREEN SPELL | NO EFFECT?| 
+|93 | BLUE SPELL | NO EFFECT?| 
