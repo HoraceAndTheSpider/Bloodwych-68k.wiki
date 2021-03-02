@@ -45,7 +45,7 @@ The resource is broken down into the following sections;
 **Combat & Magic**
 * [Fighting Mechanics]()
 * [Spell Casting Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Spell-Casting-Mechanics)
-* [Monster Spell List]()
+* [Airbourne Spells](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Airbourne-Spells)
 
 **Heroes**
 * [BW Champion Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Bloodwych-Champion-Data-Structure)
@@ -57,6 +57,7 @@ The resource is broken down into the following sections;
 * [Monster Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Data-Structure)
 * [Monster Data Structure (Live)](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Data-Structure-(Live))
 * [Monster Lookup Table](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Lookup-Table)
+* [Monster Attack Spells](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Attack-Spells)
 
 **Graphics**
 * [Atari ST Raw Data Format](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Atari-ST-Raw-Data-Format)
