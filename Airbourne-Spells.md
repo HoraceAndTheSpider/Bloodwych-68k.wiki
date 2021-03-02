@@ -1,3 +1,5 @@
+Airbourne 
+
 |# |Spell||
 |---|---|---|
 |80 | FIREBALL| |
@@ -19,3 +21,4 @@
 |91 | RED SPELL | NO EFFECT?| 
 |92 | GREEN SPELL | NO EFFECT?| 
 |93 | BLUE SPELL | NO EFFECT?| 
+|98 | INFERNO | BEXT| 
