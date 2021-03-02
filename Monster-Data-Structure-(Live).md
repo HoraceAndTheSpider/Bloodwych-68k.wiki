@@ -1,6 +1,6 @@
 At the start of each dungeon/tower the Monster data is 'unpacked' from it's original per-Tower Data as described under the section [Monster Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Data-Structure)
 
-There are 16 digits in BW which mark the number of monsters per tower at [$16B86] [UnpackedMonsters:]
+There are 16 digits which mark the number of monsters per tower at BW439 [$16B86] BEXT[$14EE6] [UnpackedMonsters:]
 
 As raw data the first line can be found as:
 
