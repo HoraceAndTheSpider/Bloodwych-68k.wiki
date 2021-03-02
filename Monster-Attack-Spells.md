@@ -1,6 +1,6 @@
 Monsters are able to cast from 16 spells in the following 'spellbook' stored at [MonsterAttackSpells] , address BEXT[1948]
 
-|MONSTER SPELL BOOK|Spell||
+|#|Spell|Spell ID|
 |---|---|---|
 |00 | Missile |$0A|
 |01 | Missile |$0A|
