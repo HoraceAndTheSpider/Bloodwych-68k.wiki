@@ -20,3 +20,5 @@ Monsters are able to cast from 16 spells in the following 'spellbook' stored at 
 |0F | Disrupt |$83|
 
 The 'Arc Bolt Machine' (as appears in the Dragon Tower of BW) is set to cast spell number $0B from this list permanently, in the routine [AttackType_ArcBoltMachine]
+
+A list of the possible spells which can be cast can be found at [Airbourne Spells](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Airbourne-Spells)
