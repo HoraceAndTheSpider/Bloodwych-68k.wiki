@@ -12,7 +12,7 @@ As raw data the first line can be found as:
 *    Byte 03 -          / Action Countdown
 *    Byte 04 - Floor
 *    Byte 05 - 0
-*    Byte 06 - (Matcbes Level Below)
+*    Byte 06 - (Matches Level Below)
 *    Byte 07 - Level
 *    Byte 08 - HitPoints (Word Length) 
 *    n/a
