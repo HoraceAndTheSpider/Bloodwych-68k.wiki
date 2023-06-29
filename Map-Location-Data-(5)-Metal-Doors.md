@@ -46,3 +46,20 @@ It may be possible by leaving these standard locking options in place, and addit
 **Location Occupancy**
 
 The value of C determines the current occupancy of this location, as previously defined in: Map-Location Data - (0) Spaces
+
+
+
+Locks
+
+The colours of the locks (in the order in which the keys are listed)
+
+In BEXT:
+adrB_00C16C:
+	dc.b	$01	;01
+	dc.b	$09	;09
+	dc.b	$04	;04
+	dc.b	$06	;06
+	dc.b	$0D	;0D
+	dc.b	$0C	;0C
+	dc.b	$07	;07
+	dc.b	$0E	;0E
