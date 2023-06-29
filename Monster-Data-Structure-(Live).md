@@ -23,3 +23,5 @@ As raw data the first line can be found as:
 *    Byte 0E - 0
 *    Byte 0F - 0
 
+
+In BEXT you will find this in the live memory address $14EE6
