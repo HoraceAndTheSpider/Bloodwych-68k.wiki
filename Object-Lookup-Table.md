@@ -7,9 +7,6 @@ Objects in Bloodwych and in th Extended Levels are represented by the following 
 |03|Arrows|![](http://www.djcresswell.com/bloodwych/objects/003.png)|Arrows|![](http://www.djcresswell.com/bloodwych/objects/003.png)|
 |04|Elf Arrow|![](http://www.djcresswell.com/bloodwych/objects/004.png)|Elf Arrow|![](http://www.djcresswell.com/bloodwych/objects/004.png)|
 |05|1/3 Apple|![](http://www.djcresswell.com/bloodwych/objects/005.png)|1/3 Apple|![](http://www.djcresswell.com/bloodwych/objects/005.png)|
-|03|Arrows|![](http://www.djcresswell.com/bloodwych/objects/003.png)|Arrows|![](http://www.djcresswell.com/bloodwych/objects/003.png)|
-|04|Elf Arrow|![](http://www.djcresswell.com/bloodwych/objects/004.png)|Elf Arrow|![](http://www.djcresswell.com/bloodwych/objects/004.png)|
-|05|1/3 Apple|![](http://www.djcresswell.com/bloodwych/objects/005.png)|1/3 Apple|![](http://www.djcresswell.com/bloodwych/objects/005.png)|
 |06|2/3 Apple|![](http://www.djcresswell.com/bloodwych/objects/006.png)|2/3 Apple|![](http://www.djcresswell.com/bloodwych/objects/006.png)|
 |07|Apple|![](http://www.djcresswell.com/bloodwych/objects/007.png)|Apple|![](http://www.djcresswell.com/bloodwych/objects/007.png)|
 |08|1/3 Biscuit|![](http://www.djcresswell.com/bloodwych/objects/008.png)|1/3 Biscuit|![](http://www.djcresswell.com/bloodwych/objects/008.png)|
