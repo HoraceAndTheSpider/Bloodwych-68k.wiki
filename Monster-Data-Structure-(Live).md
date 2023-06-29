@@ -17,9 +17,9 @@ As raw data the first line can be found as:
 *    Byte 08 - HitPoints (Word Length) 
 *    n/a
 *    Byte 0A - Type of Monster (Attack, Magic, Drone, Arc-Bolt)
-*    Byte 0D - Monster Form
+*    Byte 0B - Monster Form
 *    Byte 0C - 0
-*    Byte 0D - 0
+*    Byte 0D - 0 
 *    Byte 0E - 0
 *    Byte 0F - 0
 
