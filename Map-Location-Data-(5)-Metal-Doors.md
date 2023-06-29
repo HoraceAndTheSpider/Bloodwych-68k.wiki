@@ -25,13 +25,13 @@ Metal Doors can be locked in a variety of ways. To lock a door in such a way tha
 Once a door is locked, the type of lock will be determined by bits 4-6 of the (AB) byte. These bits can be converted to a number, from 0-7, which will determine this as follows;
 
    0 = Magelock
-   1 = Bronze lock
-   2 = Iron lock
-   3 = Serpent lock
-   4 = Chaos lock
-   5 = Dragon lock
-   6 = Moon lock
-   7 = Chromatic lock
+   1 = Bronze lock (Unlock with Object $50)
+   2 = Iron lock (Unlock with Object $51)
+   3 = Serpent lock (Unlock with Object $52)
+   4 = Chaos lock (Unlock with Object $53)
+   5 = Dragon lock (Unlock with Object $54)
+   6 = Moon lock (Unlock with Object $55)
+   7 = Chromatic lock (Unlock with Object $56)
 
 
 **'Void' Locked Doors**
@@ -54,12 +54,12 @@ Locks
 The colours of the locks (in the order in which the keys are listed)
 
 In BEXT:
-adrB_00C16C:
-	dc.b	$01	;01
-	dc.b	$09	;09
-	dc.b	$04	;04
-	dc.b	$06	;06
-	dc.b	$0D	;0D
-	dc.b	$0C	;0C
-	dc.b	$07	;07
-	dc.b	$0E	;0E
+```adrB_00C16C:
+	dc.b	1	;01
+	dc.b	9	;09
+	dc.b	4	;04
+	dc.b	6	;06
+	dc.b	D	;0D
+	dc.b	C	;0C
+	dc.b	7	;07
+	dc.b	E	;0E```
