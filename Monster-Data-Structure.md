@@ -43,10 +43,21 @@ By breaking this down by byte we can begin to understand what this data represen
 
 A = Type of Monster
    
-     This can be one of three values;
+Bloodwych
+     This can be one of the following values;
      0 - Normal Fighting Monster
      1 - Spell-casting Monster
-     3 - Arc Bolt Machine
+     2 - Normal Fighting Drone
+     3 - Spell-casting Drone
+     4 - Arc Bolt Machine
+
+BEXT
+     0 - Normal Fighting Monster
+     1 - Spell-casting Monster
+     2 - Normal Fighting Drone
+     3 - Spell-casting Drone
+     4 - Arc Bolt Machine
+     5 - Standing NPC
 
 B - The number of the tower floor on which the monster starts.
 
