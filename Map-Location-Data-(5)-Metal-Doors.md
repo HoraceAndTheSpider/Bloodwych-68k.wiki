@@ -54,12 +54,14 @@ Locks
 The colours of the locks (in the order in which the keys are listed)
 
 In BEXT:
-```adrB_00C16C:
-	dc.b	1	;01
-	dc.b	9	;09
-	dc.b	4	;04
-	dc.b	6	;06
-	dc.b	D	;0D
-	dc.b	C	;0C
-	dc.b	7	;07
-	dc.b	E	;0E```
+```
+adrB_00C16C:
+	dc.b	1	;01 - Grey
+	dc.b	9	;09 - Brown
+	dc.b	4	;04 - Grey
+	dc.b	6	;06 - Green
+	dc.b	D	;0D - Yellow
+	dc.b	C	;0C - Red
+	dc.b	7	;07 - Blue
+	dc.b	E	;0E - White
+```
