@@ -60,6 +60,11 @@ Each spell has a base mana cost that is derived from the first row of **Table 1:
 |39|Spray|Ancient (Pink)|||
 |40|Vortex|Ancient (Pink)|||
 
+Spell Cost Table Locations:
+BW439[685E]
+BW439(64DA MEM)
+
+
 The base mana cost is
 
      2 * (Spellcost + 1)
