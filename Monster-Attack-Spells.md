@@ -1,4 +1,4 @@
-Monsters are able to cast from 16 spells in the following 'spellbook' stored at [MonsterAttackSpells] , address BEXT[1948]
+Monsters are able to cast from 16 spells in the following 'spellbook' stored at [MonsterAttackSpells] , address BEXT[1948] BW439[15C6]
 
 |#|Spell|Spell ID|
 |---|---|---|
