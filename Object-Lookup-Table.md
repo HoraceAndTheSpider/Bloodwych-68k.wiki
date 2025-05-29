@@ -67,8 +67,8 @@ Objects in Bloodwych and in th Extended Levels are represented by the following 
 |3F|Power Staff|![](http://www.djcresswell.com/bloodwych/objects/080.png)|Power Staff|![](http://www.djcresswell.com/bloodwych/objects/080.png)|
 |40|Blodwyn (RIP)|![](http://www.djcresswell.com/bloodwych/objects/081.png)|Blodwyn (RIP)|![](http://www.djcresswell.com/bloodwych/objects/081.png)|
 |41|Murlock (RIP)|![](http://www.djcresswell.com/bloodwych/objects/082.png)|Murlock (RIP)|![](http://www.djcresswell.com/bloodwych/objects/082.png)|
-|42|Elenor (RIP)|![](http://www.djcresswell.com/bloodwych/objects/083.png)|Elenor (RIP)|![](http://www.djcresswell.com/bloodwych/objects/083.png)|
-|43|Roseanne (RIP)|![](http://www.djcresswell.com/bloodwych/objects/084.png)|Roseanne (RIP)|![](http://www.djcresswell.com/bloodwych/objects/084.png)|
+|42|Eleanor (RIP)|![](http://www.djcresswell.com/bloodwych/objects/083.png)|Elenor (RIP)|![](http://www.djcresswell.com/bloodwych/objects/083.png)|
+|43|Rosanne (RIP)|![](http://www.djcresswell.com/bloodwych/objects/084.png)|Roseanne (RIP)|![](http://www.djcresswell.com/bloodwych/objects/084.png)|
 |44|Astroth (RIP)|![](http://www.djcresswell.com/bloodwych/objects/082.png)|Astroth (RIP)|![](http://www.djcresswell.com/bloodwych/objects/082.png)|
 |45|Zothen (RIP)|![](http://www.djcresswell.com/bloodwych/objects/083.png)|Zothen (RIP)|![](http://www.djcresswell.com/bloodwych/objects/083.png)|
 |46|Baldrick (RIP)|![](http://www.djcresswell.com/bloodwych/objects/084.png)|Baldrick (RIP)|![](http://www.djcresswell.com/bloodwych/objects/084.png)|
