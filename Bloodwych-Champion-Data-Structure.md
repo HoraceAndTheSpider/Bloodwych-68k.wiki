@@ -70,3 +70,5 @@ Each byte of data sets out differing information for the champion, defined as fo
 -   Byte 1D = XP to next level (Starts at 255 and then as you hit monsters this is reduced down to 00 and Byte 1C is changed to FF)
 -   Byte 1E = Amount of spells to buy from the fairy
 -   Byte 1F = ?
+
+$EEA8 (Long) - player 1 items held quantity , item
