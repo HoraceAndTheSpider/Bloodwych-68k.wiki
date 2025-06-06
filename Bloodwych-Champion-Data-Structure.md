@@ -71,6 +71,9 @@ Each byte of data sets out differing information for the champion, defined as fo
 -   Byte 1E = Amount of spells to buy from the fairy
 -   Byte 1F = ?
 
+
 $EEA8 (Long) - player 1 items held quantity , item
+
 $EE98 (Long) - player 1 x/y coord
-$EE90 (Word) - player 1 floor
+
+$EED4 (Word) - player 1 floor
