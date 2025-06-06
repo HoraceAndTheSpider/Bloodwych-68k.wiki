@@ -73,4 +73,4 @@ Each byte of data sets out differing information for the champion, defined as fo
 
 $EEA8 (Long) - player 1 items held quantity , item
 $EE98 (Long) - player 1 x/y coord
-$EE9C (Word) - player 1 floor
+$EE90 (Word) - player 1 floor
