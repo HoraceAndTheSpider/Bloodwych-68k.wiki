@@ -28,7 +28,7 @@ Memory Location: ($EB2A - tbc)
 
 Bloodwyn Stats - SPS439 addresses
 File Location: [$E7A6] - Bloodwyn Stats
-Memory Location: ($ - tbc)
+Memory Location: ($EB2A)
 
 
 **Example Data:**
