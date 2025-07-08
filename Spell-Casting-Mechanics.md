@@ -88,6 +88,8 @@ Such spells are always cast unmodified (no attack bonus/penalty).
 If a champion matches the spell or is wielding a wand matching the spell, the base attack is given in ** Table 3A: Matching spell**.
 Otherwise the base attack is given in **Table 3B: Non-matching spell**.
 
+The Success Table is at BW439 MEM $EE3C - beginning with Blodwyn / Armour
+
 **Table 3: Matching/Non-Matching spells**
 
 |Matching spell|---|Non-matching spell|---|
