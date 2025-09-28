@@ -16,8 +16,8 @@ The following details where the player's position data is stored in memory and a
 * Memory X/Y coords : $EEFA (longwords) 
 * Memory Floor : $EF3E (Word) or £EF3F (+$3C ?? diff)
 
-* Savefile Offset X/Y coords : D0
-* Savefile Offset Floor : 0C
+* Savefile Offset X/Y coords : $3D0
+* Savefile Offset Floor : $40C
 
 
 
@@ -25,10 +25,10 @@ The following details where the player's position data is stored in memory and a
 
 ## **BLUE PLAYER (PLAYER 1)**
 * Memory X/Y coords : $F9F4 (longwords) 
-* Memory Floor : $FA30 (Word) or $FA31 (+C diff)
+* Memory Floor : $FA30 (Word) or $FA31 (+$3C diff)
 
-* Savefile Offset X/Y coords : 6E
-* Savefile Offset Floor : AA
+* Savefile Offset X/Y coords : $46E
+* Savefile Offset Floor : $4AA
 
 
 
@@ -36,5 +36,5 @@ The following details where the player's position data is stored in memory and a
 * Memory X/Y coords : $FA56 (longwords) 
 * Memory Floor : $FA92 (Word) or $FA93 (+C diff)
 
-* Savefile Offset X/Y coords : D0
-* Savefile Offset Floor : 0C
+* Savefile Offset X/Y coords : $4D0
+* Savefile Offset Floor : $50C
