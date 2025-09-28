@@ -7,8 +7,8 @@ The following details where the player's position data is stored in memory and a
 * Memory X/Y coords : $EE98 (longwords) 
 * Memory Floor : $EED4 (Word) or $EED5 (+$3C diff)
 
-* Savefile Offset X/Y coords : $46E
-* Savefile Offset Floor : $4AA
+* Savefile Offset X/Y coords : $36E
+* Savefile Offset Floor : $3AA
 
 
 
