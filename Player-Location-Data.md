@@ -34,7 +34,7 @@ The following details where the player's position data is stored in memory and a
 
 ## **RED PLAYER (PLAYER 2)**
 * Memory X/Y coords : $FA56 (longwords) 
-* Memory Floor : $FA92 (Word) or $FA93 (+C diff)
+* Memory Floor : $FA92 (Word) or $FA93 (+$3C diff)
 
 * Savefile Offset X/Y coords : $4D0
 * Savefile Offset Floor : $50C
