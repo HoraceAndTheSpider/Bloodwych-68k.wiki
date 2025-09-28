@@ -12,7 +12,7 @@ The following details where the player's position data is stored in memory and a
 
 
 
-**RED PLAYER (PLAYER 2)**
+## **RED PLAYER (PLAYER 2)**
 * Memory X/Y coords : $EEFA (longwords) 
 * Memory Floor : $EF3E (Word) or EF3F (+C ?? diff)
 
@@ -23,7 +23,7 @@ The following details where the player's position data is stored in memory and a
 
 # **BEXT43**
 
-**BLUE PLAYER (PLAYER 1)**
+## **BLUE PLAYER (PLAYER 1)**
 * Memory X/Y coords : $F9F4 (longwords) 
 * Memory Floor : $FA30 (Word) or $FA31 (+C diff)
 
@@ -32,7 +32,7 @@ The following details where the player's position data is stored in memory and a
 
 
 
-**RED PLAYER (PLAYER 2)**
+## **RED PLAYER (PLAYER 2)**
 * Memory X/Y coords : $FA56 (longwords) 
 * Memory Floor : $FA92 (Word) or $FA93 (+C diff)
 
