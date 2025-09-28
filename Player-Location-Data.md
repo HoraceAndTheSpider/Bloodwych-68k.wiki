@@ -1,9 +1,9 @@
 The following details where the player's position data is stored in memory and as an position offset in savedata files.
 
 
-**BW439**
+# **BW439**
 
-BLUE PLAYER (PLAYER 1)
+**BLUE PLAYER (PLAYER 1)**
 * Memory X/Y coords : $EE98 (longwords) 
 * Memory Floor : $EED4 (Word) or EED5 (+C diff)
 
@@ -11,7 +11,8 @@ BLUE PLAYER (PLAYER 1)
 * Savefile Offset Floor : AA
 
 
-RED PLAYER (PLAYER 2)
+
+**RED PLAYER (PLAYER 2)**
 * Memory X/Y coords : $EEFA (longwords) 
 * Memory Floor : $EF3E (Word) or EF3F (+C ?? diff)
 
@@ -19,9 +20,10 @@ RED PLAYER (PLAYER 2)
 * Savefile Offset Floor : 0C
 
 
-**BEXT43**
 
-BLUE PLAYER (PLAYER 1)
+# **BEXT43**
+
+**BLUE PLAYER (PLAYER 1)**
 * Memory X/Y coords : $F9F4 (longwords) 
 * Memory Floor : $FA30 (Word) or $FA31 (+C diff)
 
@@ -29,7 +31,8 @@ BLUE PLAYER (PLAYER 1)
 * Savefile Offset Floor : AA
 
 
-RED PLAYER (PLAYER 2)
+
+**RED PLAYER (PLAYER 2)**
 * Memory X/Y coords : $FA56 (longwords) 
 * Memory Floor : $FA92 (Word) or $FA93 (+C diff)
 
