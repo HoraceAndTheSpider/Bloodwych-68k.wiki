@@ -3,7 +3,7 @@ The following details where the player's position data is stored in memory and a
 
 # **BW439**
 
-**BLUE PLAYER (PLAYER 1)**
+## **BLUE PLAYER (PLAYER 1)**
 * Memory X/Y coords : $EE98 (longwords) 
 * Memory Floor : $EED4 (Word) or EED5 (+C diff)
 
