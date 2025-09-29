@@ -53,11 +53,11 @@ The following details where the player's position data is stored in memory and a
 
 ## **CURRENT TOWER**
 * Memory : $F98B (byte) 
-* Savefile Offset X/Y coords : $----
+* Savefile Offset X/Y coords : $405
 
 ## **1/2 PLAYER MODER**
 * Memory : $F98C (word) 
-* Savefile Offset : $306 prob $406
+* Savefile Offset : $406
 
 * $0000/False = 2 player
 * $FFFF/True  = 1 player 
