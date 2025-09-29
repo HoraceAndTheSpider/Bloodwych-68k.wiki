@@ -4,7 +4,7 @@ The following details where the player's position data is stored in memory and a
 # **BW439**
 
 ## **BLUE PLAYER (PLAYER 1)**
-* Memory X/Y coords : $EE98 (longwords) 
+* Memory X/Y coords : $EE98 (longword) 
 * Memory Floor : $EED4 (Word) or $EED5 (+$3C diff)
 
 * Savefile Offset X/Y coords : $36E
@@ -13,18 +13,28 @@ The following details where the player's position data is stored in memory and a
 
 
 ## **RED PLAYER (PLAYER 2)**
-* Memory X/Y coords : $EEFA (longwords) 
+* Memory X/Y coords : $EEFA (longword) 
 * Memory Floor : $EF3E (Word) or £EF3F (+$3C ?? diff)
 
 * Savefile Offset X/Y coords : $3D0
 * Savefile Offset Floor : $40C
 
+## **CURRENT TOWER**
+* Memory : $EE3F (byte) 
+* Savefile Offset X/Y coords : $TBC
+
+## **1/2 PLAYER MODER**
+* Memory : $EE30 (word) 
+* Savefile Offset : $306
+
+* $0000/False = 2 player
+* $FFFF/True  = 1 player 
 
 
 # **BEXT43**
 
 ## **BLUE PLAYER (PLAYER 1)**
-* Memory X/Y coords : $F9F4 (longwords) 
+* Memory X/Y coords : $F9F4 (longword) 
 * Memory Floor : $FA30 (Word) or $FA31 (+$3C diff)
 
 * Savefile Offset X/Y coords : $46E
@@ -38,3 +48,16 @@ The following details where the player's position data is stored in memory and a
 
 * Savefile Offset X/Y coords : $4D0
 * Savefile Offset Floor : $50C
+
+
+
+## **CURRENT TOWER**
+* Memory : $---- (byte) 
+* Savefile Offset X/Y coords : $----
+
+## **1/2 PLAYER MODER**
+* Memory : $---- (word) 
+* Savefile Offset : $306 prob $406
+
+* $0000/False = 2 player
+* $FFFF/True  = 1 player 
