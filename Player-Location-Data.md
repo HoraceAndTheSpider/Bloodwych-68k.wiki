@@ -20,8 +20,8 @@ The following details where the player's position data is stored in memory and a
 * Savefile Offset Floor : $40C
 
 ## **CURRENT TOWER**
-* Memory : $EE3F (byte) 
-* Savefile Offset X/Y coords : $TBC
+* Memory : $EE2F (byte) 
+* Savefile Offset X/Y coords : $305
 
 ## **1/2 PLAYER MODER**
 * Memory : $EE30 (word) 
