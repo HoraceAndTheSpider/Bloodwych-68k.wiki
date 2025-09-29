@@ -71,6 +71,7 @@ The resource is broken down into the following sections;
 * [Keyboard Controls](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Keyboard-Controls)
 * [Joystick / Mouse Control]()
 * [Quickstart Defaults]()
+* [Player Location Data](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Player-Location-Data)
 
 
 Notable Contributions, and general thanks for input into the project go to:
