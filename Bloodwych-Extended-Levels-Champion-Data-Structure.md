@@ -53,6 +53,41 @@ Each byte of data sets out differing information for the champion, defined as fo
 -   Byte 1E = Amount of spells to buy from the fairy
 -   Byte 1F = ?
 
+-   Byte 20 =
+-   Byte 21 =
+-   Byte 22 =
+-   Byte 23 =
+-   Byte 24 =
+-   Byte 25 =
+-   Byte 26 =
+-   Byte 27 =
+-   Byte 28 =
+-   Byte 29 =
+-   Byte 2A =
+-   Byte 2B =
+-   Byte 2C =
+-   Byte 2D =
+-   Byte 2E =
+-   Byte 2F =
+
+
+
+-   Byte 30 = Object Held in Left Hand
+-   Byte 31 = Object Held in Right Hand
+-   Byte 32 = Armour Worn
+-   Byte 33 = Sheild Worn
+-   Byte 34 = Object Held in Slot 1
+-   Byte 35 = Object Held in Slot 2
+-   Byte 36 = Object Held in Slot 3
+-   Byte 37 = Object Held in Slot 4
+-   Byte 38 = Object Held in Slot 5
+-   Byte 39 = Object Held in Slot 6
+-   Byte 3A = Object Held in Slot 7
+-   Byte 3B = Object Held in Slot 8
+-   Byte 3C = Quantity of Coinage
+-   Byte 3D = Quantity of Keys
+-   Byte 3E = Quantity of Regular Arrows
+-   Byte 3F = Quantity of Elf Arrows
 
 $???? (Long) - player 1 items held quantity , item
 $???? (Long) - player 1 x/y coord
