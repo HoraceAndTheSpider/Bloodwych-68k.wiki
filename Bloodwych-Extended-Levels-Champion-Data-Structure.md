@@ -9,8 +9,10 @@ Memory Location: ($F586)
 
 
 **Example Data:**
-01 00 23 11 0D 0D 00 46 00 46 1F 1F 06 06 05 7F 80 00 00 00 C6 00 00 FF 00 00 FF FF 00 E9 04 00 
-04 FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+01 00 23 11 0D 0D 00 46 00 46 1F 1F 06 06 05 7F
+80 00 00 00 C6 00 00 FF 00 00 FF FF 00 E9 04 00 
+04 FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 
 **Detail:**
 Each byte of data sets out differing information for the champion, defined as follows:
