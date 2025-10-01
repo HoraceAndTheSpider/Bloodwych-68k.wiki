@@ -30,31 +30,35 @@ Each byte of data sets out differing information for the champion, defined as fo
 -   Byte 0C = Current Spell Points (max $63)
 -   Byte 0D = Max Spell Points
 -   Byte 0E = Armour Level ($00 +10 to $6D -99)
--   Byte 0F = ????
+-   Byte 0F = Ancient Spell; $FF = none, Replace 00-Serpent 01-Chaos, 02, Dragon, 03 Moon 
 
 -   Byte 10 = Spells Page 1 (one bit per spell)
 -   Byte 11 = Spells Page 2
 -   Byte 12 = Spells Page 3
 -   Byte 13 = Spells Page 4
+
 -   Byte 14 = Food Level (max C7)
 -   Byte 15 = Current Worn Spell (08 = Amour etc..)
--   Byte 16 = Current Worn Hand Amour
--   Byte 17 = Number of the Spell that the player attempts to cast
+-   Byte 16 = Current Worn Hand Amour (Gloves)
+-   Byte 17 = Number of the Spell that the player attempts to cast ($ff for none)
+
 -   Byte 18 = Spell power boost gained by spending additional mana
--   Byte 19 = Spell Cool Down Timer
+-   Byte 19 = Spell Cool Down Timer ($07 downwards)
 -   Byte 1A = X position
 -   Byte 17 = Y Position
--   Byte 18 = bits 4-5 (left) Floor position  |  bits 0-1 (right) direction faced
--   Byte 19 = Character speed
--   Byte 1A = Floor
--   Byte 1B = Attack cool down (counts down from 07 to 00, also used for attack sequence)
--   Byte 1C = Levelling Value (change to FF to level, 11 = level 1, 24 = level 2)
--   Byte 1D = XP to next level (Starts at 255 and then as you hit monsters this is reduced down to 00 and Byte 1C is changed to FF)
--   Byte 1E = Amount of spells to buy from the fairy
+
+-   Byte 18 = ? bits 4-5 (left) Floor position  |  bits 0-1 (right) direction faced
+-   Byte 19 = ? Character speed
+-   Byte 1A = ? Floor
+-   Byte 1B = ? Attack cool down (counts down from 07 to 00, also used for attack sequence)
+
+-   Byte 1C = ? Levelling Value (change to FF to level, 11 = level 1, 24 = level 2)
+-   Byte 1D = ? XP to next level (Starts at $FF and then as you hit monsters this is reduced down to 00 and Byte 1C is changed to FF)
+-   Byte 1E = ? Amount of spells to buy from the fairy
 -   Byte 1F = ?
 
--   Byte 20 =
--   Byte 21 =
+-   Byte 20 = ? $04 (start) / $2B (end)
+-   Byte 21 = ? $2E (end) /$FF (start)
 -   Byte 22 =
 -   Byte 23 =
 -   Byte 24 =
