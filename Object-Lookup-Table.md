@@ -52,8 +52,8 @@ Objects in Bloodwych and in th Extended Levels are represented by the following 
 |30|Dagger|![](http://www.djcresswell.com/bloodwych/objects/059.png)|Dagger|![](http://www.djcresswell.com/bloodwych/objects/059.png)|
 |31|Stealth Blade|![](http://www.djcresswell.com/bloodwych/objects/060.png)|Stealth Blade|![](http://www.djcresswell.com/bloodwych/objects/060.png)|
 |32|Short Sword|![](http://www.djcresswell.com/bloodwych/objects/061.png)|Adamant Sword|![](http://www.djcresswell.com/bloodwych/objects/064.png)|
-|33|Long Sword|![](http://www.djcresswell.com/bloodwych/objects/062.png)|Fleshbane|![](http://www.djcresswell.com/bloodwych/objects/061.png)|
-|34|Mithril Sword|![](http://www.djcresswell.com/bloodwych/objects/063.png)|Demon Blade|![](http://www.djcresswell.com/bloodwych/objects/061.png)|
+|33|Long Sword|![](http://www.djcresswell.com/bloodwych/objects/062.png)|Fleshbane|![](http://www.djcresswell.com/bloodwych/objects/065.png)|
+|34|Mithril Sword|![](http://www.djcresswell.com/bloodwych/objects/063.png)|Demon Blade|![](http://www.djcresswell.com/bloodwych/objects/066.png)|
 |35|Fleshbane|![](http://www.djcresswell.com/bloodwych/objects/065.png)|Rune Sword|![](http://www.djcresswell.com/bloodwych/objects/067.png)|
 |36|Demon Blade|![](http://www.djcresswell.com/bloodwych/objects/066.png)|Soul Sucker|![](http://www.djcresswell.com/bloodwych/objects/068.png)|
 |37|Ace of Swords|![](http://www.djcresswell.com/bloodwych/objects/176.png)|Ace of Swords|![](http://www.djcresswell.com/bloodwych/objects/176.png)|
