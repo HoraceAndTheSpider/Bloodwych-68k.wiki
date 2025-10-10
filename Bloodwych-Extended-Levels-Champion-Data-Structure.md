@@ -45,20 +45,23 @@ Each byte of data sets out differing information for the champion, defined as fo
 -   Byte 18 = Spell power boost gained by spending additional mana
 -   Byte 19 = Spell Cool Down Timer ($07 downwards)
 -   Byte 1A = X position
--   Byte 17 = Y Position
+-   Byte 1B = Y Position
 
--   Byte 18 = ? bits 4-5 (left) Floor position  |  bits 0-1 (right) direction faced
--   Byte 19 = ? Character speed
--   Byte 1A = ? Floor
--   Byte 1B = ? Attack cool down (counts down from 07 to 00, also used for attack sequence)
+-   Byte 1C = ? bits 4-5 (left) Floor position  |  bits 0-1 (right) direction faced
+-   Byte 1D = ? Character speed
+-   Byte 1E = ? Floor
+-   Byte 1F = ? Attack cool down (counts down from 07 to 00, also used for attack sequence)
 
--   Byte 1C = ? Levelling Value (change to FF to level, 11 = level 1, 24 = level 2)
--   Byte 1D = ? XP to next level (Starts at $FF and then as you hit monsters this is reduced down to 00 and Byte 1C is changed to FF)
--   Byte 1E = ? Amount of spells to buy from the fairy
--   Byte 1F = ?
+-   Byte 20 = ? Levelling Value (change to FF to level, 11 = level 1, 24 = level 2)
+-   Byte 21 = ? XP to next level (Starts at $FF and then as you hit monsters this is reduced down to 00 and Byte ?1C? is changed to FF)
+-   Byte 22 = ? Amount of spells to buy from the fairy
+-   Byte 23 = ?
 
--   Byte 20 = ? $04 (start) / $2B (end)
--   Byte 21 = ? $2E (end) /$FF (start)
+-   Byte 20 = ? $04 (start) / $2B (end) ??? <<< 
+-   Byte 21 = ? $2E (end) /$FF (start) ??
+
+-   Byte 20 =
+-   Byte 21 =
 -   Byte 22 =
 -   Byte 23 =
 -   Byte 24 =
