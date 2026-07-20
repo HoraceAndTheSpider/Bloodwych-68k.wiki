@@ -2,6 +2,8 @@ At the start of each dungeon/tower the Monster data is 'unpacked' from it's orig
 
 There are 16 digits which mark the number of monsters per tower at BW439 [$16B86] BEXT[$14EE6] [UnpackedMonsters:]
 
+Memory: $16B7E - BW439
+ 
 As raw data the first line can be found as:
 
             0D 12 12 E9 03 00 00 00 00 19 00 69 FF FF FF FF
