@@ -1,6 +1,6 @@
 ## GameFont
 
-The Bloodwych 4.39 `GameFont` file is a headerless 640-byte bitmap table:
+The Bloodwych 439 `GameFont` file is a headerless 640-byte bitmap table:
 
 - 128 glyphs, addressed by `character_code & 0x7f`.
 - Five bytes per glyph (`character_code * 5`).
