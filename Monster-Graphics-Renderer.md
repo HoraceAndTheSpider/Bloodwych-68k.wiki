@@ -33,6 +33,8 @@ These tables affect several monster types and should normally remain fixed. Chan
 | `Monster_Facing_GfxVariants_LookupTable` | `$991A` | `gfx-data/Monster_Facing_GfxVariants.lookup` | Maps four facing directions to front, side, back, or mirrored-side graphic variants. The high bit marks a mirrored result. |
 | `Monster_DistanceGroups_LookupTable` | `$A1B2` | `gfx-data/Monster_DistanceGroups.lookup` | Maps six visible-distance slots to four stored size groups: `0,0,1,1,2,3`. Crab, Dragon, Behemoth, and Entropy therefore reuse artwork at the first two pairs of distances. |
 
+The first two tables are five and 19 bytes long respectively. They are genuine odd-sized byte tables and are immediately contiguous with the following renderer data; no padding byte exists between them in the original executable. Devpac pads an odd-length `INCBIN`, so a byte-identical source build must emit these two files as exact `dc.b` data or otherwise combine them without introducing alignment bytes.
+
 The `Prepare_CentredMonster_ScreenPosition` entry point forces the centre sub-position before using the general `Prepare_Monster_ScreenPosition` routine. Summons are the important exception: they retain humanoid-style front/back sub-position placement rather than always occupying the centre of a dungeon square.
 
 ### Two source drawing coordinate bases

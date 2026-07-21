@@ -48,6 +48,23 @@ All extracted files are ordinary binary files and can technically be changed. Th
 
 The spreadsheet's `extract_only` action has a different meaning: it allows a useful sub-block to be extracted without replacing that exact source span with an `INCBIN`. It does not by itself mean that the data is editable or read-only.
 
+## Contiguous source layouts
+
+Some adjacent source tables form one logical replacement even though they are extracted into several named files. The first spreadsheet row uses `data_start`; immediately following components use `data_append`. Their offsets and sizes must be exactly contiguous.
+
+Column A on a `data_append` row may either repeat the `data_start` anchor (the original convention) or contain the real internal source label where that component begins. Using the internal label is preferable when it exists: the same row then both relabels the original source and emits the component in the generated data source. A separate duplicate relabel row is not required.
+
+## Odd-length resources and Devpac
+
+Devpac forces every `INCBIN` to an even boundary and appends a zero byte when the included file has an odd length. This changes the executable if an odd-sized source table is replaced directly by `INCBIN`.
+
+The ReSource inspector therefore emits:
+
+* even-sized external resources as `INCBIN`;
+* odd-sized external resources as generated `dc.b` lines containing the exact file bytes.
+
+The extracted file remains authoritative in both cases. Rerunning Inspect / Data regenerates the assembly after the file is edited. This was confirmed with `Monster_SubPosition_DepthAdjustments.positions` (five bytes) and `Monster_ViewCell_DepthSlots.lookup` (19 bytes): using two direct `INCBIN` statements inserted two unwanted zero bytes, whereas generated `dc.b` data produced a byte-identical SPS 439 executable.
+
 See also:
 
 * [Atari ST Raw Data Format](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Atari-ST-Raw-Data-Format)
