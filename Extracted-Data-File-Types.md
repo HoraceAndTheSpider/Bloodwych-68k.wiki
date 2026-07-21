@@ -25,7 +25,7 @@ The faux-extension is documentation rather than a new file format: renaming a fi
 | `.offsets` | Big-endian word offsets locating individual pictures inside an associated `.gfx` block. This is the table that divides or selects pictures in sequential graphic data. | Generated and validated when graphics are imported; not normally hand-edited. |
 | `.positions` | Signed screen X positions, Y positions, or packed X/Y pairs used when drawing a picture or component. | Advanced editable layout data with a live preview. |
 | `.heights` | Stored picture heights used by the strip renderer. In several routines zero represents one drawn line because the value is used as a loop count. | Normally generated or validated against imported artwork. |
-| `.layout` | A packed, monster-specific mixture of component dimensions, positions, spacing, or mirroring rules which cannot be separated cleanly without changing the original layout. This replaces the ambiguous `.renderdata` name. | Parsed into named fields and exposed through an advanced component-layout editor. |
+| `.layout` | A packed, resource-specific mixture of component dimensions, positions, graphic bases, spacing, or mirroring rules which cannot be separated cleanly without changing the original layout. This replaces the ambiguous `.renderdata` name. | Parsed into named fields and exposed through an advanced component-layout editor. |
 | `.lookup` | A value-remapping table, such as view distance to graphic size or facing direction to a graphic variant. Unlike `.offsets`, its values are not necessarily byte positions in a `.gfx` file. | Usually fixed when shared by the renderer; monster-specific lookups may be regenerated with artwork. |
 | `.flags` | Bit or word values which enable rendering behaviour such as animation or mirroring. | Normally fixed or expert-only. |
 | `.colours` | A monster's ordered selections from the master monster palette, used for colour grades. | Editable with palette-index validation. |
@@ -52,3 +52,4 @@ See also:
 
 * [Atari ST Raw Data Format](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Atari-ST-Raw-Data-Format)
 * [Monster Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Graphics-Renderer)
+* [Character Definitions and Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Character-Definitions)
