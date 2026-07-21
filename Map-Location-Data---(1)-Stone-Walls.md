@@ -87,3 +87,12 @@ It should be noted that the Grey and Brown gems do not appear in the game, and d
 The Bluish and Tan gems act as teleports, and for each tower use two location references (x/y coordinates) between which to jump. There is no 'floor' coordinate specified, and as such teleports will operate across the same floor only.
 
 The locations specified for each pair of teleportation gems in each tower is defined in a separate data-block. For information on this see: Teleportation Gems
+
+
+**How the wall is drawn**
+
+A stone-wall map location contributes all four N/E/S/W faces to the dungeon renderer. The fixed view-cell visibility and occlusion masks decide which of those faces can actually be seen. The direction field described above selects only the face which can receive a shelf, sign, switch, or socket; it does not restrict the underlying stone block to one side.
+
+Sockets and other wall components have separate `.gfx`, `.offsets`, `.positions`, and optional `.colours` resources. For example, `Main_Slots.positions` supplies the socket's exact on-screen rectangle after the renderer has selected one of its 28 projected wall-face slots.
+
+See [Dungeon Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Renderer) for the shared face tables and rendering order.

@@ -34,3 +34,10 @@ Map-Data value $0C 12  = %00 10 11 00   =  Closed door to the East, Locked.
 **Location Occupancy**
 
 The value of C determines the current occupancy of this location, as previously defined in: Map-Location Data - (0) Spaces
+
+
+**How the walls are drawn**
+
+Unlike a stone block, a wooden-wall location draws only the N/E/S/W sides whose two-bit values are non-zero. The wall-face lookup still supplies the projected slot for each side. A solid wall uses the first half of `Wooden_Wall.gfx`; an open door uses its second `$2498`-byte set, and a closed door adds the selected `Wooden_Doors.gfx` picture.
+
+See [Dungeon Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Renderer) for the shared face-selection, transform, position and occlusion tables.
