@@ -43,3 +43,8 @@ for (int c=0; c<16; c++)
         putpixel_somewhere(c, x, y, get_ataripixelcolor(&avatar[256*c + 16*y + 8*pixblock], x-16));
     }
 ```
+
+## Related ReSource documentation
+
+* [Extracted Data File Types](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Extracted-Data-File-Types) distinguishes raw `.gfx` data, picture `.offsets`, screen `.positions`, and packed component `.layout` files.
+* [Monster Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Graphics-Renderer) documents how these files are combined for Summons, Crabs, Dragons, Behemoths, and Entropy.

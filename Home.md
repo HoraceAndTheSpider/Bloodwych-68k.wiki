@@ -61,7 +61,10 @@ The resource is broken down into the following sections;
 
 **Graphics**
 * [Atari ST Raw Data Format](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Atari-ST-Raw-Data-Format)
+* [Extracted Data File Types](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Extracted-Data-File-Types)
+* [Monster Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Graphics-Renderer)
 * [Game Palette](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Game-Palette)
+* [Game Font](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Game-Font)
 * [Character Definitions](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Character-Definitions)
 * [Colouring Monster Graphics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Colouring-Large-Monsters)
 
