@@ -2,7 +2,7 @@
 
 This page describes how Bloodwych positions and assembles the large monsters numbered `$64` and above. These monsters use raw Atari ST four-plane pictures, component-layout tables, facing and distance lookups, and colour-grade selections.
 
-The labels and file positions below refer to Bloodwych 4.39. Extracted filenames follow the [Extracted Data File Types](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Extracted-Data-File-Types) convention.
+The labels and file positions below refer to Bloodwych SPS 439. Extracted filenames follow the [Extracted Data File Types](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Extracted-Data-File-Types) convention.
 
 ## Rendering in plain English
 
@@ -34,6 +34,15 @@ These tables affect several monster types and should normally remain fixed. Chan
 | `Monster_DistanceGroups_LookupTable` | `$A1B2` | `gfx-data/Monster_DistanceGroups.lookup` | Maps six visible-distance slots to four stored size groups: `0,0,1,1,2,3`. Crab, Dragon, Behemoth, and Entropy therefore reuse artwork at the first two pairs of distances. |
 
 The `Prepare_CentredMonster_ScreenPosition` entry point forces the centre sub-position before using the general `Prepare_Monster_ScreenPosition` routine. Summons are the important exception: they retain humanoid-style front/back sub-position placement rather than always occupying the centre of a dungeon square.
+
+### Two source drawing coordinate bases
+
+The renderer uses two different low-level drawing routines. This matters when interpreting the Y positions in monster-specific tables:
+
+* `Draw_Monster_CompositeBitmap` adds `Player_Data+$0008` to `d5` before calculating its destination. It therefore works in the full screen's coordinate basis.
+* `Draw_Monster_16PixelStrip` obtains its destination from the pointer at `-$0008(a3)` and uses `d4`/`d5` relative to that pre-positioned drawing area.
+
+The difference is part of the original display layout, not a Behemoth, Crab, Dragon, or Entropy correction table. A reconstruction must retain the drawing routine associated with each component before treating a stored Y value as a literal viewport coordinate.
 
 ## Summon
 
@@ -98,6 +107,19 @@ Large and small Dragons share `Dragon.gfx` and the same component-offset tables.
 | `Dragon_MirroredHalf_X.positions` | Horizontal spacing used when a symmetrical body is completed by drawing its mirrored second half. |
 | `Dragon.offsets` | Fifteen body-picture offsets followed by twelve claw-picture offsets. |
 
+### Why a Small Dragon uses the next graphic size
+
+`Draw_LittleDragon` sets `d2` to `1`; `Draw_BigDragon` sets it to `0`. Both routines first use their own X/Y placement table at the current `Monster_DistanceGroups_LookupTable` result. They then execute `add.w d2,d1` before selecting body and claw pictures.
+
+Consequently, with `g` as the current stored distance group:
+
+```text
+Large Dragon: placement group g, graphic group g
+Small Dragon: placement group g, graphic group g + 1
+```
+
+Thus a closest Small Dragon deliberately uses the same shared body picture as a Large Dragon one stored graphic group farther away, while remaining positioned for the closest space. The increment also reaches the original routine's static-claw cutoff sooner for Small Dragons.
+
 The X/Y and component-layout values are useful advanced editing controls. The picture offsets should normally be regenerated from imported artwork.
 
 ## Crab
@@ -115,6 +137,29 @@ The Crab is assembled from more small rendering paths than the other centred mon
 | `Crab.offsets` | Offsets for the body, face, front, back, and side components. |
 
 `Crab.gfx` and `CrabClaw.gfx` are separate extracted files but form one logical address space in the original renderer. Offset `$0458` is exactly the boundary between them. A decoder must therefore be able to resolve later `Crab.offsets` entries into `CrabClaw.gfx`.
+
+### Crab component order and packed tables
+
+`Draw_Crab` first draws the two composite body halves. It then calls the component routine, which draws the face or side piece before any relevant claws. The visible order is therefore:
+
+```text
+body half → mirrored body half → face / side piece → claws
+```
+
+At the two nearest stored groups, a front-facing Crab draws a face from `Crab.gfx` and two claws reused from the Behemoth graphic block. The four front-claw Y values in `Crab_Front.layout` are selected by **group and animation state**. The following four X values are selected separately by **group and physical left/right side**. These indexes must not be combined: animation changes a claw's picture and Y position, but does not exchange its left/right X location.
+
+The packed Crab companion files can be read as follows:
+
+| Extracted file | Packed fields used by the original routine |
+|---|---|
+| `Crab_Body.layout` | Two body-half X positions for each of four groups, followed by four Y positions, four widths, and four heights. |
+| `Crab_Front.layout` | Far-front component data first; then nearest-front claw Y positions by group/animation, claw X positions by group/side, and two claw heights. |
+| `Crab_FaceAndSideClaw.layout` | Two face heights, two face Y positions, then the closest side-piece X positions. The closest side piece itself has a hard-coded eight-pixel height in the code. |
+| `Crab_BackClaw.layout` | Back-claw X positions by group/side, followed by Y positions and heights. |
+| `Crab_SideNear.layout` | Near-side component heights, X positions by group/side/animation, and Y positions by group/animation. |
+| `Crab_SideFar.layout` | Static far-side component heights, X positions by group/side, and Y positions. |
+
+For back-facing animation, the original routine mirrors the first claw and leaves the second unmirrored. For side-facing animation, one facing direction uses a mirrored component and tests render-flag bit 1; the opposite direction uses an unmirrored component and tests bit 0. These are code-path rules, rather than additional data tables. At the farther stored groups the Crab uses static components and does not animate claws.
 
 ## What should be editable?
 
