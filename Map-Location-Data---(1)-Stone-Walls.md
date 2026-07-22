@@ -84,6 +84,8 @@ Bits 3-5 of (AB) assigns the socket to a particular type / colour. These bits ca
 
 It should be noted that the Grey and Brown gems do not appear in the game, and do not appear to operate.
 
+The corresponding colour schemes are green (Serpent), yellow (Chaos), red (Dragon), blue (Moon), grey, bluish, brown and tan. When the empty bit is set, the drawing routine keeps the socket picture but clears the final replacement-colour byte so that the gem itself is absent.
+
 The Bluish and Tan gems act as teleports, and for each tower use two location references (x/y coordinates) between which to jump. There is no 'floor' coordinate specified, and as such teleports will operate across the same floor only.
 
 The locations specified for each pair of teleportation gems in each tower is defined in a separate data-block. For information on this see: Teleportation Gems

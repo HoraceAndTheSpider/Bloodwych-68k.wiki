@@ -65,3 +65,5 @@ adrB_00C16C:
 	dc.b	7	;07 - Blue
 	dc.b	E	;0E - White
 ```
+
+The eight-byte table is labelled `Door_Lock_Colours` at memory `$00B2D6` and is extracted as `data/Door_Lock.colours`. The open state uses `Door_Open.gfx`; the closed state selects either `Door_Metal.gfx` or `Door_PortCullis.gfx` and applies the chosen lock colour.

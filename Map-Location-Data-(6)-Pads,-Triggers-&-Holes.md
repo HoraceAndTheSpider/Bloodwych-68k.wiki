@@ -53,3 +53,16 @@ The action performed by this reference number is defined in a separate data-bloc
 **Location Occupancy**
 
 The value of C determines the current occupancy of this location, as previously defined in: Map-Location Data - (0) Spaces
+
+
+**How these features are drawn**
+
+The ceiling-hole bit is processed independently and before the floor subtype. A ceiling hole can therefore appear above a floor pit or above a visible/invisible trigger pad.
+
+The extracted source names are potentially misleading:
+
+* `Pad_Trigger.gfx` supplies the ceiling-hole picture;
+* `Pad_Pit_High.gfx` supplies the recolourable trigger-pad template;
+* `Pad_Pit_Low.gfx` supplies the floor-pit picture.
+
+The ordinary visible trigger pad uses colour mask `$01050406`, loaded by the routine proposed as `Set_TriggerPad_ColourMask` at `$0094DC`. Perspective picture selection and mirroring use the shared centred-component table described in [Dungeon Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Renderer).

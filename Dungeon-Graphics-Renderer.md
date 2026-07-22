@@ -72,6 +72,39 @@ Gem sockets are a useful example. `Main_Slots.gfx` supplies the pixels, `Main_Sl
 
 The shared face tables described above do not replace the socket position table. They determine which projected wall face is being drawn and which transformation that face uses; `Main_Slots.positions` then provides the component's exact rectangle within that projected face. The same arrangement applies to signs and switches.
 
+## Wall-component colours and states
+
+Wall signs, switches and sockets use four-byte colour-remapping entries. The map data selects the entry and also supplies the component state:
+
+* an empty socket retains the socket artwork but clears the final replacement-colour byte, removing the inserted gem;
+* a dim/used switch transforms its selected mask from `[a,b,c,d]` to `[0,d,0,c]`;
+* sign references 1–4 select the Serpent, Dragon, Moon and Chaos emblem sheets respectively;
+* sign references 5 and above use the wall-scroll path instead of an emblem overlay.
+
+The eight socket colour entries correspond to Serpent green, Chaos yellow, Dragon red, Moon blue, unused grey, bluish teleport, unused brown and tan teleport gems.
+
+## Pits, trigger pads and ceiling holes
+
+Type-6 floor and ceiling features are independent. Bit 2 of the first map byte is tested first, allowing a ceiling hole to coexist with either a floor pit or a trigger pad.
+
+The historical extracted filenames do not directly describe what is ultimately drawn:
+
+* `Pad_Trigger.gfx` is the ceiling-hole artwork;
+* `Pad_Pit_High.gfx` is the recolourable trigger-pad template;
+* `Pad_Pit_Low.gfx` is the floor-pit artwork.
+
+`Set_TriggerPad_ColourMask` at `$0094DC` loads the normal trigger-pad mask `$01050406`. This value is embedded in an instruction rather than stored as a separate table, and could later be represented as `TriggerPad_ColourMask EQU $01050406`.
+
+## Magic-location drawing
+
+Map type 7 does not provide three independent graphic sheets:
+
+* Firepath reuses the trigger-pad template and flashes between `$090C0B0D` and `$090A0B0D` from `GFX_Firepath_ColourMasks` at `$0094D4`;
+* Mindrock conditionally follows the ordinary stone-wall draw path;
+* Formwall follows the solid stone-wall draw path.
+
+The two Firepath longwords must remain as eight bytes of addressable table data because the code selects one with an indexed load. They may nevertheless be named as `Firepath_ColourMask_Frame1` and `Firepath_ColourMask_Frame2` in a source representation.
+
 ## Proposed SPS 439 shared-table extracts
 
 These shared rules belong under `gfx-data/`. Whether they are editable is independent of whether they replace source data: tables with an exact source label should use the normal blank `data_action`, allowing Inspect / Data to replace their `dc.*` blocks with `INCBIN` resources.
@@ -80,6 +113,7 @@ The coordinate and two mask tables are one contiguous source region. They should
 
 | Memory address | SPS 439 file position | Size | Proposed label | Extracted file | `data_action` |
 |---:|---:|---:|---|---|---|
+| `$0094D4` | `$09150` | `$08` | `GFX_Firepath_ColourMasks` | `gfx-data/Firepath.colours` | blank |
 | `$0095C0` | `$0923C` | `$14` | `GFX_CentredDungeonComponent_SpriteMirrorTable` | `gfx-data/Dungeon_CentredComponents.lookup` | blank |
 | `$00B2BA` | `$0AF36` | `$1C` | `GFX_Main_Wall_SpriteTable` | `gfx-data/Dungeon_MainWall_SpriteSelection.lookup` | blank |
 | `$00B43C` | `$0B0B8` | `$1C` | `GFX_WallComponent_SpriteMirrorTable` | `gfx-data/Dungeon_WallComponents.lookup` | blank |
@@ -108,6 +142,9 @@ The proposed routine names describe responsibilities confirmed from the SPS 439 
 | `$0090D4` | `Draw_DungeonViewport` | Scans the 19 relative cells, builds the global masks and draws the surviving cells. |
 | `$00921E` | `Draw_DungeonViewCell` | Resolves and draws one player-relative view cell. |
 | `$009388` | `Draw_DungeonLocation_ByType` | Dispatches map types and iterates their candidate wall faces. |
+| `$0094BC` | `Select_Firepath_ColourMask` | Randomly selects one of the two Firepath masks, then enters the shared pad/pit draw path. |
+| `$0094DC` | `Set_TriggerPad_ColourMask` | Loads the ordinary trigger-pad colour mask `$01050406`. |
+| `$0094E6` | `Draw_PitPadAndCeilingHole` | Resolves the centred view slot, draws an optional ceiling hole, then selects the floor pit or trigger-pad artwork. |
 | `$0095D4` | `Resolve_DungeonWallFaceDirection` | Converts the current face slot and player facing to N/E/S/W. |
 | `$00B2A4` | `Draw_MainWallFace` | Selects and draws one stone-wall face. |
 | `$00B3D8` | `Draw_WoodenWallOrDoorFace` | Selects solid wall, open frame and optional closed-door overlay. |
