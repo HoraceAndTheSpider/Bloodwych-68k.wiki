@@ -66,3 +66,5 @@ The extracted source names are potentially misleading:
 * `Pad_Pit_Low.gfx` supplies the floor-pit picture.
 
 The ordinary visible trigger pad uses colour mask `$01050406`, loaded by the routine proposed as `Set_TriggerPad_ColourMask` at `$0094DC`. Perspective picture selection and mirroring use the shared centred-component table described in [Dungeon Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Renderer).
+
+The final position in each type-6 graphic resource is the player's current square. The renderer directly selects source picture 11 for this case, so a floor pit or trigger pad can be visible beneath the player while the independent ceiling-hole bit draws the corresponding hole above.

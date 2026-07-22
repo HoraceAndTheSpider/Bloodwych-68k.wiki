@@ -21,6 +21,10 @@ This is followed by 300 byte blocks, each containing the detailed information ab
                 [$17E00] The Chaos Tower
                 [$18100] Zendik's Tower
 
+These are hexadecimal `$300`-byte allocations (768 bytes), not 300 decimal bytes. Each block therefore ends exactly where the next one begins; Zendik's block occupies SPS 439 file positions `$18100`–`$183FF`.
+
+The original disassembly also contains `adrL_0186A0` inside the Zendik allocation. Its only apparent reference is `move.l #adrL_0186A0,d1` in the disk-read wait loop, where the value is decremented as a timeout counter. It is therefore a false address association produced because the literal timeout value `$000186A0` happens to equal that data address. A future source cleanup should express it as an EQU constant rather than preserve it as a monster-data label.
+
 
 At these locations, you find the monster data stored in 6 byte blocks.
 

@@ -98,3 +98,5 @@ A stone-wall map location contributes all four N/E/S/W faces to the dungeon rend
 Sockets and other wall components have separate `.gfx`, `.offsets`, `.positions`, and optional `.colours` resources. For example, `Main_Slots.positions` supplies the socket's exact on-screen rectangle after the renderer has selected one of its 28 projected wall-face slots.
 
 See [Dungeon Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Renderer) for the shared face tables and rendering order.
+
+Switch reference zero is rendered with an all-black replacement mask. Non-zero switch colours are selected with `(map X + map Y) & 7`, rather than from the switch reference. Generated signs and wall scrolls use the same coordinate-derived palette index, while a reference-zero generated sign selects its emblem separately with `(2 * map X - map Y) & 3`.

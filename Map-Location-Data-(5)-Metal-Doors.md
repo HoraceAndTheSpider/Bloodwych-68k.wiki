@@ -67,3 +67,7 @@ adrB_00C16C:
 ```
 
 The eight-byte table is labelled `Door_Lock_Colours` at memory `$00B2D6` and is extracted as `data/Door_Lock.colours`. The open state uses `Door_Open.gfx`; the closed state selects either `Door_Metal.gfx` or `Door_PortCullis.gfx` and applies the chosen lock colour.
+
+The same lock-colour mask is applied to open and closed artwork. An ordinary unlocked/open door therefore uses the grey replacement colour rather than retaining the blue template pixels. Bit 3 of byte (AB) bypasses the ordinary lock-colour table and retains replacement colour zero, producing the black void-lock indicator in either state.
+
+When the player occupies an open large-door square, the renderer uses the two final source pictures in `Door_Open.gfx`: source picture 11/position 18 for the straight axis and source picture 12/position 19 for the crosswise axis. Each is stored as one half and drawn with its mirrored partner. The closed metal-door and portcullis blocks do not contain equivalent inside-cell pictures because the player cannot normally occupy a closed-door square.

@@ -41,3 +41,5 @@ The value of C determines the current occupancy of this location, as previously 
 Unlike a stone block, a wooden-wall location draws only the N/E/S/W sides whose two-bit values are non-zero. The wall-face lookup still supplies the projected slot for each side. A solid wall uses the first half of `Wooden_Wall.gfx`; an open door uses its second `$2498`-byte set, and a closed door adds the selected `Wooden_Doors.gfx` picture.
 
 See [Dungeon Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Renderer) for the shared face-selection, transform, position and occlusion tables.
+
+The player-square view cell is also significant. Its north edge uses the same projected wall-face slot as the south edge of the immediately adjacent square, while its east and west sides use dedicated near-side slots. Consequently, wooden walls surrounding the player's current location must be processed as part of the 19-cell traversal rather than discarded as an invisible centre point.

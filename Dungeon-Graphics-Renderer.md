@@ -13,6 +13,8 @@ The renderer does not calculate dungeon perspective from a general 3D formula. I
 
 For each visible map cell, `Dungeon_ViewCell_WallFaces.lookup` supplies four bytes. These are the N/E/S/W candidate wall-face slots for that cell; `$FF` means that the face is unavailable from that view cell.
 
+The four columns are perspective-dependent rather than one universal N/E/S/W order. The seven left-hand view cells use `N/W/S/E`, the seven right-hand cells use `N/E/S/W`, and the five central cells use `N/E/W/S`. This asymmetry is required to expose the correct inner face of wooden walls at the left and right edges of the view.
+
 The source first scans all 19 view cells. It then traverses the cells from farthest to nearest to combine two 32-bit masks per cell:
 
 * `Dungeon_ViewCell_VisibleFaces.flags` contributes wall faces which the cell can make visible;
@@ -21,6 +23,8 @@ The source first scans all 19 view cells. It then traverses the cells from farth
 The accumulated visible mask is finally ANDed with the accumulated occlusion mask. The surviving view cells are then drawn in the source traversal order. This is why a collection of individually plausible wall sprites can still be wrong if the view-cell masks or face order are ignored.
 
 `Dungeon_ViewCell_CentredSlots.lookup` provides one centred projected slot for features such as pillars, beds, pits and pads. Nineteen bytes are used; the twentieth byte is spare/padding. `$FF` means that no centred sprite is available in that view cell.
+
+View cell 18 is the player's current map square. Its north/front wooden edge uses wall-face slot 27, the same source picture and position as the south edge of view cell 17 immediately ahead. Its east and west edges use slots 23 and 11; the south edge behind the player is not visible. This nineteenth cell also supplies the dedicated inside-cell positions for open large doors, stairs, pads, pits and ceiling holes.
 
 ## Stone and wooden walls
 
@@ -57,6 +61,20 @@ The tables are nearly, but not completely, identical: slots 6 and 18 differ. The
 
 For the nearest central component slots, source pictures 12–15 represent one half of the finished image. The renderer draws that half and then its reflected partner at `128 - x - width`.
 
+## Alternating floor, ceiling and main-wall pattern
+
+`Draw_DungeonViewport` derives one temporary pattern state from the player position and facing:
+
+```text
+pattern parity = (player X + player Y + facing) & 1
+```
+
+Player X, Y and facing are read from character-state offsets `$16`, `$17` and `$18`. Moving one square or turning 90 degrees changes the parity; turning 180 degrees preserves it.
+
+For parity 1, `Draw_FloorAndCeiling` copies `FloorCeiling.gfx` normally and the main-wall path selects its second group of perspective pictures through `GFX_Main_Wall_SpriteTable`, bit-reversing their rows. For parity 0, the floor and ceiling rows are horizontally bit-reversed and main-wall source indexes are the wall-face slot itself. Slots 24–27 are shared by both main-wall states.
+
+The alternation applies to floor, ceiling and main stone-wall texture. Wooden walls, doors, wall overlays and centred dungeon features retain their normal render paths. The dispatcher at `$00B074` is labelled `Draw_MainWall_AlternatingPattern`; `$00B2A4` is the already-labelled `Draw_MainWallFace` lookup-selected/bit-reversed branch.
+
 ## Graphic resource companions
 
 Dungeon artwork is not self-describing. A drawable resource commonly consists of:
@@ -81,6 +99,10 @@ Wall signs, switches and sockets use four-byte colour-remapping entries. The map
 * sign references 1–4 select the Serpent, Dragon, Moon and Chaos emblem sheets respectively;
 * sign references 5 and above use the wall-scroll path instead of an emblem overlay.
 
+Switch reference zero takes a special branch and leaves its complete replacement mask black. Non-zero switches select one of the eight `GFX_Switches_Colours` records using `(map X + map Y) & 7`.
+
+Generated signs and wall scrolls use `(map X + map Y) & 7` for their colour record. A reference-zero generated sign independently selects one of four emblems using `(2 * map X - map Y) & 3`. The four named tower signs retain their fixed emblem and colour records.
+
 The eight socket colour entries correspond to Serpent green, Chaos yellow, Dragon red, Moon blue, unused grey, bluish teleport, unused brown and tan teleport gems.
 
 ## Pits, trigger pads and ceiling holes
@@ -94,6 +116,17 @@ The historical extracted filenames do not directly describe what is ultimately d
 * `Pad_Pit_Low.gfx` is the floor-pit artwork.
 
 `Set_TriggerPad_ColourMask` at `$0094DC` loads the normal trigger-pad mask `$01050406`. This value is embedded in an instruction rather than stored as a separate table, and could later be represented as `TriggerPad_ColourMask EQU $01050406`.
+
+All three type-6 resources contain a nineteenth position record for the player's square. The centred-component lookup bypasses its ordinary sentinel and directly selects source picture 11, allowing the current-cell floor feature and ceiling hole to coexist.
+
+Two historical extraction lengths omitted final inside-view source pixels:
+
+| Resource | SPS 439 start | Correct size | Previous size |
+|---|---:|---:|---:|
+| `Door_Open.gfx` | `$02D2DC` | `$1B68` (7016) | `$1B60` (7008) |
+| `Pad_Trigger.gfx` | `$031BE4` | `$01B8` (440) | `$0190` (400) |
+
+Each corrected resource ends exactly at the next labelled block. The additional bytes are graphic pixels, not separate lookup data.
 
 ## Magic-location drawing
 
@@ -147,6 +180,10 @@ The proposed routine names describe responsibilities confirmed from the SPS 439 
 | `$0094E6` | `Draw_PitPadAndCeilingHole` | Resolves the centred view slot, draws an optional ceiling hole, then selects the floor pit or trigger-pad artwork. |
 | `$0095D4` | `Resolve_DungeonWallFaceDirection` | Converts the current face slot and player facing to N/E/S/W. |
 | `$00B2A4` | `Draw_MainWallFace` | Selects and draws one stone-wall face. |
+| `$00B1C6` | `Select_MainSwitch_ColourMask` | Selects the switch palette table and enters the coordinate-derived colour lookup. |
+| `$00B1CC` | `Calculate_WallOverlay_ColourIndex` | Calculates `map X + map Y` for generated sign, scroll and switch colouring. |
+| `$00B1D4` | `Load_WallOverlay_ColourMask` | Masks the colour index to three bits and loads one four-byte palette record. |
+| `$00B2DE` | `Draw_Main_Door_Or_Stairs` | Selects open/closed door artwork and lock mask, or dispatches the shared stair path. |
 | `$00B3D8` | `Draw_WoodenWallOrDoorFace` | Selects solid wall, open frame and optional closed-door overlay. |
 | `$00B410` | `Draw_WallComponentFace` | Selects the wall-component picture and normal, mirrored or two-half path. |
 | `$00B458` | `Draw_WallComponent_TwoHalves` | Draws one source half plus its reflected partner. |
