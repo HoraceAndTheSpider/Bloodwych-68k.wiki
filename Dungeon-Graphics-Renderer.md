@@ -74,24 +74,28 @@ The shared face tables described above do not replace the socket position table.
 
 ## Proposed SPS 439 shared-table extracts
 
-These shared rules belong under `gfx-data/` and should initially use `extract_only`. They are useful for decoding, validation and future renderer expansion, but they are not ordinary editable artwork.
+These shared rules belong under `gfx-data/`. Whether they are editable is independent of whether they replace source data: tables with an exact source label should use the normal blank `data_action`, allowing Inspect / Data to replace their `dc.*` blocks with `INCBIN` resources.
 
-| Memory address | SPS 439 file position | Size | Proposed label | Extracted file |
-|---:|---:|---:|---|---|
-| `$0095C0` | `$0923C` | `$14` | `GFX_CentredDungeonComponent_SpriteMirrorTable` | `gfx-data/Dungeon_CentredComponents.lookup` |
-| `$00B2BA` | `$0AF36` | `$1C` | `GFX_Main_Wall_SpriteTable` | `gfx-data/Dungeon_MainWall_SpriteSelection.lookup` |
-| `$00B43C` | `$0B0B8` | `$1C` | `GFX_WallComponent_SpriteMirrorTable` | `gfx-data/Dungeon_WallComponents.lookup` |
-| `$00B4C4` | `$0B140` | `$1C` | `GFX_WallComponent_DrawTransformFlags` | `gfx-data/Dungeon_WallComponent_DrawTransform.flags` |
-| `$00B558` | `$0B1D4` | `$08` | `GFX_WallComponent_PerspectiveTrimLookup` | `gfx-data/Dungeon_WallComponent_PerspectiveTrim.lookup` |
-| `$00B64A` | `$0B2C6` | `$1C` | `GFX_Main_Wall_DrawTransformFlags` | `gfx-data/Dungeon_MainWall_DrawTransform.flags` |
-| `$00B6F2` | `$0B36E` | `$08` | `GFX_Main_Wall_PerspectiveTrimLookup` | `gfx-data/Dungeon_MainWall_PerspectiveTrim.lookup` |
-| `$00B8AE` | `$0B52A` | `$98` | `Dungeon_ViewCell_RelativeCoordinates` | `gfx-data/Dungeon_ViewCell_RelativeCoordinates.positions` |
-| `$00B946` | `$0B5C2` | `$4C` | `Dungeon_ViewCell_OcclusionMasks` | `gfx-data/Dungeon_ViewCell_Occlusion.flags` |
-| `$00B992` | `$0B60E` | `$4C` | `Dungeon_ViewCell_VisibleFaceMasks` | `gfx-data/Dungeon_ViewCell_VisibleFaces.flags` |
-| `$00B9DE` | `$0B65A` | `$14` | `Dungeon_ViewCell_CentredSlots` | `gfx-data/Dungeon_ViewCell_CentredSlots.lookup` |
-| `$00B9F2` | `$0B66E` | `$4C` | `Dungeon_ViewCell_WallFaceSlots` | `gfx-data/Dungeon_ViewCell_WallFaces.lookup` |
+The coordinate and two mask tables are one contiguous source region. They should use `data_start` followed by two `data_append` rows, all anchored at the existing `adrEA00B8AE` label. This produces three named external files without requiring new source labels at `$00B946` and `$00B992`.
 
-The original disassembly has no labels at the true starts `$00B946` and `$00B992`. Existing labels `$00B98E` and `$00B9DA` identify the final longword of those two blocks, not their starts. Numeric extraction is safe, but an `INCBIN` source replacement should not be enabled until exact labels have been inserted at the two true starts.
+| Memory address | SPS 439 file position | Size | Proposed label | Extracted file | `data_action` |
+|---:|---:|---:|---|---|---|
+| `$0095C0` | `$0923C` | `$14` | `GFX_CentredDungeonComponent_SpriteMirrorTable` | `gfx-data/Dungeon_CentredComponents.lookup` | blank |
+| `$00B2BA` | `$0AF36` | `$1C` | `GFX_Main_Wall_SpriteTable` | `gfx-data/Dungeon_MainWall_SpriteSelection.lookup` | blank |
+| `$00B43C` | `$0B0B8` | `$1C` | `GFX_WallComponent_SpriteMirrorTable` | `gfx-data/Dungeon_WallComponents.lookup` | blank |
+| `$00B4C4` | `$0B140` | `$1C` | `GFX_WallComponent_DrawTransformFlags` | `gfx-data/Dungeon_WallComponent_DrawTransform.flags` | blank |
+| `$00B558` | `$0B1D4` | `$08` | `GFX_WallComponent_PerspectiveTrimLookup` | `gfx-data/Dungeon_WallComponent_PerspectiveTrim.lookup` | blank |
+| `$00B64A` | `$0B2C6` | `$1C` | `GFX_Main_Wall_DrawTransformFlags` | `gfx-data/Dungeon_MainWall_DrawTransform.flags` | blank |
+| `$00B6F2` | `$0B36E` | `$08` | `GFX_Main_Wall_PerspectiveTrimLookup` | `gfx-data/Dungeon_MainWall_PerspectiveTrim.lookup` | blank |
+| `$00B8AE` | `$0B52A` | `$98` | `Dungeon_ViewCell_RelativeCoordinates` | `gfx-data/Dungeon_ViewCell_RelativeCoordinates.positions` | `data_start` |
+| `$00B946` | `$0B5C2` | `$4C` | `Dungeon_ViewCell_OcclusionMasks` | `gfx-data/Dungeon_ViewCell_Occlusion.flags` | `data_append` |
+| `$00B992` | `$0B60E` | `$4C` | `Dungeon_ViewCell_VisibleFaceMasks` | `gfx-data/Dungeon_ViewCell_VisibleFaces.flags` | `data_append` |
+| `$00B9DE` | `$0B65A` | `$14` | `Dungeon_ViewCell_CentredSlots` | `gfx-data/Dungeon_ViewCell_CentredSlots.lookup` | blank |
+| `$00B9F2` | `$0B66E` | `$4C` | `Dungeon_ViewCell_WallFaceSlots` | `gfx-data/Dungeon_ViewCell_WallFaces.lookup` | blank |
+
+The `data_append` rows repeat `adrEA00B8AE` in the spreadsheet `label` column. Their unique `relabel` values become the generated labels before their respective `INCBIN` statements.
+
+Existing labels `$00B98E` and `$00B9DA` identify the final longword of the two mask blocks and are referenced by the reverse traversal. Before replacing the group, those labels should be converted to `Dungeon_ViewCell_OcclusionMasks+$48` and `Dungeon_ViewCell_VisibleFaceMasks+$48` using the spreadsheet's `_offset_..._0x48` convention. This preserves the code references without retaining labels inside either included file.
 
 `Door_Lock_Colours` at memory `$00B2D6` / SPS 439 file position `$0AF52` is already extracted as `data/Door_Lock.colours`; it is adjacent renderer data but does not need a duplicate row.
 
