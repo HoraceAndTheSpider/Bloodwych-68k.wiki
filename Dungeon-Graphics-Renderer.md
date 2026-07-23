@@ -109,11 +109,15 @@ The eight socket colour entries correspond to Serpent green, Chaos yellow, Drago
 
 Type-6 floor and ceiling features are independent. Bit 2 of the first map byte is tested first, allowing a ceiling hole to coexist with either a floor pit or a trigger pad.
 
-The historical extracted filenames do not directly describe what is ultimately drawn:
+The extracted resources are named for what is ultimately drawn:
 
-* `Pad_Trigger.gfx` is the ceiling-hole artwork;
-* `Pad_Pit_High.gfx` is the recolourable trigger-pad template;
-* `Pad_Pit_Low.gfx` is the floor-pit artwork.
+* `Ceiling_Hole.gfx` is the ceiling-hole artwork;
+* `Trigger_Pad.gfx` is the recolourable trigger-pad template;
+* `Floor_Pit.gfx` is the floor-pit artwork.
+
+Floor pits and trigger pads share `FloorPit_TriggerPad.offsets` and
+`FloorPit_TriggerPad.positions`. Ceiling holes use their own
+`Ceiling_Hole.offsets` and `Ceiling_Hole.positions`.
 
 `Set_TriggerPad_ColourMask` at `$0094DC` loads the normal trigger-pad mask `$01050406`. This value is embedded in an instruction rather than stored as a separate table, and could later be represented as `TriggerPad_ColourMask EQU $01050406`.
 
@@ -124,7 +128,7 @@ Two historical extraction lengths omitted final inside-view source pixels:
 | Resource | SPS 439 start | Correct size | Previous size |
 |---|---:|---:|---:|
 | `Door_Open.gfx` | `$02D2DC` | `$1B68` (7016) | `$1B60` (7008) |
-| `Pad_Trigger.gfx` | `$031BE4` | `$01B8` (440) | `$0190` (400) |
+| `Ceiling_Hole.gfx` | `$031BE4` | `$01B8` (440) | `$0190` (400) |
 
 Each corrected resource ends exactly at the next labelled block. The additional bytes are graphic pixels, not separate lookup data.
 

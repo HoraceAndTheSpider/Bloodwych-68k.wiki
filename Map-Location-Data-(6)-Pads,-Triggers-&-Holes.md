@@ -59,11 +59,15 @@ The value of C determines the current occupancy of this location, as previously 
 
 The ceiling-hole bit is processed independently and before the floor subtype. A ceiling hole can therefore appear above a floor pit or above a visible/invisible trigger pad.
 
-The extracted source names are potentially misleading:
+The extracted resource names describe their rendered purpose:
 
-* `Pad_Trigger.gfx` supplies the ceiling-hole picture;
-* `Pad_Pit_High.gfx` supplies the recolourable trigger-pad template;
-* `Pad_Pit_Low.gfx` supplies the floor-pit picture.
+* `Ceiling_Hole.gfx` supplies the ceiling-hole picture;
+* `Trigger_Pad.gfx` supplies the recolourable trigger-pad template;
+* `Floor_Pit.gfx` supplies the floor-pit picture.
+
+Floor pits and trigger pads share `FloorPit_TriggerPad.offsets` and
+`FloorPit_TriggerPad.positions`. The ceiling-hole artwork has the separate
+`Ceiling_Hole.offsets` and `Ceiling_Hole.positions` tables.
 
 The ordinary visible trigger pad uses colour mask `$01050406`, loaded by the routine proposed as `Set_TriggerPad_ColourMask` at `$0094DC`. Perspective picture selection and mirroring use the shared centred-component table described in [Dungeon Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Renderer).
 
