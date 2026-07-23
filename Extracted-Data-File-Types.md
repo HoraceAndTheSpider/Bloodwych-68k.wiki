@@ -54,6 +54,34 @@ Some adjacent source tables form one logical replacement even though they are ex
 
 Column A on a `data_append` row may either repeat the `data_start` anchor (the original convention) or contain the real internal source label where that component begins. Using the internal label is preferable when it exists: the same row then both relabels the original source and emits the component in the generated data source. A separate duplicate relabel row is not required.
 
+### Labels before and after INCBIN generation
+
+When a `data_append` row repeats the group anchor, its new component label does
+not exist in the original disassembly. This matters when code has already been
+rewritten to reference that component by name: the relabelled source must still
+compile before Inspect replaces the data with several labelled `INCBIN`
+resources.
+
+ReSource therefore derives a temporary `EQU` from the component offsets. For
+example, the dungeon view tables use:
+
+```asm
+Dungeon_ViewCell_OcclusionMasks:
+        equ Dungeon_ViewCell_RelativeCoordinates+$98
+
+Dungeon_ViewCell_VisibleFaceMasks:
+        equ Dungeon_ViewCell_RelativeCoordinates+$E4
+```
+
+These aliases produce the same addresses as the unsplit source block. When the
+whole grouped replacement validates, Inspect removes the temporary aliases and
+the generated `INCBIN` layout defines real labels at those boundaries. If
+validation fails, the aliases remain with the original data so the retained
+source still compiles.
+
+The alias values are calculated from the existing `offset` fields; they are not
+additional spreadsheet data and must not be entered as `_delete` rows.
+
 ## Odd-length resources and Devpac
 
 Devpac forces every `INCBIN` to an even boundary and appends a zero byte when the included file has an odd length. This changes the executable if an odd-sized source table is replaced directly by `INCBIN`.
@@ -71,3 +99,4 @@ See also:
 * [Dungeon Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Renderer)
 * [Monster Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Graphics-Renderer)
 * [Character Definitions and Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Character-Definitions)
+* [Source Equates and Scoped Replacements](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Source-Equates-and-Scoped-Replacements)
