@@ -27,6 +27,8 @@ The spelling **Airbourne** is retained because it is used by the existing extrac
 | `$90`–`$93` | Unconfirmed | Four colour records follow the confirmed SPS 439 set, but no corresponding graphical layout has yet been confirmed. They must not be treated as valid pictures merely by reading beyond the `$80`–`$8F` table. |
 | `$94`–`$98` | Extended Levels | Vortex, Spray, Nullify, another black/white spell, and Inferno are associated with BEXT and require its own version profile and extracted tables. |
 
+Codes `$88` and `$89` are created by the equipped-bow routine rather than spell casting. Their profession, bow and ammunition power calculations are documented under [Archery Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Archery-Mechanics).
+
 ## Stationary spell tables
 
 The stationary renderer uses the first portion of `gfx/AirbourneSpells.gfx`. Three adjacent source tables describe its four stored picture sizes:
