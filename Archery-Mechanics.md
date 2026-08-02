@@ -24,7 +24,7 @@ The two projectile codes use the flying portion of `AirbourneSpells.gfx`; see [A
 
 ## Profession archery scaling
 
-The champion number is masked with `$03`. This is the same grouping used for the four professions. The result selects one of four right-shift counts from the byte table currently labelled `SpellCost_ShiftFactors_DATA_AI_TBC`:
+The champion number is masked with `$03`. This is the same grouping used for the four professions. The result selects one of four right-shift counts from a four-byte table:
 
 ```text
 $02, $02, $01, $00
@@ -47,8 +47,6 @@ This implements the profession descriptions directly:
 
 Agility may still participate in another part of combat or accuracy resolution, but it is not read by this projectile-power calculation. The Cutpurse's generally high Agility is therefore separate from this profession modifier.
 
-The existing `SpellCost_...` name is historical and misleading in this context. Before renaming it to an archery-specific name, all other callers should be checked because the helper may be shared. `Character_Profession_LevelShiftFactors` is a safe descriptive name if it has other uses; otherwise `Character_Profession_ArcheryLevelShiftFactors` describes this use precisely.
-
 ## Arrow modifier
 
 After calculating the profession-scaled Level, the arrow object code is reduced by `$03`:
@@ -68,10 +66,10 @@ A = profession-scaled Level + arrow modifier
 
 The three bows are object codes `$5C` to `$5E`. Their object order is not a strength ranking. Two adjacent three-byte tables control their power:
 
-| Current source label | Bytes | Purpose |
+| Table | Bytes | Purpose |
 |---|---|---|
-| `adrB_002B80` | `$01,$00,$01` | Right-shift count for Bow, Frost Bow and Cross Bow. |
-| `adrB_002B83` | `$00,$00,$01` | Bonus added after the shift. |
+| Power shift | `$01,$00,$01` | Right-shift count for Bow, Frost Bow and Cross Bow. |
+| Power bonus | `$00,$00,$01` | Bonus added after the shift. |
 
 After applying those tables, the game doubles the result:
 
@@ -107,7 +105,7 @@ Because the Elf Arrow adds one before the bow calculation:
 - with the Long Bow or Cross Bow, the right shift absorbs the extra point when the profession-scaled Level is even;
 - with the Long Bow or Cross Bow, it adds two final power points when the profession-scaled Level is odd.
 
-No additional elemental, accuracy or status-effect branch distinguishing `$88` from `$89` has been identified in the traced firing and collision path. Their confirmed differences are:
+The firing and collision mechanics apply no additional elemental, accuracy or status effect that distinguishes `$88` from `$89`. Their differences are:
 
 - Elf Arrows add one before bow scaling;
 - they retain the distinct airborne code `$89` and corresponding graphics;
@@ -124,15 +122,3 @@ The manual groups archery with the Cutpurse's stealth and observation abilities.
 - **Observation:** concealed features such as Mindrocks and hidden shelves can be perceived through flashing indicators.
 
 These are separate mechanics even though they collectively define the Cutpurse profession.
-
-## Suggested source labels
-
-| Current label | Proposed label | Purpose |
-|---|---|---|
-| `adrCd002B26` | `Fire_EquippedBow` | Finds equipped ammunition and bow, consumes one arrow and creates the projectile. |
-| `adrLp002B3E` | `Find_EquippedArrowAndBow_Loop` | Checks the two hand slots. |
-| `adrCd002B90` | `Classify_EquippedArrowOrBow` | Recognises objects `$03-$04` and `$5C-$5E`. |
-| `adrB_002B80` | `Bow_ProjectilePower_ShiftFactors` | Per-bow right-shift counts. |
-| `adrB_002B83` | `Bow_ProjectilePower_Bonuses` | Per-bow bonuses applied after shifting. |
-| `SpellCost_ShiftFactors_DATA_AI_TBC` | `Character_Profession_LevelShiftFactors` | Profession-indexed Level scaling; confirm all callers before adopting an archery-specific name. |
-

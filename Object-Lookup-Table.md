@@ -1,7 +1,5 @@
 Objects in Bloodwych and in th Extended Levels are represented by the following codes, in bother the Character Inventory and in the Object Data Blocks for each Dungeon:
 
-The behaviour of Arrows (`$03`), Elf Arrows (`$04`), Long Bow (`$5C`), Frost Bow (`$5D`) and Cross Bow (`$5E`) is documented under [Archery Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Archery-Mechanics).
-
 |OBJECT| **BLOODWYCH OBJECT** |...| **BEXT OBJECT** |...|
 | --- | --- | --- | --- | --- |
 |01|Coinage|![](http://www.djcresswell.com/bloodwych/objects/001.png)|Coinage|![](http://www.djcresswell.com/bloodwych/objects/001.png)|
