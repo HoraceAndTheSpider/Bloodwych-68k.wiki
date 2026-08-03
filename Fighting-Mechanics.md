@@ -45,16 +45,24 @@ The SPS 439 values are:
 
 The four fields make object order an unreliable guide to overall quality. A weapon may trade raw damage for accuracy or protection.
 
-## Daggers and rear attacks
+## Cutpurses, daggers and rear attacks
 
-The Dagger and Stealth Blade are the only melee weapons which retain the special rear-attack state. When that state is available:
+Back-stabbing is explicitly tied to the Cutpurse profession. Before resolving the attack, the game examines the attacker's character number modulo four. Only character numbers `$03,$07,$0B,$0F` retain a possible rear-attack state; these are the four Cutpurses. The other three professions have that state cancelled.
+
+When the rear-attack state is active:
 
 - the attack score is doubled;
 - damage before armour is tripled.
 
-Selecting any sword, axe or staff disables this multiplier for that attack. This is the concrete "light weapon" distinction for `$30` and `$31`, and explains their association with back-stabbing.
+The held object is checked separately:
 
-The final combat calculation does not test the attacker's profession before applying the multiplier. Cutpurses are especially suited to this style through their wider profession design and typically high Agility, but the weapon-and-facing rule itself is not stored as a Cutpurse-only damage bonus.
+- the Dagger and Stealth Blade (`$30-$31`) preserve the Cutpurse backstab;
+- swords, axes and staffs (`$32-$3F`) cancel it;
+- an object outside the melee-weapon range does not cancel it.
+
+The last rule explains why a Cutpurse can produce the high backstab result while holding a bow or another non-blade object. A bow contributes no melee weapon modifiers—the physical attack falls back to its unarmed base values—but it does not disable the profession's attack and damage multipliers. Empty hands behave the same way.
+
+This is therefore both a profession rule and a light-weapon rule: only Cutpurses can backstab, while Dagger, Stealth Blade, non-melee objects and empty hands allow the backstab to survive weapon selection.
 
 ## Swords and axes
 
@@ -156,4 +164,3 @@ A physical attack also writes the same initial attack-cooldown value, 7, regardl
 Loading a champion into a physical combat calculation removes 3 current Vitality, clamped at zero. In the usual champion-versus-monster attack this applies to the attacking champion. If both combatants are champions, each champion whose combat values are loaded pays the same 3-point cost.
 
 The cost is independent of weapon type. Daggers, swords, axes and staffs do not have separate exertion or weight values. Spell launching uses a separate fixed cost of 4 Vitality before the spell is resolved.
-
