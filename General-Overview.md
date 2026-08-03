@@ -42,7 +42,7 @@ The resource is broken down into the following sections;
 * [Object Definitions](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Object-Definitions)
 
 **Combat & Magic**
-* [Fighting Mechanics]()
+* [Fighting Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Fighting-Mechanics)
 * [Spell Casting Mechanics]()
 * [Monster Spell List]()
 
