@@ -45,6 +45,7 @@ The resource is broken down into the following sections;
 **Combat & Magic**
 * [Fighting Mechanics]()
 * [Archery Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Archery-Mechanics)
+* [Armour Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Armour-Mechanics)
 * [Spell Casting Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Spell-Casting-Mechanics)
 * [Airbourne Spells](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Airbourne-Spells)
 
