@@ -51,4 +51,21 @@ The $55 (85) bytes contained at this point denote consecutively the object's col
 
 
 
+## Binary representation used by the ReSource tools
 
+The SPS 439 object-definition table is a contiguous array of `$6E` records,
+four bytes per object. The record supplies the pocket icon number, pocket
+colour/mask, and the two object-name references used by the description text.
+The complete extracted resource is therefore `$1B8` bytes and is stored by the
+project as `data/objectdefinitions.block`.
+
+The first record is object `$00` (the empty slot). Object `$01` is coinage,
+followed by common keys, arrows, food, potions, armour and the remaining
+equipment in the order shown in the object lookup table. Keeping the empty
+record is important: it means the byte offset in the extracted file is simply
+`object_number × 4`.
+
+The floor appearance is not stored in this record. It is selected through the
+parallel `objectflooricons.block`, `objectfloor.colours`, and
+`objectfloor.palette` resources. The pocket icon and floor graphic can
+therefore be changed independently.

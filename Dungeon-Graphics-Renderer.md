@@ -205,3 +205,21 @@ See also:
 * [Map Location Data - (2) Wooden Walls](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Map-Location-Data---(2)-Wooden-Walls)
 * [Atari ST Raw Data Format](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Atari-ST-Raw-Data-Format)
 * [Extracted Data File Types](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Extracted-Data-File-Types)
+## Floor-object projection
+
+Floor objects are projected independently of the wall faces. The game first
+rotates the selected mini-space for the player’s facing, adds the front/back
+depth bias, and looks up a projection group. A projection group selects one of
+five source distances; a separate X-position entry and the ViewY table then
+place the graphic on the floor. Shape-specific Y adjustments are applied last.
+
+The extracted graphics therefore need the complete set of companion tables,
+not just `ObjectsOnFloor.gfx` and its graphic offsets. The relevant resources
+are listed in [Extracted Data File Types](Extracted-Data-File-Types).
+
+The editor’s object preview removes the ceiling portion of the normal
+floor/ceiling window and shows all five source projections together. Its
+preview origin includes the game’s floor-crop origin and a two-pixel display
+correction so that the projected objects sit on the same floor lines as the
+source view. This correction belongs to the preview composition; it does not
+alter the extracted game tables or the binary data.

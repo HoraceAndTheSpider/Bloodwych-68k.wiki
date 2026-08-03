@@ -13,6 +13,28 @@ The faux-extension is documentation rather than a new file format: renaming a fi
 | `gfx-data/` | Shared graphics-renderer and viewport tables used by several resource types. These are primarily extracted for decoding, validation, and documentation and are not normally presented as editable artwork. |
 | `monsters/` | Graphics and companion data belonging to a particular large monster: graphic blocks, component layout, picture offsets, colour grades, and palettes. |
 | `maps/` | Tower maps and their switches, triggers, objects, monsters, entrances, and related data. |
+
+### Object and floor-rendering resources
+
+The object viewer uses one four-byte record per object in
+`data/objectdefinitions.block`. This is the complete `$00-$6D` table,
+including the empty-pocket record at `$00`; it replaces the older partial
+`objectpocketicons.block` extraction.
+
+The floor-object renderer uses several small parallel tables. The projection
+tables describe how a map view cell and one of its four mini-spaces become one
+of the five visible distances. `ObjectsOnFloor_ViewY.positions`,
+`ObjectsOnFloor_XPositions.positions`, and
+`ObjectsOnFloor_YAdjustments.positions` provide the source screen anchors and
+shape-specific adjustments. `ObjectsOnFloor_SubpositionRotation.lookup`,
+`ObjectsOnFloor_SubpositionDepthBias.lookup`,
+`ObjectsOnFloor_ViewCellDepthBase.lookup`, and
+`ObjectsOnFloor_ProjectionGroups.lookup` provide the selection logic.
+
+These tables are renderer data rather than a second object-definition list.
+The graphic bytes remain in `gfx/ObjectsOnFloor.gfx`, with offsets and heights
+in their companion resources. The viewer preserves all five distance views
+and applies the source Y adjustments when composing its floor preview.
 | `sfx/` | Sound data. |
 
 `segments.xlsx` uses the `Type` value as the folder name and `DATA BLOCK FILE` as the filename. The resulting `name` is normally `Type/DATA BLOCK FILE`.
