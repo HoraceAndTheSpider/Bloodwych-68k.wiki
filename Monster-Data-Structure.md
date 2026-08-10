@@ -1,83 +1,96 @@
-In the game binary, information about the monsters is stored in batch by tower, in a 'packed' form, described under [Monster Data Structure (Live)](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Data-Structure-(Live))
+# Monster Data Structure
 
-This is then unpacked to a larger memory space on entering each Tower/Game Start.
+In the game binary, monster information is stored in batches by tower in a packed form. At tower entry, this data is expanded into the 16-byte live records described on [Monster Data Structure (Live)](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Data-Structure-%28Live%29).
 
-Monsters that have not been killed are then returned to the 'packed' form on exiting the tower. This has the effect of reseting some monster statistics (such as monster hit points)
+## Per-tower storage
 
-There are 6 digits in BW which mark the number of monsters per tower at [$171F4]
+For SPS 439, six words at `$171F4` store the monster count for each tower. They are followed by six `$300`-byte blocks, each containing 128 possible six-byte slots:
 
+```text
+$17200  The Keep
+$17500  The Serpent Tower
+$17800  The Moon Tower
+$17B00  The Dragon Tower
+$17E00  The Chaos Tower
+$18100  Zendik's Tower
+```
 
-As raw data these can be found as:
+`$300` is hexadecimal, or 768 decimal bytes. The final block therefore occupies `$18100`–`$183FF` in SPS 439. The count word, rather than the unused tail of a block, determines how many records are expanded for a tower.
 
-                00 48 00 4D 00 53 00 43 00 4F 00 4D
+## Six-byte record
 
+The packed records are six bytes long. The first eight records in The Keep are:
 
-This is followed by 300 byte blocks, each containing the detailed information about the monsters, at the following locations;
+```text
+04 0B 0F 00 15 FF
+04 16 1A 00 16 FF
+05 02 00 04 15 FF
+04 0F 0F 00 2F FF
+14 03 09 00 11 FF
+04 06 00 01 14 FF
+04 06 01 00 14 FF
+04 06 03 01 14 FF
+```
 
-                [$17200] The Keep
-                [$17500] The Serpent Tower
-                [$17800] The Moon Tower
-                [$17B00] The Dragon Tower
-                [$17E00] The Chaos Tower
-                [$18100] Zendik's Tower
+The bytes can be written as:
 
-These are hexadecimal `$300`-byte allocations (768 bytes), not 300 decimal bytes. Each block therefore ends exactly where the next one begins; Zendik's block occupies SPS 439 file positions `$18100`–`$183FF`.
+```text
+AB CD EF GH IJ KL
+```
 
-The original disassembly also contains `adrL_0186A0` inside the Zendik allocation. Its only apparent reference is `move.l #adrL_0186A0,d1` in the disk-read wait loop, where the value is decremented as a timeout counter. It is therefore a false address association produced because the literal timeout value `$000186A0` happens to equal that data address. A future source cleanup should express it as an EQU constant rather than preserve it as a monster-data label.
+### A — monster type
 
+In Bloodwych, the high nibble identifies the broad monster type:
 
-At these locations, you find the monster data stored in 6 byte blocks.
+* `0` — normal fighting monster
+* `1` — spell-casting monster
+* `2` — normal fighting drone
+* `3` — spell-casting drone
+* `4` — arc-bolt machine
 
-As an example. the following shows you the data for the first 8 monsters in The Keep.
+Extended Levels also uses `5` for a standing NPC.
 
-                04 0B 0F 00 15 FF
-                04 16 1A 00 16 FF
-                05 02 00 04 15 FF
-                04 0F 0F 00 2F FF
-                14 03 09 00 11 FF
-                04 06 00 01 14 FF
-                04 06 01 00 14 FF
-                04 06 03 01 14 FF
+The SPS 439 unpacker decrements the first byte before splitting it. Its high nibble becomes the live record's type byte `$0A`; its low nibble becomes the live record's zero-based floor byte `$04`. This explains the apparent one-based floor values in the packed bytes.
 
+### B — starting floor
 
-By breaking this down by byte we can begin to understand what this data represents;
+The low nibble of the decremented first byte is the floor on which the monster starts. The packed representation is one-based at this point in the source data; the live representation is zero-based after the decrement.
 
-                AB CD EF GH IJ KL
+### CD and EF — starting coordinates
 
+`CD` contains the X-coordinate and `EF` contains the Y-coordinate. If two to four monsters start as a team at the same location, the X-coordinate is left void and is stored as `$FF` for the second through fourth members. The unpacker preserves these coordinate bytes in live `$00` and `$01`; the marker also controls whether the initial map-cell occupancy mark is made.
 
-A = Type of Monster
-   
-Bloodwych
-     This can be one of the following values;
-     0 - Normal Fighting Monster
-     1 - Spell-casting Monster
-     2 - Normal Fighting Drone
-     3 - Spell-casting Drone
-     4 - Arc Bolt Machine
+### GH — monster level
 
-BEXT
-     0 - Normal Fighting Monster
-     1 - Spell-casting Monster
-     2 - Normal Fighting Drone
-     3 - Spell-casting Drone
-     4 - Arc Bolt Machine
-     5 - Standing NPC
+`GH` is the monster level. It determines strength, speed, available spells, and, for non-humanoid monsters, the colour grade. In Extended Levels it also acts as a seed used when generating the monster's name.
 
-B - The number of the tower floor on which the monster starts.
+The unpacker copies this value to both live bytes `$06` and `$07`. It derives the initial action countdown and hit points from the level and monster type. The live record can subsequently distinguish a current/status-adjusted level from the original base level.
 
-CD - The X-coordinate postiioning of the tower floor on which the monster starts.
+### IJ — monster form
 
-However, if between two and four monsters are to start in the same location (teamed) this number is left void and given a value of FF on the second to fourth team-members.
+`IJ` selects the monster's form/look from the monster lookup data. The unpacker stores it in live byte `$0B`.
 
-EF - The Y-coordinate positioning of the tower floor on which the monster starts.
+One special form is significant: in the original SPS 439 data, form `$40` is reserved for Zendik and occurs once. The unpacker puts object code `$37` (`Object_AceOfSwords`) into live byte `$0C`. Other `$40` checks provide Zendik-specific behavior, including his identity response and special standing/centre behavior. The packed record itself does not contain the object code directly. Although the form could technically be reused, the original programmers avoided doing so.
 
-GH - The level of the monster. This determines the monsters strength, speed, available spells, and for non-humanoid monsters also the colour of the monster.
+### KL — team data
 
-In the Extended Levels Vol.1 this also acts as a seed number to help generate the monster's name
+Most records contain `$FF` in `KL`, meaning no team-index entry. Otherwise, the value addresses a slot in the runtime team index table:
 
-IJ - This is the form / look of the monster. This number represents those given in the monster lookup table.
+```text
+member slot = KL & $03
+group index  = KL >> 2
+```
 
-KL - This is the rather unusual "team-data" number. In the majority of cases this is left blank with the value of FF.
-However, when two monsters are to begin the game "teamed" with the same starting postion, this value simple increases from 00 and beyond, for every teamed-monster.
+The low two bits select one of four member slots. The remaining bits select the team group. The unpacker stores the live-record index at `MonsterTeamIndexTable[KL]`; for a valid team position it also stores the group index in live byte `$0D`. Later team routines use the four table slots to find the members of a group.
 
-For example, two monsters both placed at X04 Y06 would have the team-data values of 00 and 01 respectively, and this would continue with the next two teamed monsters in the list having the values of 02 and 03.
+The table allocation contains 25 groups (100 member slots), and the live workspace contains 128 records. These are source-level capacity limits, not yet verified maximum numbers used by authored tower data. The six per-tower counts at `$171F4` should remain within the 128-record live capacity.
+
+## Runtime expansion
+
+At tower entry the game clears the 25-group team table and the `$800`-byte live workspace, selects the current tower's `$300`-byte packed block, and expands the number of records from that tower's count word. Each six-byte packed record therefore becomes one 16-byte live record. The live form contains fields needed during play—calculated hit points, countdown/state, carried object, and team lookup—that are not present as separate fields in the packed six-byte representation.
+
+When the tower is exited, surviving monsters are packed back into the per-tower data. Re-entering a tower consequently reconstructs some live values from the original packed fields and can reset runtime-only statistics.
+
+## Address note
+
+The original disassembly contains `adrL_0186A0` inside the apparent Zendik allocation. Its only apparent reference is `move.l #adrL_0186A0,d1` in a disk-read wait loop, where the value is decremented as a timeout counter. The value `$000186A0` is therefore a timeout literal that happens to equal a data address, not evidence of another monster-data boundary. It should be represented as a timeout constant in cleaned source.
