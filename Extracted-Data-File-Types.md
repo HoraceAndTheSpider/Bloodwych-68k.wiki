@@ -119,6 +119,7 @@ See also:
 
 * [Atari ST Raw Data Format](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Atari-ST-Raw-Data-Format)
 * [Dungeon Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Renderer)
+* [Dungeon Graphics Components and Planar Compositor](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Components-and-Planar-Compositor)
 * [Monster Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Monster-Graphics-Renderer)
 * [Character Definitions and Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Character-Definitions)
 * [Source Equates and Scoped Replacements](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Source-Equates-and-Scoped-Replacements)

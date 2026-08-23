@@ -29,6 +29,14 @@ The spelling **Airbourne** is retained because it is used by the existing extrac
 
 Codes `$88` and `$89` are created by the equipped-bow routine rather than spell casting. Their profession, bow and ammunition power calculations are documented under [Archery Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Archery-Mechanics).
 
+## Creation by player spell handlers
+
+The player spell handlers do not write graphics data. They allocate live dungeon records containing the effect code, caster, position, direction, floor, and calculated power; the renderer later interprets codes `$80`–`$8F` using the tables below.
+
+Most handlers create one record. Wychwind is the exception: it creates eight `$81` records with the direction-adjustment sequence `0, 1, 2, 3, 0, 2, 2, 0`. That eight-byte sequence controls the mechanic and is not an independently editable graphics or game-data block.
+
+The handlers and their power transformations are listed under [Spell Effects and Handlers](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Spell-Effects-and-Handlers).
+
 ## Stationary spell tables
 
 The stationary renderer uses the first portion of `gfx/AirbourneSpells.gfx`. Three adjacent source tables describe its four stored picture sizes:

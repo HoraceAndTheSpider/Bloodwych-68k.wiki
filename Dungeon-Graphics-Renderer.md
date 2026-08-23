@@ -2,6 +2,8 @@
 
 This page describes the SPS 439 source data used to turn dungeon map locations into the 128×76 first-person display. It is concerned with the game data and drawing routines, rather than any particular editor or preview implementation.
 
+For the feature-specific branches and shared four-plane drawing primitives used after a wall face is selected, see [Dungeon Graphics Components and Planar Compositor](Dungeon-Graphics-Components-and-Planar-Compositor).
+
 ## View cells and wall-face slots
 
 The renderer does not calculate dungeon perspective from a general 3D formula. It uses two fixed coordinate systems:

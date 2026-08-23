@@ -47,6 +47,8 @@ The resource is broken down into the following sections;
 * [Archery Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Archery-Mechanics)
 * [Armour Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Armour-Mechanics)
 * [Spell Casting Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Spell-Casting-Mechanics)
+* [Spell Book Interface](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Spell-Book-Interface)
+* [Spell Effects and Handlers](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Spell-Effects-and-Handlers)
 * [Airbourne Spells](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Airbourne-Spells)
 
 **Heroes**
@@ -72,6 +74,7 @@ The resource is broken down into the following sections;
 * [Colouring Monster Graphics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Colouring-Large-Monsters)
 
 **General**
+* [Sound Effects and PlaySound](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Sound-Effects-and-PlaySound)
 * [Menu Layout]()
 * [Source Equates and Scoped Replacements](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Source-Equates-and-Scoped-Replacements)
 * [Keyboard Reading Routines](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Keyboard-Reading-Routines)
