@@ -82,6 +82,7 @@ The resource is broken down into the following sections;
 * [Joystick / Mouse Control]()
 * [Quickstart Defaults]()
 * [Player Location Data](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Player-Location-Data)
+* [Party Avatar Presentation and Command Gate](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Party-Avatar-Presentation-and-Command-Gate)
 
 
 Notable Contributions, and general thanks for input into the project go to:
