@@ -71,3 +71,9 @@ The eight-byte table is labelled `Door_Lock_Colours` at memory `$00B2D6` and is 
 The same lock-colour mask is applied to open and closed artwork. An ordinary unlocked/open door therefore uses the grey replacement colour rather than retaining the blue template pixels. Bit 3 of byte (AB) bypasses the ordinary lock-colour table and retains replacement colour zero, producing the black void-lock indicator in either state.
 
 When the player occupies an open large-door square, the renderer uses the two final source pictures in `Door_Open.gfx`: source picture 11/position 18 for the straight axis and source picture 12/position 19 for the crosswise axis. Each is stored as one half and drawn with its mirrored partner. The closed metal-door and portcullis blocks do not contain equivalent inside-cell pictures because the player cannot normally occupy a closed-door square.
+
+## First-person interaction
+
+The dungeon display uses a two-stage input test. The broad display action `$10` invokes a three-record context table. Its inclusive rectangles are `$22` X=116--204/Y=73--89, `$23` X=136--184/Y=40--60 and `$24` X=114--205/Y=28--72; the first matching record wins.
+
+Action `$24` enters the shared door routine directly. Action `$23` first handles a type-1 stone-wall feature (shelf, decoration, switch or socket); for any other map type, including a wooden or metal door, it enters that same door routine. A closed void lock, unmatched key lock or Magelock reaches the `THE DOOR IS LOCKED` timed-text notice. Successful use changes the corresponding map-data state bit, so the door is subsequently rendered and collided as open.
