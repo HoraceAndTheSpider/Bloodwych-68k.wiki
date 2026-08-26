@@ -4,7 +4,11 @@ In the game binary, monster information is stored in batches by tower in a packe
 
 ## Per-tower storage
 
-For SPS 439, six words at `$171F4` store the monster count for each tower. They are followed by six `$300`-byte blocks, each containing 128 possible six-byte slots:
+For SPS 439, six words at `$171F4` store the final zero-based monster-record
+index for each tower. The tower-entry and tower-exit loops use `DBRA`, so a
+non-negative word `n` expands or writes `n + 1` records; `$FFFF` means that
+the tower has no records. They are followed by six `$300`-byte blocks, each
+containing 128 possible six-byte slots:
 
 ```text
 $17200  The Keep
@@ -15,7 +19,11 @@ $17E00  The Chaos Tower
 $18100  Zendik's Tower
 ```
 
-`$300` is hexadecimal, or 768 decimal bytes. The final block therefore occupies `$18100`–`$183FF` in SPS 439. The count word, rather than the unused tail of a block, determines how many records are expanded for a tower.
+`$300` is hexadecimal, or 768 decimal bytes. The final block therefore
+occupies `$18100`–`$183FF` in SPS 439. The terminal-index word, rather than
+the unused tail of a block, determines how many records are expanded for a
+tower. For example, The Keep's `$0048` expands records `$00` through `$48`:
+73 records, including the final `$66` form at floor 4, X `$0B`, Y `$0A`.
 
 ## Six-byte record
 

@@ -54,6 +54,7 @@ The resource is broken down into the following sections;
 **Heroes**
 * [BW Champion Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Bloodwych-Champion-Data-Structure)
 * [BEXT Champion Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Bloodwych-Extended-Levels-Champion-Data-Structure)
+* [Quickstart Party Setup](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Quickstart-Party-Setup)
 * [BW Pockets Data Structure](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Bloodwych-Pockets-Data-Structure)
 * [BEXT Pockets Data Structure]()
 

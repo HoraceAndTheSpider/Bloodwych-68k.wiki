@@ -6,7 +6,7 @@ At the start of each dungeon/tower, the game expands the tower's packed monster 
 
 For SPS 439, live records begin at `$16B7E` (`UnpackedMonsters`). A word immediately before the workspace, at `$16B7C`, stores the number of unpacked records for the current tower. The workspace is cleared as 512 longwords (`$800` bytes), so it can hold 128 records of 16 bytes each. The per-tower counts in the packed data remain the authoritative number of records to unpack; 128 is the allocated workspace capacity, not a claim that every tower contains that many monsters.
 
-The corresponding BEXT live base is `$14EE6`. The offsets below are common to the SPS 439 unpacking code; variant-specific addresses should be verified separately.
+The corresponding BEXT live base is `$14EE6`. The offsets below are common to the SPS 439 unpacking code; variant-specific addresses should be verified separately. The count word is a `DBRA` terminal index: a non-negative value represents that value plus one records, while `$FFFF` represents none.
 
 ## Record layout
 

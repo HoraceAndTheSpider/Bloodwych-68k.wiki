@@ -219,6 +219,40 @@ The extracted graphics therefore need the complete set of companion tables,
 not just `ObjectsOnFloor.gfx` and its graphic offsets. The relevant resources
 are listed in [Extracted Data File Types](Extracted-Data-File-Types).
 
+## Character, monster and spell compositor
+
+The dungeon renderer does not draw actors in a separate final overlay. The
+source calls `Draw_DungeonCellOccupants` at particular points in the dungeon
+cell traversal, so scenery and actors have an explicit painter order.
+
+The most important case is a wooden wall or door. `Resolve_WoodenWallFace`
+at `$0093E4` tests each candidate face and calls the actor compositor at
+`$009400` only after the already-visited rear faces and before it selects and
+draws the remaining foreground wooden face. An actor behind that foreground
+face is consequently obscured by it. This is a call inside the original
+wooden-face loop, not a viewer-specific depth heuristic.
+
+`Draw_DungeonCellOccupants` at `$0099F0` first resolves the centred view-cell
+slot and its visibility bit, then calls the location lookup. A player,
+champion, monster, or airborne spell can therefore be drawn only when that
+centred slot is available in the current view. The routine does not establish
+a global actor pass after all wall art has been painted.
+
+For live monsters, byte `$02` has two rendering uses. Its high nibble is
+shifted down and converted to view-relative facing by subtracting the player
+direction and masking to two bits. Its low two bits select a team mini-space.
+When live byte `$0D` names a team, the compositor visits the four runtime
+team-index slots and rotates each selected mini-space by the viewer direction
+before projecting it. This explains why a party or monster group must keep
+its authored slots stable as the viewer moves: positions are transformed from
+the members' slots, not re-sorted by screen order.
+
+Packed monster records do not retain this runtime byte. The tower-entry
+unpacker clears live `$02`; their first rendered appearance therefore uses
+the source's cleared/default orientation until game movement writes runtime
+state. The separate packed `KL` team byte still supplies the authored member
+slot used to rebuild the team index.
+
 The editor’s object preview removes the ceiling portion of the normal
 floor/ceiling window and shows all five source projections together. Its
 preview origin includes the game’s floor-crop origin and a two-pixel display
