@@ -1,4 +1,4 @@
-The data for the on-mao location of objects is stored according to its respective tower / dungeon, and is found at immediately following the map data, in a 1024 ($400) byte block. In the PC version, this is contained with the .ob files for each tower. There is an additional 2 bytes of data at the beginning to define the amount of object data used in the block.
+The data for the on-map location of objects is stored for each tower/dungeon immediately after its map data, in a 1024-byte ($400) block. In the PC version this is contained in the tower's `.ob` file. The block begins with a two-byte count of the bytes used by the placement records.
 
 These 1026 byte blocks, are found at the following locations;
 
@@ -26,19 +26,21 @@ This can be represented as the following;
 
 
 
-A = The position of the items in the location (4 positions for a standard floor, and 2 positions for a shelf)
+A = The position of the items in the location (four positions for a standard floor, and two accessible levels for a shelf)
 
       This has one of four options;
 
-00 - Position 1 - North West Space, North Facing Bottom Shelf,  West Facing Top Shelf
-04 - Position 2 - North East Space, East Facing Bottom Shelf,  North Facing Top Shelf
-08 - Position 3 - South West Space, West Facing Bottom Shelf,  South Facing Top Shelf
-12 - Position 4 - South East Space, South Facing Bottom Shelf,  East Facing Top Shelf
+`$0` - North-west floor corner; north-facing lower shelf; west-facing upper shelf
+`$4` - North-east floor corner; east-facing lower shelf; north-facing upper shelf
+`$8` - South-west floor corner; west-facing lower shelf; south-facing upper shelf
+`$C` (decimal 12) - South-east floor corner; south-facing lower shelf; east-facing upper shelf
+
+The shelf meanings are deliberately orientation-dependent. A record describes a stored corner/mini-space, not an absolute screen side. A shelf has two levels, but their pair of stored mini-spaces changes with the face on which the shelf is mounted.
 
 
 BCD = The index number for the location.
 
-       This is not a standard x,y,z coordinate reference, but a number which represents the location according to where it is within the entire map data of the tower / dungeon. This should be taken as an index number, as if the marker is found by "counting through" the map locations. This means that a value of 0 00 would represent the first floor location at coordinate 0,0 on the 0 (bottom) floor of a tower. Moving along to 0,1 would be represented by the index number 0 01 and so on.
+       This is a map-data byte offset, rather than an independent x/y/z coordinate. The SPS 439 `CoordToMap` path calculates it from the tower floor, row and column and addresses the two-byte map cell at that offset. It is consequently equivalent to counting map cells in map order and multiplying by two: `$0000` is the first cell on the lowest floor, and the following cell is `$0002`.
 
 EF = The number of items in the given location, minus 1.
 
@@ -79,3 +81,21 @@ And skipping through to the fourth piece of data we see the following;
 Which represents;
     3 items on the location
     1 x Bronze Key , 1 x Dagger, 5 x Common Keys  at index position 8 8E in the 8 position of the location.
+
+## SPS 439 renderer verification
+
+The first-person renderer scans all nineteen player-relative view cells. This includes view cell 18, the player's standing square. `Draw_DungeonCellFloorObjects` then walks the four stored mini-spaces and invokes `Draw_ObjectOnFloor` for every object record linked to a visible mini-space. The current square is therefore not a special “no objects” case.
+
+Floor-object placement is source-table driven. `GFX_ObjectsOnFloor_SubpositionRotation` converts the stored `$0/$4/$8/$C` mini-space to the viewer-relative one; the X-position, special X-position, base Y and shape-Y-adjustment tables then select the final projection. `$80` in an X-position table is the explicit hidden-position sentinel. Wide object shapes use a separate graphics bank and width selector.
+
+Shelves are drawn by the main-wall overlay path, not as free-standing floor objects. `Draw_Main_Shelf_Overlay` checks the selected wall face's visibility before `Draw_Main_Shelf_Visible` selects and places shelf records. Consequently a shelf's contents belong to its face-on wall feature and must not be shown from a view where that face is absent or occluded.
+
+The companion data has the following logical boundaries in SPS 439:
+
+| Source label | Purpose | Suggested extracted resource |
+|---|---|---|
+| `adrB_009682` | Combined mini-space rotation, depth and Y-adjustment layout | `gfx-data/ObjectsOnFloor_Projection.layout` |
+| `adrB_0097B6` | Projection widths | `gfx-data/ObjectsOnFloor_Widths.widths` |
+| `adrEA0097BC` | Ordinary projected X positions | `gfx-data/ObjectsOnFloor_XPositions.positions` |
+| `adrEA009808` | Shelf/special projected X positions | `gfx-data/ObjectsOnFloor_SpecialXPositions.positions` |
+| `adrEA00981C` | Object-shape Y adjustments | `gfx-data/ObjectsOnFloor_YAdjustments.positions` |
