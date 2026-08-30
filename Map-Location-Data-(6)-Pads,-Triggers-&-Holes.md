@@ -1,4 +1,4 @@
-A Pad / Floor Trap or Trigger is identified within the map data, in the second byte within the location's map data word (AB CD), whereby the final digit (D) is equal to '6'.
+A floor-feature cell is identified by the low three bits of its second byte: `second_byte & 7 == 6`. Other flags in that byte do not change the cell type.
 
 To best understand the definition of each floor location, it is best to translate the two bytes (AB) and (CD) to binary, and consider which binary bits (right to left) contain defining information.
 
@@ -47,6 +47,24 @@ The remaining bits 3-7 of (AB) assigns the 'trigger' to a pre-defined function. 
 **The action performed by a Trap / Trigger**
 
 The action performed by this reference number is defined in a separate data-block. For information on this see: Pad / Floor Traps & Triggers
+
+In SPS 439, original `adrCd006FC0` masks first-byte bits 3–7 and shifts right once. This produces a byte offset of `trigger_index * 4` into the current tower's 128-byte trigger table: 32 four-byte records. Tower selection is a separate `tower * 128` displacement from `TriggersData_1`.
+
+The word at original `adrEA006FA8` is a **sound selector**, not a trigger-wait flag. Visible pads initialise it to 0, invisible pads to `$FFFF` (no sound). The dispatcher selects sound 5 for trigger opcodes `$08`, `$0A` and `$2A`; handlers may override the selection. After the handler returns, a nonnegative value is passed to `PlaySound`.
+
+## Pit landing and alignment
+
+The player fall path at original `adrCd004CB2` tests for type 6, subtype 1, after its party-condition check. It decrements the player's floor and converts X/Y by adding the old floor alignment and subtracting the new floor alignment. Unlike stairs, it adds no horizontal movement vector.
+
+An ordinary pit and the ceiling hole below it therefore share the same tower/world X/Y, even if their local floor coordinates differ. The game does **not** test for a ceiling-hole flag on the landing cell. A pit-to-ceiling-hole pairing check is an authoring aid, not an enforced prerequisite for falling.
+
+Ceiling holes are independently rendered detail flags. Their presence alone does not cause a player to move upward.
+
+## Spell-fizzle tiles
+
+The type-6 subtype-zero movement path calls original `adrCd006F80`. It scans the four party slots, skips dead or vacant slots, clears the worn-spell byte at champion-record +`$11`, and refreshes the party panel. This is not a team-avatar traversal loop.
+
+These behaviours are verified in the [original SPS 439 source](https://github.com/HoraceAndTheSpider/Bloodwych-68k/blob/master/asm/Bloodwych439.asm), principally `adrCd004CB2`, `adrCd006E90`–`adrCd006EA8`, and `adrCd006F80`–`adrJB007016`.
 
 
 
