@@ -94,7 +94,7 @@ $0150
 $01C0
 ```
 
-The Super App can treat this as a copy-on-write alias. An unchanged project continues to use the Behemoth data. If the user supplies different Crab claws, a source/relocation build can materialise `Crab_FrontClaws.gfx`, generate normalised offsets, and redirect the Crab renderer's graphic and offset-table references.
+The Crab and Behemoth therefore share these source bytes. Their claw pictures are not independent copies in the original game; the Crab routine points into the Behemoth artwork.
 
 ## Dragons
 
@@ -122,7 +122,7 @@ Small Dragon: placement group g, graphic group g + 1
 
 Thus a closest Small Dragon deliberately uses the same shared body picture as a Large Dragon one stored graphic group farther away, while remaining positioned for the closest space. The increment also reaches the original routine's static-claw cutoff sooner for Small Dragons.
 
-The X/Y and component-layout values are useful advanced editing controls. The picture offsets should normally be regenerated from imported artwork.
+The X/Y values place the selected components on screen; the picture offsets locate their pixels inside the shared artwork.
 
 ## Crab
 
@@ -162,13 +162,6 @@ The packed Crab companion files can be read as follows:
 | `Crab_SideFar.layout` | Static far-side component heights, X positions by group/side, and Y positions. |
 
 For back-facing animation, the original routine mirrors the first claw and leaves the second unmirrored. For side-facing animation, one facing direction uses a mirrored component and tests render-flag bit 1; the opposite direction uses an unmirrored component and tests bit 0. These are code-path rules, rather than additional data tables. At the farther stored groups the Crab uses static components and does not animate claws.
-
-## What should be editable?
-
-* Keep the shared `gfx-data/` view, facing, distance, and animation mappings fixed in the normal editor. They should still be extracted and displayed for diagnosis.
-* Expose monster-specific `.positions` and parsed `.layout` fields as advanced controls with an immediate viewport preview.
-* Recalculate `.offsets`, `.heights`, and other dimensions when importing templates, then validate them against the original structure.
-* Allow `.colours` grade selections and palette data to be edited with strict palette-index validation.
 
 See also:
 

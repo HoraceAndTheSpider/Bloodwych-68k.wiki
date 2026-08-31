@@ -2,9 +2,8 @@
 
 Reverse-engineered source sometimes gives an immediate constant the appearance
 of an address. This happens when the original instruction contains a long
-numeric value which coincides with an address in the program. Treating that
-value as a referenced data label can prevent an otherwise valid data block from
-being extracted and replaced.
+numeric value which coincides with an address in the program. The distinction matters: a pointer identifies where something is stored,
+whereas a count remains the same number even if the program is moved.
 
 The SPS 439 disassembly provides a confirmed example:
 
@@ -32,54 +31,27 @@ might represent character form `$40` (Zendik) in a character-selection routine,
 but the same literal can be a count, flag, colour or size elsewhere.
 
 A constant must therefore never be replaced globally merely because its value
-matches. A confirmed replacement records:
+matches. Its meaning comes from the instructions which use it. In the disk
+example, the value is counted down while waiting; it is not used to read from
+memory at that address.
 
-* the executable profile;
-* the EQU name and value;
-* the labels bounding the relevant routine or source region;
-* the complete original instruction;
-* its encoded opcode bytes;
-* the replacement instruction; and
-* whether the finding is verified, proposed or disabled.
+The relevant routine labels, complete instruction and encoded bytes provide
+a way to check each use. The instruction using the named constant should
+assemble to exactly the same bytes as the original.
 
-The bounding labels remain stable when source line numbers change. The opcode
-acts as a byte-level fingerprint. Relabel stops if the labels are missing, the
-instruction is not found exactly once, or the opcode differs.
+## Constants and addresses
 
-## `EQUATES` worksheet
+An `EQU` can also give a name to a real address within a larger block:
 
-These findings are recorded on the optional `EQUATES` worksheet in
-`segments.xlsx`:
+```asm
+PictureOffsets: equ PictureData+$20
+```
 
-| Column | Purpose |
-|---|---|
-| `profile` | Executable profile to which the finding applies. |
-| `equ_name` | Human-readable source constant. |
-| `equ_value` | Original numeric value. |
-| `scope_start`, `scope_end` | Labels bounding the confirmed use. |
-| `source_match` | Complete instruction in the original disassembly. |
-| `expected_opcode` | Original encoded instruction bytes. |
-| `source_replace` | Complete instruction using the EQU. |
-| `status` | `verified`, `proposed` or `disabled`. |
-| `source_comment` | Concise explanation suitable for generated source. |
-| `notes` | Optional research notes. |
+This illustrative alias moves with `PictureData`. By contrast,
+`DiskReadTimeoutCount` is a fixed count and must not change when source or
+data moves. Both are written with `EQU`, but they express different things.
 
-Rows marked `proposed` document a possible meaning but do not change generated
-source. The same EQU name and value may be repeated when several independent
-uses have been confirmed in different routines.
-
-An EQU with no identified instruction may leave the scope and instruction
-fields blank. It remains documented without causing a source rewrite.
-
-## Relationship to extracted data
-
-Correcting false references is important before replacing data with `INCBIN`.
-Inspector deliberately retains a source data block if an internal label still
-appears to be referenced by code that will remain. Once a false operand has
-been converted to its genuine constant, that safety check can distinguish real
-references from disassembly artefacts and remove the complete validated block.
-
-This is separate from the temporary aliases used for `data_start` /
-`data_append` layouts. Those aliases represent genuine addresses inside a
-contiguous data block and exist only until the split `INCBIN` labels are
-generated.
+This is particularly important when a block is represented by `INCBIN`.
+Code may still need to refer to a table inside that block. A base label plus
+a named offset keeps that reference meaningful without inserting a label
+inside the included file.

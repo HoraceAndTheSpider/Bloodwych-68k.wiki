@@ -1,6 +1,6 @@
 # Dungeon graphics renderer data
 
-This page describes the SPS 439 source data used to turn dungeon map locations into the 128×76 first-person display. It is concerned with the game data and drawing routines, rather than any particular editor or preview implementation.
+This page describes the SPS 439 source data used to turn dungeon map locations into the 128×76 first-person display.
 
 For the feature-specific branches and shared four-plane drawing primitives used after a wall face is selected, see [Dungeon Graphics Components and Planar Compositor](Dungeon-Graphics-Components-and-Planar-Compositor).
 
@@ -88,7 +88,7 @@ Dungeon artwork is not self-describing. A drawable resource commonly consists of
 | `.positions` | Packed X, Y, width and height records. For these wall resources each four-byte record is `x / 2`, `y`, `width in 16-pixel words minus 1`, `height minus 1`. |
 | `.colours` | Optional palette/remapping data used by the component. |
 
-Gem sockets are a useful example. `Main_Slots.gfx` supplies the pixels, `Main_Slots.offsets` selects the socket picture, `Main_Slots.positions` positions and sizes it for each wall-face view, and `Main_Slots.colours` supplies its colour choices. All four resources are already identified in `segments.xlsx`.
+Gem sockets are a useful example. `Main_Slots.gfx` supplies the pixels, `Main_Slots.offsets` selects the socket picture, `Main_Slots.positions` positions and sizes it for each wall-face view, and `Main_Slots.colours` supplies its colour choices.
 
 The shared face tables described above do not replace the socket position table. They determine which projected wall face is being drawn and which transformation that face uses; `Main_Slots.positions` then provides the component's exact rectangle within that projected face. The same arrangement applies to signs and switches.
 
@@ -121,18 +121,18 @@ Floor pits and trigger pads share `FloorPit_TriggerPad.offsets` and
 `FloorPit_TriggerPad.positions`. Ceiling holes use their own
 `Ceiling_Hole.offsets` and `Ceiling_Hole.positions`.
 
-`Set_TriggerPad_ColourMask` at `$0094DC` loads the normal trigger-pad mask `$01050406`. This value is embedded in an instruction rather than stored as a separate table, and could later be represented as `TriggerPad_ColourMask EQU $01050406`.
+`Set_TriggerPad_ColourMask` at `$0094DC` loads the normal trigger-pad mask `$01050406`. This value is embedded in an instruction rather than stored as a separate table.
 
 All three type-6 resources contain a nineteenth position record for the player's square. The centred-component lookup bypasses its ordinary sentinel and directly selects source picture 11, allowing the current-cell floor feature and ceiling hole to coexist.
 
-Two historical extraction lengths omitted final inside-view source pixels:
+The complete graphic blocks include the final inside-view pictures:
 
-| Resource | SPS 439 start | Correct size | Previous size |
-|---|---:|---:|---:|
-| `Door_Open.gfx` | `$02D2DC` | `$1B68` (7016) | `$1B60` (7008) |
-| `Ceiling_Hole.gfx` | `$031BE4` | `$01B8` (440) | `$0190` (400) |
+| Resource | SPS 439 start | Size |
+|---|---:|---:|
+| `Door_Open.gfx` | `$02D2DC` | `$1B68` (7016) |
+| `Ceiling_Hole.gfx` | `$031BE4` | `$01B8` (440) |
 
-Each corrected resource ends exactly at the next labelled block. The additional bytes are graphic pixels, not separate lookup data.
+Each resource ends exactly at the next labelled block. The final bytes are graphic pixels, not separate lookup data.
 
 ## Magic-location drawing
 
@@ -144,39 +144,35 @@ Map type 7 does not provide three independent graphic sheets:
 
 The two Firepath longwords must remain as eight bytes of addressable table data because the code selects one with an indexed load. They may nevertheless be named as `Firepath_ColourMask_Frame1` and `Firepath_ColourMask_Frame2` in a source representation.
 
-## Proposed SPS 439 shared-table extracts
+## Shared-table locations in SPS 439
 
-These shared rules belong under `gfx-data/`. Whether they are editable is independent of whether they replace source data: tables with an exact source label should use the normal blank `data_action`, allowing Inspect / Data to replace their `dc.*` blocks with `INCBIN` resources.
+The coordinate table and the two mask tables occupy one contiguous region. The table below gives their boundaries alongside the other shared drawing tables. Descriptive names match those used elsewhere on this page.
 
-The coordinate and two mask tables are one contiguous source region. They should use `data_start` followed by two `data_append` rows, all anchored at the existing `adrEA00B8AE` label. This produces three named external files without requiring new source labels at `$00B946` and `$00B992`.
+| Memory address | SPS 439 file position | Size | Name used here | Resource |
+|---:|---:|---:|---|---|
+| `$0094D4` | `$09150` | `$08` | `GFX_Firepath_ColourMasks` | `gfx-data/Firepath.colours` |
+| `$0095C0` | `$0923C` | `$14` | `GFX_CentredDungeonComponent_SpriteMirrorTable` | `gfx-data/Dungeon_CentredComponents.lookup` |
+| `$00B2BA` | `$0AF36` | `$1C` | `GFX_Main_Wall_SpriteTable` | `gfx-data/Dungeon_MainWall_SpriteSelection.lookup` |
+| `$00B43C` | `$0B0B8` | `$1C` | `GFX_WallComponent_SpriteMirrorTable` | `gfx-data/Dungeon_WallComponents.lookup` |
+| `$00B4C4` | `$0B140` | `$1C` | `GFX_WallComponent_DrawTransformFlags` | `gfx-data/Dungeon_WallComponent_DrawTransform.flags` |
+| `$00B558` | `$0B1D4` | `$08` | `GFX_WallComponent_PerspectiveTrimLookup` | `gfx-data/Dungeon_WallComponent_PerspectiveTrim.lookup` |
+| `$00B64A` | `$0B2C6` | `$1C` | `GFX_Main_Wall_DrawTransformFlags` | `gfx-data/Dungeon_MainWall_DrawTransform.flags` |
+| `$00B6F2` | `$0B36E` | `$08` | `GFX_Main_Wall_PerspectiveTrimLookup` | `gfx-data/Dungeon_MainWall_PerspectiveTrim.lookup` |
+| `$00B8AE` | `$0B52A` | `$98` | `Dungeon_ViewCell_RelativeCoordinates` | `gfx-data/Dungeon_ViewCell_RelativeCoordinates.positions` |
+| `$00B946` | `$0B5C2` | `$4C` | `Dungeon_ViewCell_OcclusionMasks` | `gfx-data/Dungeon_ViewCell_Occlusion.flags` |
+| `$00B992` | `$0B60E` | `$4C` | `Dungeon_ViewCell_VisibleFaceMasks` | `gfx-data/Dungeon_ViewCell_VisibleFaces.flags` |
+| `$00B9DE` | `$0B65A` | `$14` | `Dungeon_ViewCell_CentredSlots` | `gfx-data/Dungeon_ViewCell_CentredSlots.lookup` |
+| `$00B9F2` | `$0B66E` | `$4C` | `Dungeon_ViewCell_WallFaceSlots` | `gfx-data/Dungeon_ViewCell_WallFaces.lookup` |
 
-| Memory address | SPS 439 file position | Size | Proposed label | Extracted file | `data_action` |
-|---:|---:|---:|---|---|---|
-| `$0094D4` | `$09150` | `$08` | `GFX_Firepath_ColourMasks` | `gfx-data/Firepath.colours` | blank |
-| `$0095C0` | `$0923C` | `$14` | `GFX_CentredDungeonComponent_SpriteMirrorTable` | `gfx-data/Dungeon_CentredComponents.lookup` | blank |
-| `$00B2BA` | `$0AF36` | `$1C` | `GFX_Main_Wall_SpriteTable` | `gfx-data/Dungeon_MainWall_SpriteSelection.lookup` | blank |
-| `$00B43C` | `$0B0B8` | `$1C` | `GFX_WallComponent_SpriteMirrorTable` | `gfx-data/Dungeon_WallComponents.lookup` | blank |
-| `$00B4C4` | `$0B140` | `$1C` | `GFX_WallComponent_DrawTransformFlags` | `gfx-data/Dungeon_WallComponent_DrawTransform.flags` | blank |
-| `$00B558` | `$0B1D4` | `$08` | `GFX_WallComponent_PerspectiveTrimLookup` | `gfx-data/Dungeon_WallComponent_PerspectiveTrim.lookup` | blank |
-| `$00B64A` | `$0B2C6` | `$1C` | `GFX_Main_Wall_DrawTransformFlags` | `gfx-data/Dungeon_MainWall_DrawTransform.flags` | blank |
-| `$00B6F2` | `$0B36E` | `$08` | `GFX_Main_Wall_PerspectiveTrimLookup` | `gfx-data/Dungeon_MainWall_PerspectiveTrim.lookup` | blank |
-| `$00B8AE` | `$0B52A` | `$98` | `Dungeon_ViewCell_RelativeCoordinates` | `gfx-data/Dungeon_ViewCell_RelativeCoordinates.positions` | `data_start` |
-| `$00B946` | `$0B5C2` | `$4C` | `Dungeon_ViewCell_OcclusionMasks` | `gfx-data/Dungeon_ViewCell_Occlusion.flags` | `data_append` |
-| `$00B992` | `$0B60E` | `$4C` | `Dungeon_ViewCell_VisibleFaceMasks` | `gfx-data/Dungeon_ViewCell_VisibleFaces.flags` | `data_append` |
-| `$00B9DE` | `$0B65A` | `$14` | `Dungeon_ViewCell_CentredSlots` | `gfx-data/Dungeon_ViewCell_CentredSlots.lookup` | blank |
-| `$00B9F2` | `$0B66E` | `$4C` | `Dungeon_ViewCell_WallFaceSlots` | `gfx-data/Dungeon_ViewCell_WallFaces.lookup` | blank |
+The reverse traversal refers to the final longword of each mask block, at memory `$00B98E` and `$00B9DA`. Each is `$48` bytes from its mask-table base: `Dungeon_ViewCell_OcclusionMasks+$48` and `Dungeon_ViewCell_VisibleFaceMasks+$48`.
 
-The `data_append` rows repeat `adrEA00B8AE` in the spreadsheet `label` column. Their unique `relabel` values become the generated labels before their respective `INCBIN` statements.
-
-Existing labels `$00B98E` and `$00B9DA` identify the final longword of the two mask blocks and are referenced by the reverse traversal. Before replacing the group, those labels should be converted to `Dungeon_ViewCell_OcclusionMasks+$48` and `Dungeon_ViewCell_VisibleFaceMasks+$48` using the spreadsheet's `_offset_..._0x48` convention. This preserves the code references without retaining labels inside either included file.
-
-`Door_Lock_Colours` at memory `$00B2D6` / SPS 439 file position `$0AF52` is already extracted as `data/Door_Lock.colours`; it is adjacent renderer data but does not need a duplicate row.
+`Door_Lock_Colours` at memory `$00B2D6` / file position `$0AF52` is the adjacent eight-byte door-colour table, represented by `data/Door_Lock.colours`.
 
 ## Relevant routine responsibilities
 
-The proposed routine names describe responsibilities confirmed from the SPS 439 code:
+The names below describe each routine's responsibility; the addresses identify its location in SPS 439:
 
-| Source address | Proposed label | Responsibility |
+| Source address | Name used here | Responsibility |
 |---:|---|---|
 | `$0090D4` | `Draw_DungeonViewport` | Scans the 19 relative cells, builds the global masks and draws the surviving cells. |
 | `$00921E` | `Draw_DungeonViewCell` | Resolves and draws one player-relative view cell. |
@@ -229,8 +225,7 @@ The most important case is a wooden wall or door. `Resolve_WoodenWallFace`
 at `$0093E4` tests each candidate face and calls the actor compositor at
 `$009400` only after the already-visited rear faces and before it selects and
 draws the remaining foreground wooden face. An actor behind that foreground
-face is consequently obscured by it. This is a call inside the original
-wooden-face loop, not a viewer-specific depth heuristic.
+face is consequently obscured by it. This ordering comes from a call inside the original wooden-face loop.
 
 `Draw_DungeonCellOccupants` at `$0099F0` first resolves the centred view-cell
 slot and its visibility bit, then calls the location lookup. A player,
@@ -242,9 +237,9 @@ For live monsters, byte `$02` has two rendering uses. Its high nibble is
 shifted down and converted to view-relative facing by subtracting the player
 direction and masking to two bits. Its low two bits select a team mini-space.
 When live byte `$0D` names a team, the compositor visits the four runtime
-team-index slots and rotates each selected mini-space by the viewer direction
+team-index slots and rotates each selected mini-space by the player's direction
 before projecting it. This explains why a party or monster group must keep
-its authored slots stable as the viewer moves: positions are transformed from
+its authored slots stable as the player moves: positions are transformed from
 the members' slots, not re-sorted by screen order.
 
 Packed monster records do not retain this runtime byte. The tower-entry
@@ -252,10 +247,3 @@ unpacker clears live `$02`; their first rendered appearance therefore uses
 the source's cleared/default orientation until game movement writes runtime
 state. The separate packed `KL` team byte still supplies the authored member
 slot used to rebuild the team index.
-
-The editor’s object preview removes the ceiling portion of the normal
-floor/ceiling window and shows all five source projections together. Its
-preview origin includes the game’s floor-crop origin and a two-pixel display
-correction so that the projected objects sit on the same floor lines as the
-source view. This correction belongs to the preview composition; it does not
-alter the extracted game tables or the binary data.

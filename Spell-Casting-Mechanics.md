@@ -2,37 +2,16 @@
 
 This page describes the SPS 439 player spell-casting path. The individual spell effects are documented separately under [Spell Effects and Handlers](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Spell-Effects-and-Handlers).
 
-## Champion spell state
+A spell costs mana, and spending more or less mana adjusts its power.
+Whether it succeeds also depends on the champion: their class, level, equipment,
+practice with that spell, and how recently they last cast.
 
-The casting routine uses these bytes in the champion record:
+In the following, champions, wands, rings and spells **match** if their colour
+is identical.
 
-| Offset | Meaning |
-|---:|---|
-| `$07` | Current vitality. Every accepted casting attempt removes 4, clamped at zero. |
-| `$09` | Current spell points. The calculated mana cost is removed before the success roll. |
-| `$13` | Selected spell index, `0`–`31`; `$FF` means no spell is queued. |
-| `$14` | Signed spell-power adjustment. Non-negative values also select the extra-mana curve. |
-| `$15` | Spell cooldown. This penalises casting quality and rises after an affordable attempt. |
-| `$1B` | General action cooldown. A casting attempt sets it to 15. |
-
-The source routine beginning at `adrCd004E8E` validates the queued spell, charges its costs, calculates casting quality, dispatches one of 32 handlers, records practice, and clears the queued spell.
-
-## Casting sequence
-
-For an ordinary player cast, SPS 439 performs the following operations:
-
-1. Reject `$FF` in the selected-spell byte. Beguile is allowed to keep the communication interface open; other spells close it when necessary.
-2. Remove 4 vitality, set the general action cooldown to 15, and clear the current worn-spell effect.
-3. Calculate the mana cost. If the champion lacks enough spell points, show the cost-too-high notice and stop.
-4. Remove the spell points, or consume one use from a matching ring.
-5. Calculate the signed casting-quality value.
-6. Increase spell cooldown by the spell's cost-table value plus 5, clamped to 100.
-7. Add a `3D6` roll to casting quality. A negative signed result produces **SPELL FAILED**.
-8. Apply an environmental target-cell check. A rejected target produces **SPELL FIZZLED**.
-9. Call the selected spell handler.
-10. Increment that champion's practice counter for that spell, saturating at `$FF`, then clear the queued spell.
-
-Vitality and the general action cooldown are therefore charged before the mana, failure, and fizzle checks. An affordable cast that reaches its handler earns practice even when the handler finds no applicable object or target and makes no change.
+Attempting to cast a selected spell reduces vitality by 4, to a minimum of 0,
+and sets the general action cooldown to 15. Neither of those two values changes
+the spell's success chance. The separate spell cooldown does affect it.
 
 ## Spell table
 
@@ -73,7 +52,19 @@ Vitality and the general action cooldown are therefore charged before the mana, 
 | 31 | Blaze | Dragon (red) | 6 | 18 |
 | 32 | Mindrock | Moon (blue) | 4 | 16 |
 
-The Extended Levels spells 33–40—Protect, Phaze, Enhance, Inferno, Nullify, Restore, Spray, and Vortex—belong to BEXT43. They are not entries in the SPS 439 dispatch or cost tables and require the BEXT profile.
+The original list also includes these Extended Levels spells. They belong to
+BEXT43 and are not entries in the SPS 439 dispatch or cost tables above.
+
+| No. | Name | Class |
+|---:|---|---|
+| 33 | Protect | Ancient (pink) |
+| 34 | Phaze | Ancient (pink) |
+| 35 | Enhance | Ancient (pink) |
+| 36 | Inferno | Ancient (pink) |
+| 37 | Nullify | Ancient (pink) |
+| 38 | Restore | Ancient (pink) |
+| 39 | Spray | Ancient (pink) |
+| 40 | Vortex | Ancient (pink) |
 
 ## Mana cost and power adjustment
 
@@ -83,19 +74,37 @@ Without a matching charged ring, the initial mana cost is:
 2 × (cost value + 1) + power adjustment cost
 ```
 
-For a negative byte `$14`, its signed value is used directly. Non-negative values index this cumulative curve:
+For example, spell 10 (Vanish) has a cost value of 3, so its base mana cost is
+`2 × (3 + 1) = 8`.
+
+The power adjustment is stored in champion byte `$14`. A negative adjustment
+reduces the mana cost by that amount:
+
+| Power adjustment | −3 | −2 | −1 | 0 |
+|---|---:|---:|---:|---:|
+| Mana adjustment | −3 | −2 | −1 | 0 |
+| Vanish mana cost | 5 | 6 | 7 | 8 |
+
+Positive adjustments cost progressively more mana, following this curve:
 
 | Byte `$14` | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Added mana | 0 | 3 | 6 | 10 | 15 | 21 | 28 | 36 | 45 | 55 | 66 | 78 | 91 | 105 |
 
-If the result reaches 100, the routine decrements byte `$14` and recalculates until the cost is at most 99. A calculated zero is changed to one and byte `$14` is incremented. Consequently the stored power adjustment may be normalised during costing.
+For Vanish, a +1 power adjustment adds 3 mana, making the cost 11; +2 adds
+6 mana, making it 14.
+
+Mana used on a single spell cannot exceed 99. If the result reaches 100, the routine decrements byte `$14` and recalculates until the cost is at most 99. A calculated zero is changed to one and byte `$14` is incremented. Consequently the stored power adjustment may be normalised during costing.
 
 A charged ring matching the spell profession makes the mana cost zero, resets byte `$14` to zero, and spends one ring use. The ring is checked in either hand.
 
 ## Practice
 
-Practice is not shared by all champions. SPS 439 stores 32 counters for each of its 16 champion records: 512 bytes beginning at memory address `$1694C`. A successful dispatch increments only the caster's counter for the selected spell. Each counter saturates at `$FF` (255).
+Each spell is practised individually. As a champion casts it successfully,
+practice improves their chance of succeeding with that spell again. The count
+belongs to that champion, not to the party or all champions together.
+
+SPS 439 stores 32 counters for each of its 16 champion records: 512 bytes beginning at memory address `$1694C`. A successful dispatch increments only the caster's counter for the selected spell. Each counter saturates at `$FF` (255).
 
 The practice contribution to casting quality follows one tiered curve:
 
@@ -110,7 +119,10 @@ The practice contribution to casting quality follows one tiered curve:
 
 The maximum practice contribution is therefore 28.
 
-## Casting quality
+## Casting success
+
+The game combines the champion's bonuses and penalties into a casting-quality
+value, then adds a three-dice roll. A negative result means the spell fails.
 
 The game builds a signed one-byte quality value from these terms:
 
@@ -139,3 +151,37 @@ If champion and spell professions do not match, holding the spell's matching wan
 The full spell cooldown is normally subtracted. `Calculate_SpellCastingQuality` repeats the champion/spell class comparison immediately before this subtraction, so a matching champion class halves the cooldown, rounding down; a matching wand alone does not. After quality has been calculated, cooldown rises by `cost value + 5`, to a maximum of 100.
 
 Finally the routine adds three independent die rolls, each valued 1–6. The spell fails only when the resulting signed value is negative.
+
+## Further source details (SPS 439)
+
+### Champion spell state
+
+The casting routine uses these bytes in the champion record:
+
+| Offset | Meaning |
+|---:|---|
+| `$07` | Current vitality. Every accepted casting attempt removes 4, clamped at zero. |
+| `$09` | Current spell points. The calculated mana cost is removed before the success roll. |
+| `$13` | Selected spell index, `0`–`31`; `$FF` means no spell is queued. |
+| `$14` | Signed spell-power adjustment. Non-negative values also select the extra-mana curve. |
+| `$15` | Spell cooldown. This penalises casting quality and rises after an affordable attempt. |
+| `$1B` | General action cooldown. A casting attempt sets it to 15. |
+
+The source routine beginning at `adrCd004E8E` validates the queued spell, charges its costs, calculates casting quality, dispatches one of 32 handlers, records practice, and clears the queued spell.
+
+### Casting sequence
+
+For an ordinary player cast, SPS 439 performs the following operations:
+
+1. Reject `$FF` in the selected-spell byte. Beguile is allowed to keep the communication interface open; other spells close it when necessary.
+2. Remove 4 vitality, set the general action cooldown to 15, and clear the current worn-spell effect.
+3. Calculate the mana cost. If the champion lacks enough spell points, show the cost-too-high notice and stop.
+4. Remove the spell points, or consume one use from a matching ring.
+5. Calculate the signed casting-quality value.
+6. Increase spell cooldown by the spell's cost-table value plus 5, clamped to 100.
+7. Add a `3D6` roll to casting quality. A negative signed result produces **SPELL FAILED**.
+8. Apply an environmental target-cell check. A rejected target produces **SPELL FIZZLED**.
+9. Call the selected spell handler.
+10. Increment that champion's practice counter for that spell, saturating at `$FF`, then clear the queued spell.
+
+Vitality and the general action cooldown are therefore charged before the mana, failure, and fizzle checks. An affordable cast that reaches its handler earns practice even when the handler finds no applicable object or target and makes no change.

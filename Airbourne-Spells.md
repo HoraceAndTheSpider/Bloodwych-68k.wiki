@@ -4,7 +4,7 @@ Bloodwych uses object codes `$80` and above for spell graphics travelling throug
 
 The spelling **Airbourne** is retained because it is used by the existing extracted filenames and source labels.
 
-## SPS 439 spell codes
+## Spell codes
 
 | Code | Spell | Notes |
 |---:|---|---|
@@ -24,8 +24,21 @@ The spelling **Airbourne** is retained because it is used by the existing extrac
 | `$8D` | Bigile | Uses the flying section of `AirbourneSpells.gfx`. |
 | `$8E` | Full Spelltap | Uses the flying section of `AirbourneSpells.gfx`. |
 | `$8F` | Terror | Uses the flying section of `AirbourneSpells.gfx`. |
-| `$90`–`$93` | Unconfirmed | Four colour records follow the confirmed SPS 439 set, but no corresponding graphical layout has yet been confirmed. They must not be treated as valid pictures merely by reading beyond the `$80`–`$8F` table. |
-| `$94`–`$98` | Extended Levels | Vortex, Spray, Nullify, another black/white spell, and Inferno are associated with BEXT and require its own version profile and extracted tables. |
+| `$90` | Black/white spell | Earlier observations: “NO EFFECT?”; effect unconfirmed. |
+| `$91` | Red/yellow spell | Earlier observations: “NO EFFECT?”; effect unconfirmed. |
+| `$92` | Green/yellow spell | Earlier observations: “NO EFFECT?”; effect unconfirmed. |
+| `$93` | Blue/yellow spell | Earlier observations: “NO EFFECT?”; effect unconfirmed. |
+| `$94` | Vortex | BEXT. |
+| `$95` | Spray | BEXT. |
+| `$96` | Nullify? | BEXT; identification was tentative in the original notes. |
+| `$97` | Black/white spell | Earlier observations: “NO EFFECT?”; effect and version association unconfirmed. |
+| `$98` | Inferno | BEXT. |
+
+The individual entries above retain the original colour descriptions and
+uncertainties. Four colour records follow the confirmed SPS 439 set, but no
+corresponding picture layout has been confirmed for `$90`–`$93`. Reading
+past the `$80`–`$8F` layout table does not establish another valid picture.
+The entries marked BEXT belong to Extended Levels, not the SPS 439 tables.
 
 Codes `$88` and `$89` are created by the equipped-bow routine rather than spell casting. Their profession, bow and ammunition power calculations are documented under [Archery Mechanics](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Archery-Mechanics).
 
@@ -33,7 +46,7 @@ Codes `$88` and `$89` are created by the equipped-bow routine rather than spell 
 
 The player spell handlers do not write graphics data. They allocate live dungeon records containing the effect code, caster, position, direction, floor, and calculated power; the renderer later interprets codes `$80`–`$8F` using the tables below.
 
-Most handlers create one record. Wychwind is the exception: it creates eight `$81` records with the direction-adjustment sequence `0, 1, 2, 3, 0, 2, 2, 0`. That eight-byte sequence controls the mechanic and is not an independently editable graphics or game-data block.
+Most handlers create one record. Wychwind is the exception: it creates eight `$81` records with the direction-adjustment sequence `0, 1, 2, 3, 0, 2, 2, 0`. That sequence is embedded in the handler's instructions rather than stored as a separate graphics or game-data table.
 
 The handlers and their power transformations are listed under [Spell Effects and Handlers](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Spell-Effects-and-Handlers).
 
@@ -47,7 +60,7 @@ The stationary renderer uses the first portion of `gfx/AirbourneSpells.gfx`. Thr
 | `GFX_StationarySpell_LookupTable` | `$8FDC` | `gfx-data/AirbourneSpells_Stationary.offsets` | `$08` | Four big-endian source offsets into the stationary portion of `AirbourneSpells.gfx`. |
 | `GFX_StationarySpell_RenderLayout` | `$8FE4` | `gfx-data/AirbourneSpells_Stationary.positions` | `$10` | Four packed records containing signed X, signed Y, width-minus-one, and height-minus-one. |
 
-These 30 bytes are one contiguous source region. In `segments.xlsx`, the distance mapping is `data_start`; the offset and layout rows are `data_append`. The append rows use their real internal labels (`adrW_009360` and `adrB_009368`), so no duplicate relabel rows are needed.
+These 30 bytes are one contiguous source region. The offsets and layout begin at the original source labels `adrW_009360` and `adrB_009368` respectively.
 
 ## Flying spell tables
 

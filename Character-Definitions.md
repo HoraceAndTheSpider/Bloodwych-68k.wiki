@@ -93,13 +93,7 @@ part 4 height-table offset, part 4 source-table offset
 
 Both offsets are relative to the selected standard or alternate render-layout block. They are not two independent data resources and should not produce two overlapping `INCBIN` statements.
 
-The internal source label at the second word is represented as:
-
-```text
-_Offset_Character_RenderTableOffsets_0x02
-```
-
-The relabeller can then rewrite references to `Character_RenderTableOffsets+$02`, while the source build inserts the whole 20-byte lookup only once at `Character_RenderTableOffsets`.
+The second word is at `Character_RenderTableOffsets+$02`: an address within this same table, not a second independent block.
 
 ## Facing, mirroring, and animation
 
@@ -134,21 +128,15 @@ The distant picture dimensions and strides are immediate values in `Draw_Charact
 | Standard | height 22, stride `$B0` | height 17, stride `$88`, group offset `$210` |
 | Alternate | height 21, stride `$A8` | height 16, stride `$80`, group offset `$1F8` |
 
-These values are reasonable future `EQU` candidates if body formats are to be expanded. They do not need separate extracted files in the current source layout.
+These dimensions are embedded in the drawing instructions. They are not additional entries in the body-definition table.
 
-## Source labels and spreadsheet treatment
+## Shared data and source boundaries
 
-The relevant code entry point is `Draw_CharacterComponent` at the former label `adrCd00A998`. It is a function label, not data, so its spreadsheet row needs a relabel and source comment but no extracted filename or data action.
+`Draw_CharacterComponent` at original `adrCd00A998` is the routine that draws an individual part. The component tables it reads are data; the routine itself is code.
 
-The extracted tables should use normal data rows, producing one `INCBIN` for each non-overlapping source block. The symbolic `+2` label inside `Character_RenderTableOffsets` is the exception: it has no file and no data action because it names an address within the preceding resource.
+Colours, head selection and body selection belong to individual character definitions. In contrast, the position tables belong to one of the two shared layout families. Several character types can therefore use the same positions while selecting different head, leg, torso and arm pictures.
 
-## Modification implications
-
-* Character colours, head selection, and body selection are naturally editable per character.
-* Layout positions are shared by every body using the same standard or alternate family. They are useful advanced controls but a change affects several character types.
-* A new body can reuse an existing layout while selecting different legs, torso, arms, and distant graphic bases.
-* New or resized pictures require regenerated source offsets and heights, plus enough relocated space for the graphic data and any expanded definition tables.
-* The 14 body records and two layout families should remain explicit project data rather than hard-coded knowledge in a graphics editor.
+Picture offsets and heights describe the boundaries of the stored graphics. Resizing a picture changes those boundaries as well as its pixels; the dependent offsets and dimensions must agree with the resulting source layout.
 
 See also:
 

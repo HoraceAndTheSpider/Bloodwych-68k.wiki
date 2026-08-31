@@ -70,7 +70,7 @@ The main door/stairs dispatcher at `$00B2DE` first handles the lock colour mask 
 * `Stairs_Up.gfx`;
 * `Stairs_Down.gfx`.
 
-The source uses view-cell position to choose the drawing construction. Side-facing components can be drawn as one complete component. A centred door or stairs image can instead be formed from one source half and its reflected partner. This is why the component mirror table and the two-half drawing path must be preserved when editing the artwork: replacing only the `.gfx` file without its offsets and positions changes which half is reflected and where the seam appears.
+The source uses view-cell position to choose the drawing construction. Side-facing components can be drawn as one complete component. A centred door or stairs image can instead be formed from one source half and its reflected partner. The component mirror table and the two-half drawing path therefore determine which half is reflected and where the seam appears; that information is not contained in the picture pixels alone.
 
 `Door_Lock.colours` contains eight one-byte recolour values selected from the door-state high nibble. It is separate from the four-byte wall-feature colour records because the large-door path builds its initial mask directly and replaces only the relevant colour byte.
 
@@ -94,13 +94,13 @@ Beds and pillars use the same centred component mechanism. `Draw_BedOrPillar` se
 
 Floor objects are projected independently of wall features. `Draw_DungeonCellFloorObjects` walks four rotated subpositions. The projection data determines the rotated mini-space, depth group, suppression state, X position, base Y position, shape-specific Y adjustment, selected picture offset, and width.
 
-The main artwork is `ObjectsOnFloor.gfx`. Its `.offsets`, `.widths`, `.heights`, `.positions`, and projection lookup/layout files are all required to reproduce the source view. A viewer that only loads the `.gfx` block cannot know which picture belongs at which floor depth.
+The main artwork is `ObjectsOnFloor.gfx`. Its `.offsets`, `.widths`, `.heights`, `.positions`, and projection lookup/layout files are all required to reproduce the source view. The `.gfx` block alone does not say which picture belongs at which floor depth; that choice comes from the accompanying tables.
 
 After floor objects, `Draw_DungeonCellOccupants` searches players, champions, and unpacked monsters at the cell coordinates. Large monsters then enter their own component renderer. That renderer ultimately uses the same planar sprite primitives as wall features, but its destination basis can differ: composite bitmap routines work from the full screen pointer, while 16-pixel strip routines work from the pre-positioned dungeon viewport pointer.
 
 ## The shared four-plane compositor
 
-All these components eventually operate on Atari ST-style four-plane pixels. A source longword contains one word from each plane. The compositor:
+All these components eventually operate on Atari ST-style four-plane pixels. Each group of 16 pixels contains four 16-bit plane words (eight bytes). The compositor reads these as two longwords, one into `d0` and one into `d1`. The compositor:
 
 1. rotates the source according to the destination's low-nibble X position;
 2. builds a transparency mask from the source planes;
@@ -128,9 +128,9 @@ The main shared routines are:
 
 The wall-component and main-wall transform tables also use bit flags rather than pixel data. Bits 0 and 2 request perspective edge passes; bit 1 selects the perspective centre path. The low three bits index a trim table returning zero, one, or two source word-columns to remove. These tables must remain separate because main-wall slots 6 and 18 differ from their wall-component counterparts.
 
-## Editing implications
+## How the resources fit together
 
-For a normal graphics edit, keep the resource family together:
+Each part of a resource family answers a different question:
 
 ```text
 picture pixels       .gfx
@@ -140,9 +140,9 @@ colour substitution  .colours
 renderer behaviour   .lookup / .flags / .layout
 ```
 
-Changing a `.gfx` picture without checking its offsets can select the wrong picture. Changing a position without checking its width and height can corrupt the neighbouring destination rows. Changing a colour record changes bitplane substitution, not the master RGB palette. Changing a transform flag can alter mirroring, edge passes, or perspective trimming for an entire face family.
+The picture offsets locate the pixels. Width and height determine which destination rows receive them. Colour records control bitplane substitution, not the master RGB palette. Transform flags select mirroring, edge passes and perspective trimming.
 
-The shared renderer tables are valuable extracted diagnostic resources, but they should normally be treated as expert data. Feature artwork and its direct companion tables are safer editor targets. Packed monster `.layout` regions require additional care because several original tables can be contiguous or share bytes; they should not be split merely to create convenient labels.
+Some packed monster layout tables are contiguous or share bytes. Those relationships are part of the original source layout, rather than separate copies of the same information.
 
 See also:
 

@@ -33,6 +33,10 @@ Each record begins 16 bytes after the preceding record. A raw first record may l
 | `$0D` | Team group index | Packed team-data group number for a monster with a valid starting position. |
 | `$0E`–`$0F` | Unresolved/reserved | Not populated by the tower unpacker; their later uses still need definition. |
 
+The original notes record seeing `$85` in byte `$06` during paralysis. That
+observation is retained here, but the precise status encoding is still
+unresolved; it should not be read as a confirmed level of 133.
+
 Values shown as zero in a sample dump are therefore not all permanent meanings. Some fields are deliberately initialized and acquire runtime state later.
 
 ## How the unpacking works
@@ -68,5 +72,5 @@ The source behavior is clear for the fields populated during unpacking, but the 
 
 * the individual bits of live byte `$05`;
 * the exact distinction between current level `$06` and base level `$07` after status effects;
-* the meaning of live byte `$09` and bytes `$0E`–`$0F`;
+* the meaning of live bytes `$0E`–`$0F`;
 * the complete meaning of the coordinate marker used when deciding whether to mark a map cell.

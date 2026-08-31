@@ -10,7 +10,7 @@ $090C0B0D
 $090A0B0D
 ```
 
-These masks are stored as the eight-byte table at memory `$0094D4` (SPS 439 file position `$9150`). The proposed names are `GFX_Firepath_ColourMasks` and `gfx-data/Firepath.colours`.
+These masks are stored as the eight-byte table at memory `$0094D4` (SPS 439 file position `$9150`). The two masks supply the alternating colours; the picture geometry still comes from the trigger-pad template.
 
 **Mindrock**
 
@@ -33,11 +33,11 @@ Formwall additionally registers the packed map location in the linked-feature li
 
 See [Spell Effects and Handlers](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Spell-Effects-and-Handlers) for the complete SPS 439 handler table.
 
-The relevant proposed routine labels are:
+The relevant source routines are:
 
-* `$0094BC` — `Select_Firepath_ColourMask`;
-* `$0094DC` — `Set_TriggerPad_ColourMask`;
-* `$0094E6` — `Draw_PitPadAndCeilingHole`.
+* `adrCd0094BC` — selects the Firepath colour mask;
+* `adrCd0094DC` — sets the trigger-pad colour mask;
+* `adrCd0094E6` — draws the pit, pad or ceiling-hole component.
 
 See [Dungeon Graphics Renderer](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Dungeon-Graphics-Renderer) for the shared centred and wall-face tables.
 

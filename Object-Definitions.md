@@ -51,7 +51,7 @@ The $55 (85) bytes contained at this point denote consecutively the object's col
 
 
 
-## Binary representation used by the ReSource tools
+## SPS 439 record layout
 
 The SPS 439 object-definition table is a contiguous array of `$6E` records,
 four bytes per object. The record supplies the pocket icon number, pocket
