@@ -39,6 +39,41 @@ unresolved; it should not be read as a confirmed level of 133.
 
 Values shown as zero in a sample dump are therefore not all permanent meanings. Some fields are deliberately initialized and acquire runtime state later.
 
+## Attack types and the live record
+
+The attack routines keep a pointer to the current 16-byte live monster record
+in address register `A4`. References such as `$0004(a4)` are therefore fields
+in the record above, not a separate AI structure. In the attack-type dispatcher
+the important offsets are:
+
+| A4 offset | Field | Use in this path |
+|---:|---|---|
+| `$00` | X position | Packed into the launch coordinate and used by pursuit distance calculations. |
+| `$01` | Y position | Packed into the launch coordinate and used by pursuit distance calculations. |
+| `$02` | Rotation/space state | Low two bits supply the monster or projectile facing. |
+| `$04` | Floor | Passed to a new projectile and compared with each fixed player-origin floor. |
+| `$05` | Action/status state | Set to `$1F` when a monster launches a spell. |
+| `$06` | Current level | Used by movement and special-form behaviour. |
+| `$07` | Base level | Seeds ordinary monster spell power and biases spellbook selection. |
+| `$0A` | Monster type | Selects one of the five attack behaviours. |
+| `$0B` | Monster form | Distinguishes ordinary and special live entities. |
+| `$0C` | Carried object/caster context | Copied into shared object and live-entity handling where required. |
+| `$0D` | Team group | Routes attacks involving grouped monsters. |
+
+`MonsterAttackTypeTable` contains five signed branch displacements, indexed by
+live byte `$0A`:
+
+| Type | Behaviour |
+|---:|---|
+| `$00` | No spells: pursuit, movement and melee. |
+| `$01` | Normal spellcasting, otherwise the no-spells path. |
+| `$02` | Drone movement without normal spell selection. |
+| `$03` | Drone movement with a one-in-sixteen spell-selection chance. |
+| `$04` | Fixed Arc Bolt machine attack at original `adrJA001664`. |
+
+The spellbook selection and power calculation are detailed on
+[Monster Attack Spells](Monster-Attack-Spells).
+
 ## How the unpacking works
 
 The unpacking routine reads one six-byte packed record at a time:
