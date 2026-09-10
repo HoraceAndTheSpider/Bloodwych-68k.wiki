@@ -78,6 +78,7 @@ The resource is broken down into the following sections;
 * [Sound Effects and PlaySound](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Sound-Effects-and-PlaySound)
 * [Menu Layout]()
 * [Source Equates and Scoped Replacements](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Source-Equates-and-Scoped-Replacements)
+* [Copy Protection and Copylock](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Copy-Protection-and-Copylock)
 * [Keyboard Reading Routines](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Keyboard-Reading-Routines)
 * [Keyboard Controls](https://github.com/HoraceAndTheSpider/Bloodwych-68k/wiki/Keyboard-Controls)
 * [Joystick / Mouse Control]()
