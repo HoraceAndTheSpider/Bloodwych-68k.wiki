@@ -46,7 +46,7 @@ and applies the Y adjustments when drawing objects on the floor.
 | `.positions` | Signed screen X positions, Y positions, or packed X/Y pairs used when drawing a picture or component. |
 | `.heights` | Stored picture heights used by the strip renderer. In several routines zero represents one drawn line because the value is used as a loop count. |
 | `.layout` | A packed, resource-specific mixture of component dimensions, positions, graphic bases, spacing, or mirroring rules which cannot be separated cleanly without changing the original layout. This replaces the ambiguous `.renderdata` name. |
-| `.lookup` | A value-remapping table, such as view distance to graphic size or facing direction to a graphic variant. Unlike `.offsets`, its values are not necessarily byte positions in a `.gfx` file. |
+| `.lookup` | A value-remapping or selection table, such as view distance to graphic size or facing direction to a graphic variant. Unlike `.offsets`, its values are not necessarily byte positions in a `.gfx` file. Editable gameplay statistics use `.stats` instead. |
 | `.flags` | Bit or word values which enable rendering behaviour such as animation or mirroring. |
 | `.colours` | A monster's ordered selections from the master monster palette, used for colour grades. |
 | `.palette` | Palette entries or groups of palette indices. |
@@ -55,6 +55,7 @@ and applies the Y adjustments when drawing objects on the floor.
 
 | Extension | Meaning |
 |---|---|
+| `.stats` | Editable gameplay statistics indexed by an object, champion, or another game entity. Examples include weapon combat modifiers, shield armour bonuses, and bow power adjustments. |
 | `.font` | Raw game-font data. |
 | `.sound` | Extracted sound sample data. |
 | `.block` | A fixed-size binary structure which has not yet been given a narrower file type. |
