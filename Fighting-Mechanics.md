@@ -22,6 +22,10 @@ The sixteen weapons `$30-$3F` have four unsigned modifier bytes each:
 | Attack | Added to the attacker's opposed attack score. |
 | Defence | Added to the holder's opposed defence score. |
 
+The ReSource extraction stores the complete 64-byte table as
+`data/Weapon_CombatModifiers.stats`: sixteen four-byte records in object order
+`$30-$3F`.
+
 The SPS 439 values are:
 
 | Object | Weapon | Random damage | Fixed damage | Attack | Defence |

@@ -71,6 +71,11 @@ The three bows are object codes `$5C` to `$5E`. Their object order is not a stre
 | Power shift | `$01,$00,$01` | Right-shift count for Bow, Frost Bow and Cross Bow. |
 | Power bonus | `$00,$00,$01` | Bonus added after the shift. |
 
+The ReSource extraction stores these editable gameplay values as
+`data/Bow_ActionBitShiftCounts.stats` and
+`data/Bow_ActionValueAdjustments.stats`. Each file contains one byte for each
+of the three bow objects, in object order `$5C-$5E`.
+
 After applying those tables, the game doubles the result:
 
 | Object | Bow | Shift | Bonus | Final projectile power |

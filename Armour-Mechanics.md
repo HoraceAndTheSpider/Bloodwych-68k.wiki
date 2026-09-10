@@ -144,7 +144,7 @@ For SPS 439, the extracted resources are:
 |---|---:|---:|---|
 | `data/champions.stats` | `$E7A6` | `$200` | 16 × `$20`-byte champion records |
 | `data/champions.pockets` | `$E9A6` | `$100` | 16 × `$10`-byte pocket records |
-| `data/Shield_ArmourBonuses.lookup` | `$5FF6` | 8 | Seven indexed shield values plus retained source byte |
+| `data/Shield_ArmourBonuses.stats` | `$5FF6` | 8 | Seven indexed shield values plus retained source byte |
 
 Offsets above are file offsets in the SPS 439 executable, not Amiga runtime
 addresses. The resource names are those used by the ReSource extraction.
