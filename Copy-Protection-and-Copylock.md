@@ -96,15 +96,22 @@ There are two different meanings of “remove” here.
 
 The safer design is to retain the public `CopyProtection` label at `$D138`,
 replace its body with a four-byte success stub, and reserve the rest of the
-original region for new code or data:
+original region for new code or data. A relative end marker lets new material
+grow while calculating the remaining fill automatically:
 
 ```asm
+CopyProtection_RegionSize: equ $614
+
 CopyProtection:
     moveq   #$01,d0
     rts
 
-CopyProtection_FreeSpace:
-    ds.b    $610
+CopyProtection_RegionEnd: equ CopyProtection+CopyProtection_RegionSize
+
+CopyProtection_NewCode:
+    ; New code or data goes here.
+CopyProtection_NewCodeEnd:
+    ds.b    CopyProtection_RegionEnd-CopyProtection_NewCodeEnd
 
 Print_com_menu_entry:
 ```
@@ -117,10 +124,22 @@ result to all three existing callers. Four bytes remain occupied by the stub.
 The range `$D13C-$D74B` then provides `$610` bytes, or **1,552 bytes**, without
 moving `Print_com_menu_entry` or anything after it.
 
-New material can replace some or all of the `ds.b` reservation. The total from
-`CopyProtection` to `Print_com_menu_entry` must remain exactly `$614` bytes.
-This approach preserves every existing address outside the removed protection
-and is the recommended way to reclaim the space.
+The `ds.b` count decreases as material is inserted before
+`CopyProtection_NewCodeEnd`. It becomes negative and fails to assemble if the
+replacement exceeds the original region. The total from `CopyProtection` to
+`Print_com_menu_entry` must remain exactly `$614` bytes. The target end is
+defined relative to `CopyProtection`, rather than as the absolute address
+`$D74C`, so the guarded region can itself move when earlier source is
+relocated.
+
+Using `adrCd00D74C-CopyProtection_NewCodeEnd` directly as the `ds.b` count is
+not a reliable guard because the forward label's address depends on the size
+of that same `ds.b`. Defining the intended end as
+`CopyProtection+CopyProtection_RegionSize` removes that circular dependency.
+
+This fixed-span approach preserves every existing address outside the removed
+protection during an incremental build and is the recommended cautious first
+step.
 
 The current relabelled source has only the three public calls listed above;
 references to the workspace, exception handlers and encrypted blocks stay
@@ -129,11 +148,12 @@ not replace a compiled-image and runtime test.
 
 ### Shrinking the executable
 
-Deleting the region and moving all later code backwards would reduce the file
-itself by about 1.5 KiB, but it is the riskier option. Every later label would
-move, and the project still contains binary data, short absolute references
-and external tooling which may contain fixed offsets. WHDLoad patches may also
-expect the original protection bytes or addresses.
+Deleting the remaining fill and moving later code backwards is consistent with
+the project's objective of producing a genuinely relocatable source tree. The
+risk is not that labels move: labels are intended to move. The outstanding risk
+is that some consumers may still contain an unlabelled numeric address, an
+embedded pointer or an external fixed offset. WHDLoad patches may also expect
+the original protection bytes or addresses.
 
 A smaller executable should therefore be attempted only after:
 
@@ -145,8 +165,10 @@ A smaller executable should therefore be attempted only after:
 * the rebuilt game has passed boot, new game, single- and two-player
   load/save, disk-change and extended CPU tests.
 
-For adding features, shrinking offers little benefit over the fixed-address
-pool and introduces much more relocation risk.
+Once those relocation checks pass, the `ds.b` guard can be removed. The later
+labels will move backwards and the executable becomes about 1.5 KiB smaller.
+The guarded pool is therefore a transitional, conservative mode for adding and
+testing new material, not the final limit of the rebuild project.
 
 ## Recommended verification
 
@@ -161,9 +183,9 @@ binary. Then enable only the four-byte bypass and confirm that:
 * the result works on a 68000 Amiga configuration and on a later CPU;
 * WHDLoad does not apply an obsolete second patch to the reclaimed area.
 
-Only after that test should new code or data be placed in
-`CopyProtection_FreeSpace`. Each use should retain a boundary check so the
-following routine cannot be overwritten.
+Only after that test should new code or data be placed at
+`CopyProtection_NewCode`. The relative `ds.b` guard should remain until the
+project deliberately switches to the fully relocating build.
 
 ## Remaining unknowns
 
